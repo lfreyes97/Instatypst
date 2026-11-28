@@ -1,0 +1,1548 @@
+# Manifiesto del harness de V2. Cada caso es un dato; run.py solo lo ejecuta.
+#
+# tipos de caso
+#   paridad    la página `a` y la página `b` (de archivos distintos) son iguales a ppi fijos
+#   igualdad   todas las `paginas` de un archivo son iguales entre sí
+#   tamanos    las páginas de un archivo miden lo esperado (en pt)
+#   error      compilar `fuente` debe fallar y el error debe contener `espera`
+#   compila    `archivo` compila sin errores ni avisos (las pruebas con `assert` de Typst)
+#   capas      el grafo de imports de `raiz` (de `weft graph`) respeta las capas: cada
+#              archivo está en una sola capa y solo importa de las capas de su `puede`
+
+typst = "0.15.1"        # versión exacta del compilador
+ppi = 144               # resolución de la comparación
+# fuentes: las del sistema, o las de la carpeta que diga $INSTATYPST_FONTS
+
+[ref]
+paquete = "instatypst-ref"   # copia fija de v1 en ~/.local/share/typst/packages/local/
+version = "0.1.0"
+
+# Los casos de la spec (Spec.MD §2) que el harness debe cubrir; run.py avisa de los que no.
+[spec]
+casos = ["1", "2", "3", "4", "5", "6", "7", "8"]
+
+# ── paridad con v1: `plain`, variant "post", frente a `carteles.liso` ───────
+[[caso]]
+id = "liso-defecto"
+tipo = "paridad"
+preset = "plain"
+spec = ["1"]
+a = { archivo = "tests/plain.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/liso.typ", pagina = 1 }
+
+[[caso]]
+id = "liso-epigrafe"
+tipo = "paridad"
+preset = "plain"
+spec = ["1"]
+a = { archivo = "tests/plain.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/liso.typ", pagina = 2 }
+
+[[caso]]
+id = "liso-story-centrado"
+tipo = "paridad"
+preset = "plain"
+spec = ["1"]
+a = { archivo = "tests/plain.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/liso.typ", pagina = 3 }
+
+[[caso]]
+id = "liso-texto-largo"
+tipo = "paridad"
+preset = "plain"
+spec = ["1"]
+a = { archivo = "tests/plain.typ", pagina = 5 }
+b = { archivo = "tests/harness/ref/liso.typ", pagina = 4 }
+
+[[caso]]
+id = "liso-cuadrado-claro"
+tipo = "paridad"
+preset = "plain"
+spec = ["1"]
+a = { archivo = "tests/plain.typ", pagina = 6 }
+b = { archivo = "tests/harness/ref/liso.typ", pagina = 5 }
+
+# ── paridad con v1: `swiss` frente a `carteles.suizo` ────────────────────────
+[[caso]]
+id = "suizo-cuadrado-frase-larga"
+tipo = "paridad"
+preset = "swiss"
+spec = ["5"]
+a = { archivo = "tests/swiss.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/suizo.typ", pagina = 1 }
+
+[[caso]]
+id = "suizo-story-acento"
+tipo = "paridad"
+preset = "swiss"
+spec = ["5"]
+a = { archivo = "tests/swiss.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/suizo.typ", pagina = 2 }
+
+[[caso]]
+id = "suizo-retrato-sin-planteo"
+tipo = "paridad"
+preset = "swiss"
+spec = ["5"]
+a = { archivo = "tests/swiss.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/suizo.typ", pagina = 3 }
+
+[[caso]]
+id = "suizo-apaisado"
+tipo = "paridad"
+preset = "swiss"
+spec = ["5"]
+a = { archivo = "tests/swiss.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/suizo.typ", pagina = 4 }
+
+# ── paridad con v1: `bauhaus` frente a `carteles.bauhaus` ────────────────────
+[[caso]]
+id = "bauhaus-cuadrado-frase-larga"
+tipo = "paridad"
+preset = "bauhaus"
+spec = ["5"]
+a = { archivo = "tests/bauhaus.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/bauhaus.typ", pagina = 1 }
+
+[[caso]]
+id = "bauhaus-retrato"
+tipo = "paridad"
+preset = "bauhaus"
+spec = ["5"]
+a = { archivo = "tests/bauhaus.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/bauhaus.typ", pagina = 2 }
+
+[[caso]]
+id = "bauhaus-apaisado"
+tipo = "paridad"
+preset = "bauhaus"
+spec = ["5"]
+a = { archivo = "tests/bauhaus.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/bauhaus.typ", pagina = 3 }
+
+[[caso]]
+id = "bauhaus-caso-limite"
+tipo = "paridad"
+preset = "bauhaus"
+spec = ["5"]
+a = { archivo = "tests/bauhaus.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/bauhaus.typ", pagina = 4 }
+
+[[caso]]
+id = "bauhaus-story-paleta-alternativa"
+tipo = "paridad"
+preset = "bauhaus"
+spec = ["5"]
+a = { archivo = "tests/bauhaus.typ", pagina = 5 }
+b = { archivo = "tests/harness/ref/bauhaus.typ", pagina = 5 }
+
+[[caso]]
+id = "error-rol-extra-ajeno"
+tipo = "error"
+preset = "bauhaus"
+spec = ["4"]
+espera = "no tiene la clave \"yellow\""
+fuente = '''
+#import "/src/lib.typ": *
+#frame(preset: "swiss", theme: (yellow: red))[x]
+'''
+
+[[caso]]
+id = "azucar-bauhaus-igual-a-explicita"
+tipo = "igualdad"
+preset = "bauhaus"
+spec = ["1", "2"]
+archivo = "tests/azucar-bauhaus.typ"
+paginas = [1, 2, 3]
+
+# ── paridad con v1: `blueprint` frente a `carteles.plano` ────────────────────
+[[caso]]
+id = "blueprint-retrato"
+tipo = "paridad"
+preset = "blueprint"
+spec = ["5"]
+a = { archivo = "tests/blueprint.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/plano.typ", pagina = 1 }
+
+[[caso]]
+id = "blueprint-cuadrado-acento"
+tipo = "paridad"
+preset = "blueprint"
+spec = ["5"]
+a = { archivo = "tests/blueprint.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/plano.typ", pagina = 2 }
+
+[[caso]]
+id = "blueprint-apaisado-claro"
+tipo = "paridad"
+preset = "blueprint"
+spec = ["5"]
+a = { archivo = "tests/blueprint.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/plano.typ", pagina = 3 }
+
+[[caso]]
+id = "blueprint-guide-arrastra-ink-y-accent"
+tipo = "igualdad"
+preset = "blueprint"
+spec = ["4"]
+archivo = "tests/blueprint.typ"
+paginas = [4, 5]
+
+[[caso]]
+id = "azucar-blueprint-igual-a-explicita"
+tipo = "igualdad"
+preset = "blueprint"
+spec = ["1", "2"]
+archivo = "tests/azucar-blueprint.typ"
+paginas = [1, 2, 3]
+
+# ── paridad con v1: `bands` frente a `carteles.franjas` ───────────────────────
+[[caso]]
+id = "bands-cuadrado-titular-ilustracion"
+tipo = "paridad"
+preset = "bands"
+spec = ["5"]
+a = { archivo = "tests/bands.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/bands.typ", pagina = 1 }
+
+[[caso]]
+id = "bands-otro-fondo"
+tipo = "paridad"
+preset = "bands"
+spec = ["5"]
+a = { archivo = "tests/bands.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/bands.typ", pagina = 2 }
+
+[[caso]]
+id = "bands-retrato-sin-titular"
+tipo = "paridad"
+preset = "bands"
+spec = ["5"]
+a = { archivo = "tests/bands.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/bands.typ", pagina = 3 }
+
+[[caso]]
+id = "bands-vertical-tema-cambiado"
+tipo = "paridad"
+preset = "bands"
+spec = ["5"]
+a = { archivo = "tests/bands.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/bands.typ", pagina = 4 }
+
+[[caso]]
+id = "azucar-bands-igual-a-explicita"
+tipo = "igualdad"
+preset = "bands"
+spec = ["1", "2"]
+archivo = "tests/azucar-bands.typ"
+paginas = [1, 2, 3]
+
+# ── paridad con v1: `proof` frente a `carteles.demostracion` ─────────────────
+[[caso]]
+id = "proof-cuadrado-dos-grupos"
+tipo = "paridad"
+preset = "proof"
+spec = ["5"]
+a = { archivo = "tests/proof.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/proof.typ", pagina = 1 }
+
+[[caso]]
+id = "proof-vertical"
+tipo = "paridad"
+preset = "proof"
+spec = ["5"]
+a = { archivo = "tests/proof.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/proof.typ", pagina = 2 }
+
+[[caso]]
+id = "proof-apaisado"
+tipo = "paridad"
+preset = "proof"
+spec = ["5"]
+a = { archivo = "tests/proof.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/proof.typ", pagina = 3 }
+
+[[caso]]
+id = "proof-un-grupo-lapiz"
+tipo = "paridad"
+preset = "proof"
+spec = ["5"]
+a = { archivo = "tests/proof.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/proof.typ", pagina = 4 }
+
+[[caso]]
+id = "azucar-proof-igual-a-explicita"
+tipo = "igualdad"
+preset = "proof"
+spec = ["1", "2"]
+archivo = "tests/azucar-proof.typ"
+paginas = [1, 2, 3]
+
+# ── paridad con v1: `inscription` frente a `carteles.epigrafe` (15 variantes) ─
+[[caso]]
+id = "epigrafe-pergamino"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/pergamino.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 1 }
+
+[[caso]]
+id = "epigrafe-portada"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/portada.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 2 }
+
+[[caso]]
+id = "epigrafe-lapida"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/lapida.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 3 }
+
+[[caso]]
+id = "epigrafe-epistola"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/epistola.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 4 }
+
+[[caso]]
+id = "epigrafe-cartela"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/cartela.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 5 }
+
+[[caso]]
+id = "epigrafe-hojas"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/hojas.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 6 }
+
+[[caso]]
+id = "epigrafe-bauhaus"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/bauhaus.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 7 }
+
+[[caso]]
+id = "epigrafe-arcos"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/arcos.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 8 }
+
+[[caso]]
+id = "epigrafe-malla"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/malla.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 9 }
+
+[[caso]]
+id = "epigrafe-lineas"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/lineas.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 10 }
+
+[[caso]]
+id = "epigrafe-aura"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/aura.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 11 }
+
+[[caso]]
+id = "epigrafe-pizarra"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/pizarra.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 12 }
+
+[[caso]]
+id = "epigrafe-vitral"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/vitral.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 13 }
+
+[[caso]]
+id = "epigrafe-luto"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/luto.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 14 }
+
+[[caso]]
+id = "epigrafe-amanecer"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["3"]
+a = { archivo = "tests/inscription/amanecer.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 15 }
+
+[[caso]]
+id = "error-variante-epigrafe-desconocida"
+tipo = "error"
+preset = "inscription"
+spec = ["3"]
+espera = "no tiene la variante"
+fuente = '''
+#import "/src/lib.typ": *
+#frame(preset: "inscription", variant: "zzz")[x]
+'''
+
+# ── casos de la spec dentro de V2 ────────────────────────────────────────────
+[[caso]]
+id = "azucar-igual-a-explicita"
+tipo = "igualdad"
+preset = "plain"
+spec = ["2"]
+archivo = "tests/azucar.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "variant-auto-es-omitirla"
+tipo = "igualdad"
+preset = "plain"
+spec = ["3"]
+archivo = "tests/variant-auto.typ"
+paginas = [1, 2]
+
+[[caso]]
+id = "azucar-swiss-igual-a-explicita"
+tipo = "igualdad"
+preset = "swiss"
+spec = ["1", "2"]
+archivo = "tests/azucar-swiss.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "azucar-epigrafe-variant-igual-a-explicita"
+tipo = "igualdad"
+preset = "inscription"
+pesado = true
+spec = ["1", "2"]
+archivo = "tests/azucar-inscription.typ"
+paginas = [1, 2]
+
+# el mismo azúcar contra el render v1 del estilo `luto` (página 14 del ref)
+[[caso]]
+id = "epigrafe-luto-azucar-vs-v1"
+tipo = "paridad"
+preset = "inscription"
+pesado = true
+spec = ["2"]
+a = { archivo = "tests/azucar-inscription.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 14 }
+
+[[caso]]
+id = "plain-elemento-sin-reglas-es-su-cuerpo"
+tipo = "igualdad"
+preset = "plain"
+spec = ["4"]
+archivo = "tests/plain-auto.typ"
+paginas = [1, 2]
+
+[[caso]]
+id = "plain-elemento-anidado-es-su-cuerpo"
+tipo = "igualdad"
+preset = "plain"
+spec = ["4"]
+archivo = "tests/plain-auto.typ"
+paginas = [3, 4]
+
+[[caso]]
+id = "swiss-sin-remate-y-vacio"
+tipo = "tamanos"
+preset = "swiss"
+spec = ["4"]
+archivo = "tests/swiss-sin-remate.typ"
+tamanos = [[1080, 1350], [1080, 1350]]
+
+[[caso]]
+id = "elemento-como-argumento-swiss"
+tipo = "igualdad"
+preset = "swiss"
+spec = ["2"]
+archivo = "tests/elementos-como-argumentos.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "elemento-como-argumento-plain"
+tipo = "igualdad"
+preset = "plain"
+spec = ["2"]
+archivo = "tests/elementos-como-argumentos.typ"
+paginas = [4, 5]
+
+[[caso]]
+id = "error-argumento-que-no-es-elemento"
+tipo = "error"
+preset = "swiss"
+spec = ["1"]
+espera = "swiss: `autor` no es un elemento ni una opción de este preset"
+fuente = '''
+#import "/src/lib.typ": *
+#frame(preset: "swiss", autor: [X])[x]
+'''
+
+[[caso]]
+id = "artboard-por-defecto-del-preset"
+tipo = "tamanos"
+spec = ["4"]
+archivo = "tests/defaults.typ"
+tamanos = [[1080, 1080], [1080, 1080], [1080, 1350], [1080, 1350]]
+
+[[caso]]
+id = "read-parts-no-aplana-listas"
+tipo = "compila"
+spec = ["8"]
+archivo = "tests/core-parts.typ"
+
+[[caso]]
+id = "superbg-tamano-no-entero"
+tipo = "compila"
+archivo = "tests/modules/superbg-tamano.typ"
+
+[[caso]]
+id = "vacio-y-auto"
+tipo = "tamanos"
+preset = "plain"
+spec = ["4"]
+archivo = "tests/vacio.typ"
+tamanos = [[1080, 1350], [1080, 1920], [1080, 1350]]
+
+# ── errores esperados (mensajes de frame, theme y artboard) ──────────────────
+[[caso]]
+id = "error-variant-sin-variantes"
+tipo = "error"
+spec = ["3"]
+espera = "no tiene variantes"
+fuente = '''
+#import "/src/lib.typ": *
+#frame(preset: "swiss", variant: "u")[x]
+'''
+
+[[caso]]
+id = "error-preset-desconocido"
+tipo = "error"
+spec = ["1"]
+espera = "preset desconocido"
+fuente = '''
+#import "/src/lib.typ": *
+#frame(preset: "inexistente")[x]
+'''
+
+[[caso]]
+id = "error-artboard-desconocido"
+tipo = "error"
+spec = ["1"]
+espera = "artboard desconocido"
+fuente = '''
+#import "/src/lib.typ": *
+#frame(artboard: "poster")[x]
+'''
+
+[[caso]]
+id = "error-rol-de-tema"
+tipo = "error"
+spec = ["1"]
+espera = "no tiene la clave \"fondo\""
+fuente = '''
+#import "/src/lib.typ": *
+#frame(theme: (fondo: red))[x]
+'''
+
+[[caso]]
+id = "tema-referencia-al-catalogo"
+tipo = "igualdad"
+preset = "plain"
+spec = ["4"]
+archivo = "tests/tema-catalogo.typ"
+paginas = [1, 2]
+
+[[caso]]
+id = "error-familia-del-catalogo"
+tipo = "error"
+spec = ["4"]
+espera = "familia desconocida"
+fuente = '''
+#import "/src/lib.typ": *
+#frame(theme: (paper: "tw4-piedra-100"))[x]
+'''
+
+[[caso]]
+id = "error-accent-en-plain"
+tipo = "error"
+spec = ["1"]
+espera = "plain: `accent` no es un elemento ni una opción de este preset"
+fuente = '''
+#import "/src/lib.typ": *
+#frame(accent: red)[x]
+'''
+
+# ── módulos: sus propias pruebas (traídas de Instatypst-rework/preset-swiss) ───
+[[caso]]
+id = "vocabulario-no-choca-con-std"
+tipo = "compila"
+spec = ["1"]
+archivo = "tests/vocabulario.typ"
+
+[[caso]]
+id = "modulos-se-importan-solos"
+tipo = "compila"
+archivo = "tests/modules/importa.typ"
+
+[[caso]]
+id = "color-derivadores-y-apca"
+tipo = "compila"
+archivo = "tests/modules/derivadores.typ"
+
+[[caso]]
+id = "superbg-contraste-sobre-color"
+tipo = "compila"
+archivo = "tests/modules/superbg-color.typ"
+
+[[caso]]
+id = "color-verificadores"
+tipo = "compila"
+archivo = "tests/modules/verificadores.typ"
+
+# ── arquitectura: el grafo de imports (Spec, Anexo A) ────────────────────────
+# modules/   subsistemas autónomos: no importan nada fuera de su carpeta salvo
+#            otro módulo declarado en su `puede`
+# core/      parts, artboard, theme, pliego          frame, elements: sobre core
+# resources/ los recursos que consumen los presets, sobre los módulos
+# plain/     la base: lienzo + variantes             presets/: plain + reglas
+# lib        la tabla de nombres; nadie la importa
+# Una capa con `aislar = 2` no se importa entre sus subcarpetas: presets/swiss no
+# puede importar presets/inscription.
+[[caso]]
+id = "capas-sin-imports-laterales"
+tipo = "capas"
+raiz = "src"
+capas = [
+  { nombre = "validate",  archivos = ["modules/validate/*"],  puede = [] },
+  { nombre = "color",     archivos = ["modules/color/*"],     puede = ["color", "validate"] },
+  { nombre = "typography", archivos = ["modules/typography/*"], puede = ["typography", "validate", "color"] },
+  { nombre = "superbg",   archivos = ["modules/superbg/*"],   puede = ["superbg", "color"] },
+  { nombre = "fleurones", archivos = ["modules/fleurones/*"], puede = ["fleurones", "typography"] },
+  { nombre = "theme-v1",  archivos = ["modules/theme-v1/*"],  puede = ["theme-v1", "color"] },
+  { nombre = "core",      archivos = ["core/*"],              puede = [] },
+  { nombre = "frame",     archivos = ["frame.typ"],           puede = ["core"] },
+  { nombre = "elements",  archivos = ["elements.typ"],        puede = ["core"] },
+  { nombre = "resources", archivos = ["resources/*"],         puede = ["resources", "theme-v1", "color", "typography", "fleurones", "superbg"], aislar = 2 },
+  { nombre = "plain",     archivos = ["plain/*"],             puede = ["plain", "core", "frame", "color", "typography"] },
+  { nombre = "presets",   archivos = ["presets/*"],           puede = ["presets", "core", "frame", "plain", "resources", "color", "superbg", "fleurones"], aislar = 2 },
+  { nombre = "lib",       archivos = ["lib.typ"],             puede = ["core", "frame", "elements", "plain", "presets"] },
+]
+
+# ── paridad con v1: `mosaic` frente a `carteles.mosaico` ─────────────────────
+[[caso]]
+id = "mosaic-variante-c"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 1 }
+
+[[caso]]
+id = "mosaic-variante-u"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 2 }
+
+[[caso]]
+id = "mosaic-variante-u-invertida"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 3 }
+
+[[caso]]
+id = "mosaic-texto-c"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 4 }
+
+[[caso]]
+id = "mosaic-texto-u"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 5 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 5 }
+
+[[caso]]
+id = "mosaic-texto-u-invertida"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 6 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 6 }
+
+[[caso]]
+id = "mosaic-story-paleta-alternativa"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 7 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 7 }
+
+[[caso]]
+id = "mosaic-story-texto"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 8 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 8 }
+
+[[caso]]
+id = "mosaic-cuadrado-texto"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 9 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 9 }
+
+[[caso]]
+id = "mosaic-apaisado-texto"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 10 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 10 }
+
+[[caso]]
+id = "mosaic-titulo-largo-pila-cede"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 11 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 11 }
+
+[[caso]]
+id = "mosaic-area-70"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 12 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 12 }
+
+[[caso]]
+id = "mosaic-arte-85-ancla-abajo"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 13 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 13 }
+
+[[caso]]
+id = "mosaic-apaisado-ancla-derecha"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 14 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 14 }
+
+[[caso]]
+id = "mosaic-arte-auto"
+tipo = "paridad"
+preset = "mosaic"
+spec = ["5"]
+a = { archivo = "tests/mosaic.typ", pagina = 15 }
+b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 15 }
+
+[[caso]]
+id = "azucar-mosaic-igual-a-explicita"
+tipo = "igualdad"
+preset = "mosaic"
+spec = ["1", "2"]
+archivo = "tests/azucar-mosaic.typ"
+paginas = [1, 2, 3]
+
+# ── paridad con v1: `tiles` frente a `carteles.teselas` ───────────────────────
+[[caso]]
+id = "tiles-retrato-autor"
+tipo = "paridad"
+preset = "tiles"
+spec = ["5"]
+a = { archivo = "tests/tiles.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/teselas.typ", pagina = 1 }
+
+[[caso]]
+id = "tiles-cuadrado"
+tipo = "paridad"
+preset = "tiles"
+spec = ["5"]
+a = { archivo = "tests/tiles.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/teselas.typ", pagina = 2 }
+
+[[caso]]
+id = "tiles-story-paleta-por-tema"
+tipo = "paridad"
+preset = "tiles"
+spec = ["5"]
+a = { archivo = "tests/tiles.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/teselas.typ", pagina = 3 }
+
+[[caso]]
+id = "tiles-frase-larga-se-achica"
+tipo = "paridad"
+preset = "tiles"
+spec = ["5"]
+a = { archivo = "tests/tiles.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/teselas.typ", pagina = 4 }
+
+[[caso]]
+id = "tiles-palabra-larga-cuerpo-9"
+tipo = "paridad"
+preset = "tiles"
+spec = ["5"]
+a = { archivo = "tests/tiles.typ", pagina = 5 }
+b = { archivo = "tests/harness/ref/teselas.typ", pagina = 5 }
+
+[[caso]]
+id = "azucar-tiles-igual-a-explicita"
+tipo = "igualdad"
+preset = "tiles"
+spec = ["1", "2"]
+archivo = "tests/azucar-tiles.typ"
+paginas = [1, 2, 3]
+
+# ── paridad con v1: `leaves` frente a `carteles.hojas` ───────────────────────
+[[caso]]
+id = "leaves-ref-flower-portada"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 1 }
+
+[[caso]]
+id = "leaves-ref-diagonal-portada"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 2 }
+
+[[caso]]
+id = "leaves-ref-pattern-portada"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 3 }
+
+[[caso]]
+id = "leaves-flower-retrato"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 4 }
+
+[[caso]]
+id = "leaves-diagonal-cuadrado"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 5 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 5 }
+
+[[caso]]
+id = "leaves-pattern-story"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 6 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 6 }
+
+[[caso]]
+id = "leaves-flower-apaisado"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 7 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 7 }
+
+[[caso]]
+id = "leaves-diagonal-apaisado"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 8 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 8 }
+
+[[caso]]
+id = "leaves-pattern-apaisado"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 9 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 9 }
+
+[[caso]]
+id = "leaves-paleta-propia"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 10 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 10 }
+
+[[caso]]
+id = "leaves-titulo-largo-frase-larga"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 11 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 11 }
+
+[[caso]]
+id = "leaves-flower-solo-titulo"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 12 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 12 }
+
+[[caso]]
+id = "leaves-pattern-frase-larga"
+tipo = "paridad"
+preset = "leaves"
+spec = ["5"]
+a = { archivo = "tests/leaves.typ", pagina = 13 }
+b = { archivo = "tests/harness/ref/hojas.typ", pagina = 13 }
+
+[[caso]]
+id = "leaves-nada-es-obligatorio"
+tipo = "igualdad"
+preset = "leaves"
+spec = ["4"]
+archivo = "tests/leaves-sin-titulo.typ"
+paginas = [1, 2]
+
+[[caso]]
+id = "leaves-cuerpo-vacio-y-elemento-ajeno"
+tipo = "tamanos"
+preset = "leaves"
+spec = ["4"]
+archivo = "tests/leaves-sin-titulo.typ"
+tamanos = [[1080, 1350], [1080, 1350], [1080, 1350], [1080, 1350]]
+
+[[caso]]
+id = "azucar-leaves-igual-a-explicita"
+tipo = "igualdad"
+preset = "leaves"
+spec = ["1", "2"]
+archivo = "tests/azucar-leaves.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "obituary-lamina"
+tipo = "paridad"
+preset = "obituary"
+spec = ["5"]
+a = { archivo = "tests/obituary.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/esquela.typ", pagina = 1 }
+
+[[caso]]
+id = "obituary-crucetas"
+tipo = "paridad"
+preset = "obituary"
+spec = ["5"]
+a = { archivo = "tests/obituary.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/esquela.typ", pagina = 2 }
+
+[[caso]]
+id = "obituary-celosia-cuadrado"
+tipo = "paridad"
+preset = "obituary"
+spec = ["5"]
+a = { archivo = "tests/obituary.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/esquela.typ", pagina = 3 }
+
+[[caso]]
+id = "obituary-ojivas-story-nombre-largo"
+tipo = "paridad"
+preset = "obituary"
+spec = ["5"]
+a = { archivo = "tests/obituary.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/esquela.typ", pagina = 4 }
+
+[[caso]]
+id = "azucar-obituary-igual-a-explicita"
+tipo = "igualdad"
+preset = "obituary"
+spec = ["1", "2"]
+archivo = "tests/azucar-obituary.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "folio-cuadrado-lamina"
+tipo = "paridad"
+preset = "folio"
+spec = ["5"]
+a = { archivo = "tests/folio.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/folio.typ", pagina = 1 }
+
+[[caso]]
+id = "folio-cuadrado-lises-texto-largo"
+tipo = "paridad"
+preset = "folio"
+spec = ["5"]
+a = { archivo = "tests/folio.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/folio.typ", pagina = 2 }
+
+[[caso]]
+id = "folio-retrato-cresteria"
+tipo = "paridad"
+preset = "folio"
+spec = ["5"]
+a = { archivo = "tests/folio.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/folio.typ", pagina = 3 }
+
+[[caso]]
+id = "azucar-folio-igual-a-explicita"
+tipo = "igualdad"
+preset = "folio"
+spec = ["1", "2"]
+archivo = "tests/azucar-folio.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "azucar-folio-glosa-tres-formas"
+tipo = "igualdad"
+preset = "folio"
+spec = ["1", "2"]
+archivo = "tests/azucar-folio-glosa.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "bordered-quote-cuadrado-vino-tamano"
+tipo = "paridad"
+preset = "bordered-quote"
+spec = ["5"]
+a = { archivo = "tests/bordered-quote.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/bordered-quote.typ", pagina = 1 }
+
+[[caso]]
+id = "bordered-quote-papel-arriba-cartuchos"
+tipo = "paridad"
+preset = "bordered-quote"
+spec = ["5"]
+a = { archivo = "tests/bordered-quote.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/bordered-quote.typ", pagina = 2 }
+
+[[caso]]
+id = "bordered-quote-vertical-arriba-abajo-follaje"
+tipo = "paridad"
+preset = "bordered-quote"
+spec = ["5"]
+a = { archivo = "tests/bordered-quote.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/bordered-quote.typ", pagina = 3 }
+
+[[caso]]
+id = "bordered-quote-abajo-flores"
+tipo = "paridad"
+preset = "bordered-quote"
+spec = ["5"]
+a = { archivo = "tests/bordered-quote.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/bordered-quote.typ", pagina = 4 }
+
+[[caso]]
+id = "azucar-bordered-quote-igual-a-explicita"
+tipo = "igualdad"
+preset = "bordered-quote"
+spec = ["1", "2"]
+archivo = "tests/azucar-bordered-quote.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "bordered-chapter-cuadrado-columna"
+tipo = "paridad"
+preset = "bordered-chapter"
+spec = ["5"]
+a = { archivo = "tests/bordered-chapter.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/bordered-chapter.typ", pagina = 1 }
+
+[[caso]]
+id = "bordered-chapter-historia-lateral-cartuchos"
+tipo = "paridad"
+preset = "bordered-chapter"
+spec = ["5"]
+a = { archivo = "tests/bordered-chapter.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/bordered-chapter.typ", pagina = 2 }
+
+[[caso]]
+id = "azucar-bordered-chapter-igual-a-explicita"
+tipo = "igualdad"
+preset = "bordered-chapter"
+spec = ["1", "2"]
+archivo = "tests/azucar-bordered-chapter.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "bordered-question-cuadrado-izquierda-ojivas"
+tipo = "paridad"
+preset = "bordered-question"
+spec = ["5"]
+a = { archivo = "tests/bordered-question.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/bordered-question.typ", pagina = 1 }
+
+[[caso]]
+id = "bordered-question-vertical-sin-orla-pista"
+tipo = "paridad"
+preset = "bordered-question"
+spec = ["5"]
+a = { archivo = "tests/bordered-question.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/bordered-question.typ", pagina = 2 }
+
+[[caso]]
+id = "azucar-bordered-question-igual-a-explicita"
+tipo = "igualdad"
+preset = "bordered-question"
+spec = ["1", "2"]
+archivo = "tests/azucar-bordered-question.typ"
+paginas = [1, 2, 3]
+
+# ── paridad con v1: `event` frente a `carteles.evento` ───────────────────────
+[[caso]]
+id = "event-retrato-completo"
+tipo = "paridad"
+preset = "event"
+spec = ["5"]
+a = { archivo = "tests/event.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/evento.typ", pagina = 1 }
+
+[[caso]]
+id = "event-story"
+tipo = "paridad"
+preset = "event"
+spec = ["5"]
+a = { archivo = "tests/event.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/evento.typ", pagina = 2 }
+
+[[caso]]
+id = "event-cuadrado-titulo-largo"
+tipo = "paridad"
+preset = "event"
+spec = ["5"]
+a = { archivo = "tests/event.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/evento.typ", pagina = 3 }
+
+[[caso]]
+id = "event-apaisado-sin-llamada"
+tipo = "paridad"
+preset = "event"
+spec = ["5"]
+a = { archivo = "tests/event.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/evento.typ", pagina = 4 }
+
+[[caso]]
+id = "azucar-event-igual-a-explicita"
+tipo = "igualdad"
+preset = "event"
+spec = ["1", "2"]
+archivo = "tests/azucar-event.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "timeline-retrato-2-conclusion"
+tipo = "paridad"
+preset = "timeline"
+spec = ["5"]
+a = { archivo = "tests/timeline.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/linea-tiempo.typ", pagina = 1 }
+
+[[caso]]
+id = "timeline-story-aire-maximo"
+tipo = "paridad"
+preset = "timeline"
+spec = ["5"]
+a = { archivo = "tests/timeline.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/linea-tiempo.typ", pagina = 2 }
+
+[[caso]]
+id = "timeline-cuadrado-sin-conclusion"
+tipo = "paridad"
+preset = "timeline"
+spec = ["5"]
+a = { archivo = "tests/timeline.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/linea-tiempo.typ", pagina = 3 }
+
+[[caso]]
+id = "timeline-cuadrado-5-se-achica"
+tipo = "paridad"
+preset = "timeline"
+spec = ["5"]
+a = { archivo = "tests/timeline.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/linea-tiempo.typ", pagina = 4 }
+
+[[caso]]
+id = "timeline-apaisado"
+tipo = "paridad"
+preset = "timeline"
+spec = ["5"]
+a = { archivo = "tests/timeline.typ", pagina = 5 }
+b = { archivo = "tests/harness/ref/linea-tiempo.typ", pagina = 5 }
+
+[[caso]]
+id = "azucar-timeline-igual-a-explicita"
+tipo = "igualdad"
+preset = "timeline"
+spec = ["1", "2"]
+archivo = "tests/azucar-timeline.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "contrast-retrato"
+tipo = "paridad"
+preset = "contrast"
+spec = ["5"]
+a = { archivo = "tests/contrast.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/contraste.typ", pagina = 1 }
+
+[[caso]]
+id = "contrast-story"
+tipo = "paridad"
+preset = "contrast"
+spec = ["5"]
+a = { archivo = "tests/contrast.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/contraste.typ", pagina = 2 }
+
+[[caso]]
+id = "contrast-apaisado"
+tipo = "paridad"
+preset = "contrast"
+spec = ["5"]
+a = { archivo = "tests/contrast.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/contraste.typ", pagina = 3 }
+
+[[caso]]
+id = "contrast-cuadrado-muchos-items"
+tipo = "paridad"
+preset = "contrast"
+spec = ["5"]
+a = { archivo = "tests/contrast.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/contraste.typ", pagina = 4 }
+
+[[caso]]
+id = "azucar-contrast-igual-a-explicita"
+tipo = "igualdad"
+preset = "contrast"
+spec = ["1", "2"]
+archivo = "tests/azucar-contrast.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "tip-retrato-completo"
+tipo = "paridad"
+preset = "tip"
+spec = ["5"]
+a = { archivo = "tests/tip.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/consejo.typ", pagina = 1 }
+
+[[caso]]
+id = "tip-story"
+tipo = "paridad"
+preset = "tip"
+spec = ["5"]
+a = { archivo = "tests/tip.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/consejo.typ", pagina = 2 }
+
+[[caso]]
+id = "tip-cuadrado-titulo-largo"
+tipo = "paridad"
+preset = "tip"
+spec = ["5"]
+a = { archivo = "tests/tip.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/consejo.typ", pagina = 3 }
+
+[[caso]]
+id = "tip-apaisado-tema-azul"
+tipo = "paridad"
+preset = "tip"
+spec = ["5"]
+a = { archivo = "tests/tip.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/consejo.typ", pagina = 4 }
+
+[[caso]]
+id = "azucar-tip-igual-a-explicita"
+tipo = "igualdad"
+preset = "tip"
+spec = ["1", "2"]
+archivo = "tests/azucar-tip.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "hinge-apaisado-3-hojas"
+tipo = "paridad"
+preset = "hinge"
+spec = ["5"]
+a = { archivo = "tests/hinge.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/gozne.typ", pagina = 1 }
+
+[[caso]]
+id = "hinge-apaisado-grande-4-hojas-paleta"
+tipo = "paridad"
+preset = "hinge"
+spec = ["5"]
+a = { archivo = "tests/hinge.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/gozne.typ", pagina = 2 }
+
+[[caso]]
+id = "hinge-retrato-2-hojas"
+tipo = "paridad"
+preset = "hinge"
+spec = ["5"]
+a = { archivo = "tests/hinge.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/gozne.typ", pagina = 3 }
+
+[[caso]]
+id = "hinge-story-5-hojas"
+tipo = "paridad"
+preset = "hinge"
+spec = ["5"]
+a = { archivo = "tests/hinge.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/gozne.typ", pagina = 4 }
+
+[[caso]]
+id = "hinge-cuadrado-3-hojas"
+tipo = "paridad"
+preset = "hinge"
+spec = ["5"]
+a = { archivo = "tests/hinge.typ", pagina = 5 }
+b = { archivo = "tests/harness/ref/gozne.typ", pagina = 5 }
+
+[[caso]]
+id = "azucar-hinge-igual-a-explicita"
+tipo = "igualdad"
+preset = "hinge"
+spec = ["1", "2"]
+archivo = "tests/azucar-hinge.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "stairs-story"
+tipo = "paridad"
+preset = "stairs"
+spec = ["5"]
+a = { archivo = "tests/stairs.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/escalera.typ", pagina = 1 }
+
+[[caso]]
+id = "stairs-retrato"
+tipo = "paridad"
+preset = "stairs"
+spec = ["5"]
+a = { archivo = "tests/stairs.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/escalera.typ", pagina = 2 }
+
+[[caso]]
+id = "stairs-cuadrado-climax-izquierda"
+tipo = "paridad"
+preset = "stairs"
+spec = ["5"]
+a = { archivo = "tests/stairs.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/escalera.typ", pagina = 3 }
+
+[[caso]]
+id = "stairs-apaisado-chico"
+tipo = "paridad"
+preset = "stairs"
+spec = ["5"]
+a = { archivo = "tests/stairs.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/escalera.typ", pagina = 4 }
+
+[[caso]]
+id = "stairs-apaisado-fullhd-climax-derecha"
+tipo = "paridad"
+preset = "stairs"
+spec = ["5"]
+a = { archivo = "tests/stairs.typ", pagina = 5 }
+b = { archivo = "tests/harness/ref/escalera.typ", pagina = 5 }
+
+[[caso]]
+id = "azucar-stairs-igual-a-explicita"
+tipo = "igualdad"
+preset = "stairs"
+spec = ["1", "2"]
+archivo = "tests/azucar-stairs.typ"
+paginas = [1, 2, 3]
+
+[[caso]]
+id = "social-quote-story-tarjeta-foto-arriba-fondo-verde"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 1 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 1 }
+
+[[caso]]
+id = "social-quote-cuadrado-cita-corta-comilla"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 2 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 2 }
+
+[[caso]]
+id = "social-quote-sangre"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 3 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 3 }
+
+[[caso]]
+id = "social-quote-abierta-lado"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 4 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 4 }
+
+[[caso]]
+id = "social-quote-apaisado"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 5 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 5 }
+
+[[caso]]
+id = "social-quote-marca-y-notas"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 6 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 6 }
+
+[[caso]]
+id = "social-quote-clasico-campos-de-contenido"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 7 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 7 }
+
+[[caso]]
+id = "social-quote-post"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 8 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 8 }
+
+[[caso]]
+id = "social-quote-chat-story"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 9 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 9 }
+
+[[caso]]
+id = "social-quote-editorial-lado"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 10 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 10 }
+
+[[caso]]
+id = "social-quote-paper-comilla-foto"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 11 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 11 }
+
+[[caso]]
+id = "social-quote-chalkboard-apaisada"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 12 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 12 }
+
+[[caso]]
+id = "social-quote-clipping-cita-larga"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 13 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 13 }
+
+[[caso]]
+id = "social-quote-aura-linkedin"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 14 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 14 }
+
+[[caso]]
+id = "social-quote-minimal"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 15 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 15 }
+
+[[caso]]
+id = "social-quote-underline-story-arriba"
+tipo = "paridad"
+preset = "social-quote"
+spec = ["5"]
+a = { archivo = "tests/social-quote.typ", pagina = 16 }
+b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 16 }
+
+[[caso]]
+id = "azucar-social-quote-igual-a-explicita"
+tipo = "igualdad"
+preset = "social-quote"
+spec = ["1", "2"]
+archivo = "tests/azucar-social-quote.typ"
+paginas = [1, 2, 3]
