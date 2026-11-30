@@ -359,6 +359,11 @@ comparan los SVG de `tests/` y de `.labs/Walltypst-Framed/ejemplos/` antes y des
   un preset que importa otro preset**: rompe §1.9. La excepción desaparece al
   replantearlo: una sola `quotation` con todas las variantes sobre `plain`. Sin hacer;
   mientras tanto `lib` registra `inscription` como el extendido.
+  **Además** (antes un punto aparte): los 15 estilos de v1 no pasan por `plain`. Cada
+  uno (`variants/<estilo>.typ`) dibuja su propia página con el código de v1, traduce
+  los roles de V2 a los de v1 (`_a-v1`: `paper` → `fondo`…) y depende de `_legado/`
+  (`_base`, `_temas`). Hay que partir cada estilo en fondo (superbg) y reglas, de a
+  uno, vigilando la paridad; es el grueso del replanteo.
 - **El papel de una variante.** El lienzo del scaffold pinta siempre `tm.paper`; las
   variantes `u` y `u-inverted` de `mosaic` usan otro rol como papel y lo tapan con
   un rectángulo. Convendría que el scaffold aceptara qué rol es el papel.
@@ -371,11 +376,6 @@ comparan los SVG de `tests/` y de `.labs/Walltypst-Framed/ejemplos/` antes y des
   `plain/scaffold.typ` y `frame.typ`, pero `presets` puede importar `core`, `color`,
   `superbg`, `fleurones` y `resources` porque `inscription` (legado) los usa. Cuando
   `inscription` pase al scaffold, la capa se estrecha.
-- **`inscription` no pasa por `plain`.** Cada uno de sus 15 estilos
-  (`variants/<estilo>.typ`) dibuja su propia página con el código de v1, traduce los
-  roles de V2 a los de v1 (`_a-v1`: `paper` → `fondo`…) y depende de `_legado/`
-  (`_base`, `_temas`). Hay que partir cada estilo en fondo (superbg) y reglas, de a
-  uno, vigilando la paridad.
 - **El autoajuste de v1 sigue en `_legado/_base.typ`** (`ajustar-alto`), que usan los
   estilos de `inscription`. `plain` "post" y `swiss` ya usan el del scaffold
   (`ctx.fit-down`, `ctx.fit-width`).
