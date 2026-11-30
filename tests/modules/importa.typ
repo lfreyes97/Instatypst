@@ -31,3 +31,10 @@ ok
 #assert(clock.sky("22:00").height == 0.24 and clock.sky("12:00").sun == rgb("#f4c44e"), message: "clock: cielo")
 #import "/src/modules/calendar/calendar.typ" as calendar
 #assert(type(calendar.month) == function and type(clock.readout) == function, message: "calendar y clock: month y readout")
+
+// la API pública de recursos sale de lib con los nombres de v1
+#import "/src/lib.typ" as lib
+#assert(type(lib.fleurones.vineta) == function and type(lib.superbg.superbg) == function, message: "lib: fleurones y superbg")
+#assert(lib.curvas.tipos == lib.topography.tipos and type(lib.palettes.tw4.get("blue", 500)) == color, message: "lib: curvas, palettes")
+#assert("suizo" in (lib.pairings.names)() and type((lib.pairings.resolve)("suizo")) == dictionary, message: "lib: pairings")
+#assert(type(lib.capitular) == function and type(lib.capitular-ornamentada) == function, message: "lib: capitular")

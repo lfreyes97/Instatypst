@@ -269,12 +269,19 @@ Solo en el commit `09e5fff` (no en `main`): `lamina`, `marca`, `estilo`, `consej
 `evento`, `contraste` y `carteles/firmas.typ`. `marca` es un recurso, atado a la
 decisión sobre `brand` (§4).
 
-### 2.3 La API pública que `lib` no exporta
+### 2.3 La API pública de recursos: hecha
 
-`capitular`, `capitular-ornamentada`, `fleurones.orla`/`.guarda`/`.vineta`,
-`superbg`, `palettes` y `pairings` existen en V2 como módulos o recursos, pero
-`src/lib.typ` no los exporta. Los proyectos que usan el paquete los necesitan
-(§5.2: `fleurones` 43 usos, `capitular` 14, `superbg` 13).
+`lib` exporta (30 nov 2026), con los nombres de v1: `fleurones`, `superbg` y `palettes`
+(módulos, con su espacio de nombres), `curvas` (alias de `topography`; v1 la llamaba
+así), `pairings` (con `names`, `get` y `resolve`, ahora en `modules/typography`),
+`capitular`, `capitular-ornamentada` e `inicial-ornamentada`. `tests/modules/importa.typ`
+lo comprueba. **Lo que sigue bloqueando §5.2** no es esto: un grep de los proyectos
+(`Post`, `Kuyper`, `unotypst`, `grammata`, `CoverBook`) da `carteles.*` como lo más usado
+(`suizo` 34, `liso` 25, `epigrafe` 13, `demostracion` 12, `rayar` 9, `hoja` 6…), es
+decir, los presets de v1 con su firma de v1, y `theme` (`theme.define`, `theme(paleta:…)`,
+de `modules/theme-v1`, que `lib` no exporta). Migrarlos es pasar cada llamada a
+`frame(preset: …)`; `rayar`, `hoja`, `lienzo-orlado`, `temas-orla`, `reticula` y
+`cuerpo-al-ancho` no tienen equivalente todavía.
 
 ### 2.4 Lo que el contrato describe y no existe
 
@@ -652,8 +659,8 @@ el rol `dark`, y V2 usa la `ink` del tema). Están registrados en `src/lib.typ` 
 ## 7. Orden sugerido
 
 1. ~~Cerrar el volcado~~ (hecho el 30 nov 2026: pruebas traídas y `.labs/Walltypst-Framed` retirado; `.labs/` queda como el lugar para probar propuestas).
-2. **Que `lib` exporte la API pública de recursos** (§2.3), para poder migrar los
-   proyectos de §5.2.
+2. ~~Que `lib` exporte la API pública de recursos~~ (hecho, §2.3). Falta migrar las llamadas
+   `carteles.*` de los proyectos de §5.2.
 3. **Los ayudantes de `core/parts`** (§3.1, tanda 3, punto 3): no necesitan decisión y
    simplifican cinco presets.
 4. **La tabla de nombres de los recursos** y su implementación, de a uno: cada recurso

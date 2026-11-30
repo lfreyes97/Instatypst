@@ -137,3 +137,14 @@
 
 // El motor de pasadas de tinta y ajuste de texto, expuesto con el módulo.
 #let glitcher = glitcher
+
+// Las parejas tipográficas con la forma de v1 (`pairings.names()`, `.get(n)`, `.resolve(n)`).
+// `resolve` da rol → familia, listo para `fonts:`.
+#import "font-pairings.typ": library as _pairings
+#import "fonts.typ": resolve-fonts
+#let pairings = (
+  library: _pairings,
+  names: () => _pairings.keys(),
+  get: name => { assert(name in _pairings, message: "pareja desconocida: " + name + " (hay: " + _pairings.keys().join(", ") + ")"); _pairings.at(name) },
+  resolve: name => resolve-fonts(name, name),
+)

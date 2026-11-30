@@ -17,6 +17,8 @@
 //  Cada preset exporta su frame con su nombre: el frame genérico con el preset
 //  ya puesto (`DEUDA.md` §1.5, caso 2).
 //  Elementos: los 26 de elements.typ (`quote` y `list` son los de Typst).
+//  Recursos públicos (nombres de v1): `fleurones`, `superbg`, `curvas` (= `topography`),
+//  `palettes`, `pairings`, `capitular`, `capitular-ornamentada`, `inicial-ornamentada`.
 //
 //  lib es el único que conoce todos los presets: aquí está la tabla de nombres.
 //  Ningún archivo del paquete importa lib.
@@ -25,6 +27,15 @@
 #import "frame.typ" as _frame
 #import "elements.typ": *
 #import "/src/core/artboard.typ": formats
+// La API pública de recursos, con los nombres de v1 (DEUDA.md §2.3).
+#import "/src/modules/fleurones/fleurones.typ" as fleurones
+#import "/src/modules/superbg/lib.typ" as superbg
+#import "/src/modules/topography/topography.typ" as topography
+#import "/src/modules/color/palettes.typ": palettes
+#import "/src/modules/typography/typography.typ": pairings
+#import "/src/resources/dropcaps/dropcaps.typ": capitular, capitular-ornamentada, inicial-ornamentada
+// v1 llamaba `curvas` a lo que ahora es `topography`; el alias no rompe `curvas.campo`.
+#let curvas = topography
 #import "/src/plain/plain.typ": plain, preset as _plain
 #import "/src/presets/swiss/swiss.typ": swiss, preset as _swiss
 #import "/src/presets/inscription/extended.typ": inscription, preset as _inscription
