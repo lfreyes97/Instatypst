@@ -651,7 +651,7 @@ el rol `dark`, y V2 usa la `ink` del tema). Están registrados en `src/lib.typ` 
 
 ## 7. Orden sugerido
 
-1. ~~Cerrar el volcado~~ (hecho el 30 nov 2026: pruebas traídas y `.labs/` retirado).
+1. ~~Cerrar el volcado~~ (hecho el 30 nov 2026: pruebas traídas y `.labs/Walltypst-Framed` retirado; `.labs/` queda como el lugar para probar propuestas).
 2. **Que `lib` exporte la API pública de recursos** (§2.3), para poder migrar los
    proyectos de §5.2.
 3. **Los ayudantes de `core/parts`** (§3.1, tanda 3, punto 3): no necesitan decisión y
