@@ -35,7 +35,7 @@
 #import "/src/plain/scaffold.typ": scaffold
 #import "/src/frame.typ": frame
 #import "/src/modules/superbg/lib.typ": superbg
-#import "/src/presets/inscription/inscription.typ" as v2
+#import "inscription.typ" as v2
 #import "/src/modules/typography/typography.typ": glitcher
 #import "/src/modules/grid/grid.typ": reticula
 #import "/src/core/blocks.typ": verse-block, in-cell

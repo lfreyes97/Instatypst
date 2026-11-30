@@ -4,9 +4,10 @@
 //    frame(preset:, variant:, artboard:, theme:, accent:, brand:, ..options, body)
 //
 //  Presets, por nombre (entre paréntesis, el nombre en v1): 22, todos los de
-//  carteles menos lamina.
+//  carteles menos lamina, y 3 de WallTypst (`timepiece`, `anaglyph`, `tableau`; nombres
+//  provisionales, DEUDA.md §6).
 //    "plain" (el lienzo; su variante "post" es liso), "swiss" (suizo),
-//    "inscription" (epigrafe; 15 variantes), "bauhaus", "blueprint" (plano),
+//    "inscription" (epigrafe; 15 variantes de v1 y 5 de WallTypst), "bauhaus", "blueprint" (plano),
 //    "bands" (franjas), "proof" (demostracion), "mosaic" (mosaico), "tiles"
 //    (teselas), "leaves" (hojas), "obituary" (esquela), "folio",
 //    "bordered-quote", "bordered-chapter", "bordered-question" (las orlas),
@@ -26,7 +27,7 @@
 #import "/src/core/artboard.typ": formats
 #import "/src/plain/plain.typ": plain, preset as _plain
 #import "/src/presets/swiss/swiss.typ": swiss, preset as _swiss
-#import "/src/presets/inscription/inscription.typ": inscription, preset as _inscription
+#import "/src/presets/inscription/extended.typ": inscription, preset as _inscription
 #import "/src/presets/bauhaus/bauhaus.typ": bauhaus, preset as _bauhaus
 #import "/src/presets/blueprint/blueprint.typ": blueprint, preset as _blueprint
 #import "/src/presets/bands/bands.typ": bands, preset as _bands
@@ -46,6 +47,9 @@
 #import "/src/presets/hinge/hinge.typ": hinge, preset as _hinge
 #import "/src/presets/stairs/stairs.typ": stairs, preset as _stairs
 #import "/src/presets/social-quote/social-quote.typ": social-quote, preset as _social-quote
+#import "/src/presets/timepiece/timepiece.typ": timepiece, preset as _timepiece
+#import "/src/presets/anaglyph/anaglyph.typ": anaglyph, preset as _anaglyph
+#import "/src/presets/tableau/tableau.typ": tableau, preset as _tableau
 
 #let _presets = (
   plain: _plain,
@@ -70,6 +74,9 @@
   hinge: _hinge,
   stairs: _stairs,
   social-quote: _social-quote,
+  timepiece: _timepiece,
+  anaglyph: _anaglyph,
+  tableau: _tableau,
 )
 
 // El frame público: el genérico, con los nombres resueltos. `preset: auto` es plain.

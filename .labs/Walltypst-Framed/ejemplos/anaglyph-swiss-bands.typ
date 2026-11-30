@@ -1,6 +1,6 @@
 // anaglyph, variante "swiss-bands": `bandas-suizas` de WallTypst. Compilar desde la raíz del repo.
 #import "/src/lib.typ": main, author, work
-#import "/.labs/Walltypst-Framed/src/anaglyph.typ": anaglyph
+#import "/src/presets/anaglyph/anaglyph.typ": anaglyph
 
 #anaglyph(variant: "swiss-bands", artboard: (1920, 1080))[
   #main[Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.]

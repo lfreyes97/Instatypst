@@ -2,7 +2,7 @@
 // Compilar desde la raíz del repo:
 //   typst compile --root . .labs/Walltypst-Framed/ejemplos/timepiece-month.typ out.svg
 #import "/src/lib.typ": calendar
-#import "/.labs/Walltypst-Framed/src/timepiece.typ": timepiece
+#import "/src/presets/timepiece/timepiece.typ": timepiece
 
 #timepiece(artboard: (1920, 1080))[
   #calendar(year: 2026, month: 12, today: 3,

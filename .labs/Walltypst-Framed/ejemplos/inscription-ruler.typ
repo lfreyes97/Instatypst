@@ -1,6 +1,6 @@
 // inscription, variante "ruler": `escala-versiculos` de WallTypst (muestra verso.json). Compilar desde la raíz del repo.
 #import "/src/lib.typ": verse, work, ruler
-#import "/.labs/Walltypst-Framed/src/inscription.typ": inscription
+#import "/src/presets/inscription/extended.typ": inscription
 
 #inscription(variant: "ruler", artboard: (1920, 1080))[
   #ruler(total: 66, current: 22)

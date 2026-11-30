@@ -1,5 +1,9 @@
 # Walltypst-Framed — fase 2: adaptar a V2
 
+> **Migrado (30 nov 2026).** Los presets viven ahora en `src/presets/{timepiece,anaglyph,tableau}` y
+> `src/presets/inscription/extended.typ`; los ayudantes en `src/modules/{helpers,i18n,clock,grid,topography}`
+> y `src/core/blocks.typ`; `glitcher` en `src/modules/typography`. Aquí quedan `ejemplos/` y el arnés.
+
 Las piezas de `../Walltypst/`, reescritas con la API de V2: `frame` + `artboard`
 para las dimensiones, elementos de `src/elements.typ` y reglas de preset
 (`scaffold` + `ctx`), sin `#set page` a mano.

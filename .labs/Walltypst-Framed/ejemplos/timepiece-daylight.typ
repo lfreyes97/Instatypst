@@ -1,6 +1,6 @@
 // timepiece, variante "daylight": `hora-del-dia` de WallTypst. Compilar desde la raíz del repo.
 #import "/src/lib.typ": clock, verse, work
-#import "/.labs/Walltypst-Framed/src/timepiece.typ": timepiece
+#import "/src/presets/timepiece/timepiece.typ": timepiece
 
 #timepiece(variant: "daylight", artboard: (1920, 1080))[
   #clock(time: "09:48", date: "2026-11-19")

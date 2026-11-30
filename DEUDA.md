@@ -583,7 +583,7 @@ lenguas (latín, griego, hebreo); i18n son los nombres de la API.
 
 ## 6. La fase WallTypst
 
-El port está hecho y V2 la absorbe. Vive en `.labs/Walltypst-Framed`. La referencia
+El port está hecho y V2 la absorbe. Vive en `src/presets/` (antes en `.labs/Walltypst-Framed`, que conserva ejemplos y harness). La referencia
 contra la que se midió la paridad (`.labs/Walltypst/`) sigue solo en el repositorio
 `InstatypstV2` (rama `pre-fusion`) y no se ha traído aquí. Es una fase previa a la
 fusión: lo vendorizado y lo provisional está aislado y se funde después en módulos.
@@ -591,7 +591,7 @@ Hay **37 de los 47 presets** de WallTypst portados, con paridad medida en tres f
 (apaisado, vertical y ultra ancho): `timepiece` (7 variantes), `anaglyph` (20),
 `inscription` (5 nuevas, sobre las 15) y `tableau` (5). **36 de las 37 dan 0 píxeles**;
 la excepción es `month` (1278 px, el 0,06 %: WallTypst pinta los números en `#000000`,
-el rol `dark`, y V2 usa la `ink` del tema). No están registrados en `src/lib.typ`.
+el rol `dark`, y V2 usa la `ink` del tema). Están registrados en `src/lib.typ` y viven en `src/presets/{timepiece,anaglyph,tableau}`; las 5 variantes nuevas de `inscription` en `src/presets/inscription/extended.typ`, que `lib` registra como `inscription` (20 variantes). Los nombres siguen siendo provisionales.
 
 **Elementos nuevos ya decididos:** `calendar`, `clock`, `glyph` y `ruler`
 (`spec/vocabulario.md`; con ellos son 30).

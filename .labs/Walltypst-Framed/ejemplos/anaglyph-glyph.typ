@@ -1,6 +1,6 @@
 // anaglyph, variante "glyph": `cartel-capas` de WallTypst. Compilar desde la raíz del repo.
 #import "/src/lib.typ": main, author, work, glyph
-#import "/.labs/Walltypst-Framed/src/anaglyph.typ": anaglyph
+#import "/src/presets/anaglyph/anaglyph.typ": anaglyph
 
 #anaglyph(variant: "glyph", artboard: (1920, 1080))[
   #glyph[?]
