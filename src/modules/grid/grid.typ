@@ -1,11 +1,11 @@
 // ─────────────────────────────────────────────────────────────
-//  vendor/reticula.typ — la retícula de WallTypst (columnas × filas + zona segura)
+//  modules/grid — la retícula de WallTypst (columnas × filas + zona segura)
 //
 //  EXTRACCIÓN de `templates/wall.typ` (WallTypst, líneas 331–393: `safe-nombrados`,
 //  `lay`, `contenedor`, `celda`), no copia literal: en wall.typ viven dentro del
 //  monolito y leen `p`, `W`, `H` y `u` globales; aquí son parámetros. La lógica
-//  no cambia. TEMPORAL: al final se sustituye por la mecánica de retícula de
-//  `swiss` (hoy `_columns` privado, sin filas ni sangrado) o por `put` (Spec, caso 7).
+//  no cambia. Ahora es el módulo `grid`: no importa nada. Falta unirlo con la
+//  mecánica de columnas de `swiss` (hoy `_columns` privado, sin filas ni sangrado) o con `put` (Spec, caso 7).
 //
 //    reticula(width, height, u, layout) → celda(g) → (x:, y:, w:, h:)
 //

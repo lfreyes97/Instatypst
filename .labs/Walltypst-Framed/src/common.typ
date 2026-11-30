@@ -2,7 +2,7 @@
 //  common.typ — piezas que comparten los presets de Framed (timepiece, anaglyph…)
 //
 //  Auditoría contra V2 (27 nov 2026): lo que aquí vive NO existe en V2 como pieza
-//  exportada. `scaffold.fit-width` sí existe y se usa (engines/glitcher.typ); el ajuste
+//  exportada. `scaffold.fit-width` sí existe y se usa (modules/typography/glitcher.typ); el ajuste
 //  multiplicativo de `verse-block` (×0,95, el de WallTypst) no es `fit-down` (aditivo, en pt).
 //
 //    legible(c, on, ink, size)     c, o el de mayor contraste (`readable-on`) si no se lee sobre `on`
@@ -15,14 +15,7 @@
 //  `in-cell` va con el engine de retículas; `verse-block` con el elemento `verse`.
 // ─────────────────────────────────────────────────────────────
 
-#import "/src/modules/color/palettes/contrast.typ": contrast, readable-on
-
-// el color, o la tinta si no se lee sobre el fondo (como `legible` de WallTypst)
-// si `c` no se lee sobre `on`, el de mayor contraste entre `c`, la tinta, blanco y negro (como `legible` de WallTypst,
-// con `readable-on` de V2)
-#let legible(c, on, ink, size) = if contrast(c, on) >= (if size >= 24pt { 3 } else { 4.5 }) { c } else {
-  readable-on(on, c, ink, white, black)
-}
+#import "/src/modules/helpers/helpers.typ": legible, aspect, pick, anchors
 
 // el verso: el mayor tamaño (bajando de 5 en 5 %) con el que cabe en `height`.
 // Todo en k de WallTypst; los valores por defecto son los de WallTypst.
@@ -70,17 +63,6 @@
   }
 }
 
-// aspecto del artboard y valor por aspecto (`{ apaisado, ultra, vertical }` de WallTypst)
-#let aspect(width, height) = if width < height { "vertical" } else if width / height > 2 { "ultra" } else { "apaisado" }
-#let pick(v, asp) = if type(v) == dictionary and ("apaisado" in v or "vertical" in v or "ultra" in v) {
-  if asp in v { v.at(asp) } else if asp == "ultra" and "apaisado" in v { v.apaisado } else { v.at("apaisado", default: v.at("vertical", default: none)) }
-} else { v }
-
-#let anchors = ("top-left": top + left, "top": top + center, "top-right": top + right, "left": horizon + left,
-  "center": horizon + center, "right": horizon + right, "bottom-left": bottom + left, "bottom": bottom + center,
-  "bottom-right": bottom + right)
-
-// un cuerpo dentro de una celda de la retícula, anclado en ella
 #let in-cell(c, anchor, body, inset: (:), k: 1pt) = place(top + left, dx: c.x * 1pt, dy: c.y * 1pt,
   box(width: c.w * 1pt, height: c.h * 1pt, inset: inset.pairs().map(((side, v)) => (side, v * k)).to-dict(), align(anchors.at(anchor), body)))
 

@@ -41,7 +41,7 @@
 #import "/src/plain/scaffold.typ": scaffold
 #import "/src/frame.typ": frame
 #import "/src/modules/superbg/lib.typ": superbg
-#import "engines/glitcher.typ" as glitcher
+#import "/src/modules/typography/typography.typ": glitcher
 #import "common.typ": verse-block, aspect, pick, block-at, title-block
 
 #let _themes = (

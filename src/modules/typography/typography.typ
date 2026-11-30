@@ -20,6 +20,7 @@
 #import "/src/modules/validate/validate.typ": expect, expect-one-of, check-keys, suggest
 #import "/src/modules/color/color.typ": resolve-fill
 #import "fonts.typ": resolve-font
+#import "glitcher.typ" as glitcher
 
 #let scale-base = 16
 #let scale-ratio = 1.25
@@ -133,3 +134,6 @@
     std.text(..args, b)
   } else { std.text(..args, b) }
 }
+
+// El motor de pasadas de tinta y ajuste de texto, expuesto con el módulo.
+#let glitcher = glitcher

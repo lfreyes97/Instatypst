@@ -1,11 +1,11 @@
 // ─────────────────────────────────────────────────────────────
-//  engines/glitcher.typ — el motor de pasadas y de ajuste de texto
+//  typography/glitcher.typ — el motor de pasadas y de ajuste de texto
 //
 //  Un cuerpo, N pasadas de tinta, ajustado a una caja. Es la pieza común de la familia
 //  `anaglyph` (la capa `texto` y las pasadas de WallTypst). Hereda el vocabulario del
 //  prototipo `.labs/glitcher.typ` (hash, azar, rango) y la semántica de WallTypst
 //  (`pasada`, `apilar`, la capa `texto` forma «linea», `en`, `fuente-texto`).
-//  Candidato a engine en la fusión (junto a los de reloj, curvas y retículas).
+//  Parte del módulo `typography` (lo consume y lo exporta como `glitcher`); no importa nada de Instatypst.
 //
 //  Una pasada es un diccionario (números = k, la unidad de WallTypst, lado corto / 1000):
 //    color      el color de la tinta            opacity  ratio (def. 100 %)
@@ -30,19 +30,8 @@
 //    at(cw, ch, x, y, anchor, body, …)          el cuerpo anclado en una caja cw × ch
 // ─────────────────────────────────────────────────────────────
 
-#import "/src/plain/scaffold.typ": fit-width
-#import "../common.typ": legible
 
-#let hash(k) = k.clusters().enumerate().fold(0, (a, (i, c)) =>
-  calc.rem(a * 31 + c.codepoints().map(str.to-unicode).sum() + i, 1000003))
-
-#let azar(k, seed) = calc.fract(calc.abs(
-  calc.sin(seed * 12.9898 + hash(k) * 0.0078233 + 1.37) * 43758.5453))
-
-#let rango(key, a, b, seed: 1) = {
-  let x = a + (b - a) * azar(key, seed)
-  if type(a) == int and type(b) == int { int(calc.round(x)) } else { x }
-}
+#import "/src/modules/helpers/helpers.typ": fit-width, legible, hash, azar, rango, choose
 
 // el texto plano de un contenido (cuerpo de un elemento)
 #let plain(c) = {
@@ -109,7 +98,7 @@
   // girada 90°, la caja se intercambia; `scale` agranda la caja (WallTypst: `escala` de la capa)
   let (w, h) = if calc.abs(turn) == 90 { (h, w) } else { (w, h) }
   let (w, h) = (w * scale, h * scale)
-  // el ancho de la caja: `fit-width` de scaffold (V2), no una copia
+  // el ancho de la caja
   let sz = calc.min(fit-width(s => _paint((:), black, k, st, s, txt), w), size-max * k)
   let f = calc.min(1, h / sz)
   let ps = _resolve(passes, key, seed)
@@ -199,7 +188,6 @@
 }
 
 // uno de la lista, por clave y semilla: WallTypst `{ elegir = [...] }`
-#let choose(list, key, seed) = list.at(calc.min(list.len() - 1, int(azar(key, seed) * list.len())))
 
 // un carácter protagonista con N pasadas, sin ajuste: WallTypst capa `glifo`. `size` en k.
 #let glyph(txt, passes, k, font: "", base: black, weight: "regular", style: "normal", tracking: 0em, size: 100,

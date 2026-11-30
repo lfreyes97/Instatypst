@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  curvas.typ — fondos de curvas CONTINUOS entre diapositivas
+//  modules/topography — (v1 `curvas.typ`, copia exacta de la 0.1.0) fondos de curvas CONTINUOS entre diapositivas
 //
 //  Un carrusel (o un deck) se lee como una sola tira: la curva que sale
 //  por el borde derecho de una diapositiva tiene que entrar por el

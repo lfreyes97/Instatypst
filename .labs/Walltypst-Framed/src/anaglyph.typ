@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  anaglyph.typ — el preset `anaglyph`: texto en capas de tinta (familia tipográfica de WallTypst)
 //
-//  anaglyph = plain (scaffold) + estas reglas, sobre el motor `engines/glitcher.typ`.
+//  anaglyph = plain (scaffold) + estas reglas, sobre el motor `modules/typography/glitcher.typ`.
 //  Una variante por preset de WallTypst:
 //
 //    variant   WallTypst           qué es
@@ -42,9 +42,9 @@
 //    [colors] paper, ink              → tema
 //    [fonts] Bebas Neue / Hanken Grotesk → display, body
 //    [layout] 12|16|6 col, 12|18 filas, row-gutter 0, margin 70|56, safe escritorio
-//                                     → vendor/reticula.typ (temporal)
+//                                     → modules/grid
 //    [[layers]] plano                 → el papel del tema
-//    [[layers]] texto clave:i/3 ×3    → engines/glitcher: línea ajustada a su celda, una pasada al 82 %
+//    [[layers]] texto clave:i/3 ×3    → modules/typography (glitcher): línea ajustada a su celda, una pasada al 82 %
 //    [[layers]] ruido                 → recurso `grain`: aún no existe; se dibuja siempre
 //    [[blocks]] verse                 → `#verse[…]` + `#work[…]` en su celda, abajo a la derecha
 //    [[blocks]] quote (fallback=false)→ pendiente: el `quote` de Typst, sin ejemplo todavía
@@ -53,7 +53,7 @@
 //  cartel-capas-apilado → "stacked":
 //    [vars] set = elegir[3 juegos]    → tema: paper = set.0, ink = set.3, tint-a = set.1 (frente), tint-b = set.2
 //                                       (sombra); el juego por defecto es el de semilla 1 (el primero)
-//    [[layers]] texto forma=apilado   → engines/glitcher `stacked`: lines-max 7, leading 0.2, size-max 330,
+//    [[layers]] texto forma=apilado   → modules/typography (glitcher) `stacked`: lines-max 7, leading 0.2, size-max 330,
 //                                       umbral 160 (la pasada de sombra, `largo = false`, se omite si la frase es larga),
 //                                       dx/dy = rango [5,9] / [4,7] con la clave de WallTypst
 //    [[blocks]] quote parts=firma     → `#author[…]` y `#work[…]` en su celda, abajo a la izquierda
@@ -62,7 +62,7 @@
 //  cartel-capas-clave → "stacked-key" (variante de stacked: la forma `parrafo` en lugar de `apilado`):
 //    [vars] tinta = elegir[3]         → tint-a (el primero, semilla 1); paper/ink del TOML
 //    [[layers]] ruido                 → debajo del texto (en stacked va encima)
-//    [[layers]] texto forma=parrafo   → engines/glitcher `paragraph`: size 150 (380 sin texto: pendiente), leading 0.2,
+//    [[layers]] texto forma=parrafo   → modules/typography (glitcher) `paragraph`: size 150 (380 sin texto: pendiente), leading 0.2,
 //                                       celda col 4 span 9 filas 1–7, anclado a la izquierda al centro
 //    pasadas                          → sombra (tint-a 32 %, dx 6, dy 5) y tinta con `resalte` = tint-a
 //    resaltar = larga                 → `longest-word`: la palabra más larga de la frase
@@ -70,7 +70,7 @@
 //
 //  bandas-suizas → "swiss-bands" (el nombre `bands` ya es un preset de V2): juego = tint-a…d (el tercero, semilla 1);
 //    bandas con tintas (paper, paper, paper, ink), sangrías por aspecto, pad 0,3, separación 0,14, 6 líneas, size-max 150;
-//    sin grano; engines/glitcher `bands`. Firma en col 3 span 10 (no 4/9).
+//    sin grano; modules/typography (glitcher) `bands`. Firma en col 3 span 10 (no 4/9).
 //
 //  cartel-capas → "glyph": `#glyph[?]` (el carácter; sin él, WallTypst lo elige al azar: `choose` con la semilla);
 //    dos pasadas (tint-a 80 %, tint-b 70 % con dx 46, dy 28), Bodoni Moda cursiva, 1350|1100 k, ancla por aspecto
@@ -92,8 +92,8 @@
 #import "/src/plain/scaffold.typ": scaffold
 #import "/src/frame.typ": frame
 #import "/src/modules/superbg/lib.typ": superbg
-#import "engines/glitcher.typ" as glitcher
-#import "vendor/reticula.typ": reticula
+#import "/src/modules/typography/typography.typ": glitcher
+#import "/src/modules/grid/grid.typ": reticula
 #import "common.typ": verse-block, in-cell, aspect, pick, legible, block-at, title-block
 #import "/src/resources/dropcaps/dropcaps.typ": capitular
 

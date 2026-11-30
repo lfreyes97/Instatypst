@@ -37,6 +37,7 @@
 //  si la hay; el resto de los estilos es de las reglas.
 // ─────────────────────────────────────────────────────────────
 
+#import "/src/modules/helpers/helpers.typ": fit-width
 #import "/src/core/parts.typ": read-parts
 #import "/src/core/artboard.typ": dimensions, unit, len as _len
 #import "/src/modules/color/color.typ": resolve-theme
@@ -50,7 +51,6 @@
   s
 }
 
-#let fit-width(hacer, ancho) = 100pt * (ancho / measure(hacer(100pt)).width)
 
 // `fonts` del usuario contra las del preset. `default-fonts`: una pareja de
 // typography o none (el preset no fija fuente: la de Typst).

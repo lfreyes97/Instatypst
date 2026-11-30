@@ -9,10 +9,13 @@ podría publicarse como paquete aparte. Las dependencias entre módulos las comp
 |---|---|---|
 | `validate/` | — | `Instatypst-rework/preset-swiss/lib/validate.typ` |
 | `color/` | `validate` | `preset-swiss/lib/color.typ`, `color-tokens.typ`, `palettes.typ`, `palettes/` |
-| `typography/` | `validate`, `color` (`resolve-fill`) | `preset-swiss/lib/typography.typ`, `fonts.typ`, `font-tokens.typ`, `font-pairings.typ` |
+| `typography/` | `validate`, `color` (`resolve-fill`, `contrast`) | `preset-swiss/lib/typography.typ`, `fonts.typ`, `font-tokens.typ`, `font-pairings.typ` |
 | `superbg/` | `color` | v1, `Instatypst-rework` commit `09e5fff` (`src/superbg/`) |
 | `fleurones/` | `typography` | v1, commit `09e5fff` (`src/fleurones.typ`) |
 | `theme-v1/` | `color` | v1, commit `09e5fff`: la API de temas de v1 (`theme`, `tokens`, `contrast`). Legado: solo la usa `resources/dropcaps` |
+| `typography/glitcher.typ` | `color` | pasadas de tinta y ajuste de texto (`azar`, `line`, `stacked`, `paragraph`, `glyph`, `bands`…), de `.labs/Walltypst-Framed/src/engines/`; `typography` lo expone como `glitcher` |
+| `topography/` | — | v1 `src/curvas.typ` 0.1.0, sin cambios de código (`campo`, `ventana`, `panorama`: topo, ondas, flujo, paralelas, cinta, órbitas). Salió de `.labs/Walltypst-Framed/src/vendor/` |
+| `grid/` | — | extracción de `WallTypst/templates/wall.typ` L331–393 (`reticula`: columnas × filas, zona segura, sangrado), tag `snapshot-pre-diseccion`. Salió de `vendor/` |
 
 `preset-swiss/lib/` es la fuente de verdad de color y tipografía (las copias en
 `src/` y `core/color/` del rework son más viejas). Se copió el 26 de noviembre de

@@ -600,10 +600,10 @@ el rol `dark`, y V2 usa la `ink` del tema). No están registrados en `src/lib.ty
 
 | Pieza | Destino |
 |---|---|
-| curvas de nivel (`curvas.campo`/`ventana`) | módulo `topography` (curvas, ondas, flujo, órbitas) |
-| retícula (columnas × filas, zona segura, sangrado) | engine de retículas / `put` (§1.5, caso 7) |
+| curvas de nivel (`curvas.campo`/`ventana`) | módulo `topography` (curvas, ondas, flujo, órbitas): **hecho**, `src/modules/topography` |
+| retícula (columnas × filas, zona segura, sangrado) | módulo `grid` (**hecho**, `src/modules/grid`); falta unirlo con `swiss` / `put` (§1.5, caso 7) |
 | reloj (`_dial`, `_clock`, `_sky`, el tema por día de la semana) | engine de reloj |
-| pasadas de tinta, ajuste de texto, `azar`/`rango`/`choose` | módulo `glitcher` |
+| pasadas de tinta, ajuste de texto, `azar`/`rango`/`choose` | `glitcher`, dentro del módulo `typography` (**hecho**: `typography/glitcher.typ`) |
 | nombres de meses y días | módulo i18n (§5.3) |
 | `aspect` / `pick` (`{ apaisado, ultra, vertical }`) | el «lenguaje de valores» |
 | ajuste multiplicativo ×0,95 | `fit-down` con `factor:`; toca `scaffold.typ` |

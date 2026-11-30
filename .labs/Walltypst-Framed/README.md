@@ -48,11 +48,11 @@ La única diferencia que queda es el color del texto del calendario `month`. La 
 cadena literal (`#work[#"ref  ·  versión"]`), que conserva los dos espacios. Ejemplos en `ejemplos/timepiece-*.typ`; se compilan
 desde la raíz del repo: `typst compile --root . .labs/Walltypst-Framed/ejemplos/timepiece-hour.typ out.svg`.
 
-`src/vendor/` guarda lo traído de v1 (`curvas.typ`, `reticula.typ`); ver su README.
+`curvas` y `reticula` ya son módulos de V2: `src/modules/topography` y `src/modules/grid` (ver `src/modules/README.md`).
 
 ## En curso: `anaglyph` (familia tipográfica) y el motor `glitcher`
 
-`src/anaglyph.typ` reunirá los presets de texto en capas de tinta; `src/engines/glitcher.typ` es el motor
+`src/anaglyph.typ` reunirá los presets de texto en capas de tinta; `src/modules/typography/glitcher.typ` es el motor
 (pasadas de tinta, ajuste de una línea a su celda, anclaje, palabras clave). El prototipo del lab
 (`.labs/glitcher.typ`, `presets/capas`, `presets/stamp`) es un boceto: difiere 4–79 % de WallTypst.
 
@@ -107,7 +107,7 @@ Pendientes: ver `DEUDA.md`, sección 4.
 
 ## Auditoría contra V2 (27 nov 2026): ¿qué está duplicado?
 
-Lo que comparten los presets de Framed vive en `src/common.typ` y `src/engines/glitcher.typ`. Contra `src/` de V2:
+Lo que comparten los presets de Framed vive en `src/common.typ` y `src/modules/typography/glitcher.typ`. Contra `src/` de V2:
 
 | Pieza | ¿Existe en V2? | Estado |
 |---|---|---|
@@ -115,7 +115,7 @@ Lo que comparten los presets de Framed vive en `src/common.typ` y `src/engines/g
 | `legible` | parcial: `contrast`, `is-aa` | envoltorio de `contrast` (umbral 3 / 4,5 según tamaño) |
 | `verse-block` (fit ×0,95) | no: ningún preset consume `verse`; `fit-down` es aditivo | pieza común |
 | `aspect` / `pick` (`{ apaisado, ultra, vertical }`) | no: cada preset decide su aspecto | pieza común; es el «lenguaje de valores» abierto |
-| retícula | parcial: `swiss._columns` es privado y solo columnas | `vendor/reticula.typ`, superconjunto |
+| retícula | parcial: `swiss._columns` es privado y solo columnas | `modules/grid`, superconjunto |
 | `hash`/`azar`/`rango`, meses y días | no | nuevas |
 
 Sin regresión: los 8 presets portados dan los mismos píxeles antes y después de la limpieza.

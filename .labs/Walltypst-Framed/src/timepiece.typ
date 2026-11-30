@@ -34,13 +34,13 @@
 //
 //  La franja (daylight) y el día de la semana (lords-day) se derivan de `clock(time:, date:)`:
 //  el preset los calcula, no hay entradas ocultas. La retícula (columnas × filas, zona segura,
-//  sangrado) es `vendor/reticula.typ`, extraída de WallTypst; temporal (ver vendor/README.md).
+//  sangrado) es `modules/grid`, extraída de WallTypst.
 //
 //  WallTypst → V2 (una línea por clave de los TOML):
 //    [[layers]] plano color=paper|bg  → el papel del tema (`paper`)
 //    [[layers]] ruido                 → recurso `grain`: aún no existe; se dibuja siempre
 //    [[layers]] gradiente (digital)   → motor: superbg `gradiente`
-//    [[layers]] curvas topo (month-verse) → vendor/curvas.typ, copia de v1 (candidato a un
+//    [[layers]] curvas topo (month-verse) → modules/topography, copia de v1 (antes candidato a un
 //                                       módulo `topography`); cumbres = rango [2,4] se
 //                                       resolvió con semilla 1 → 3
 //    [[layers]] vignette (month-verse)→ motor: superbg `vignette`
@@ -69,9 +69,9 @@
 #import "/src/core/parts.typ": read-parts
 #import "/src/modules/color/palettes/contrast.typ": contrast
 #import "/src/modules/superbg/lib.typ": superbg
-#import "vendor/curvas.typ" as curvas
-#import "vendor/reticula.typ": reticula
-#import "engines/glitcher.typ" as glitcher
+#import "/src/modules/topography/topography.typ" as curvas
+#import "/src/modules/grid/grid.typ": reticula
+#import "/src/modules/typography/typography.typ": glitcher
 #import "common.typ": legible, verse-block, aspect, pick, in-cell
 
 #let _themes = (
