@@ -235,15 +235,16 @@ hueco que dejan márgenes, epígrafe y marca: el aire de arriba es 2/3 del de ab
 - **`lamina`: hecho el 30 nov 2026.** No es un preset ni lleva nombre propio: `frame` ya
   es la lámina (`#frame[…] #frame[…]` son dos). Lo que v1 hacía en `lamina` (barra
   segmentada, `03 / 08`, el `next` que no sale en la última) es el **paginador** de
-  `frame`: `pager: false` por defecto, `pager: true` cuenta las páginas del documento
-  (`counter(page)`) y `pager: (index:, total:)` es la cuenta manual. Global:
+  `frame`: `pager: false` por defecto, `pager: true` cuenta las láminas con paginador del
+  documento, `pager: (reset: true)` abre una serie nueva (la cuenta vuelve a 1 y el total es
+  el de esa serie) y `pager: (index:, total:)` es la cuenta manual. Global:
   `frame.with(pager: true)`; local: `pager: false`. (No se llama `counter` porque choca
   con la librería estándar.) Viaja como el elemento `pager`, que lee el scaffold, así que
   ningún preset cambió; lo dibuja `core/pager.typ` sobre la página entera (`foreground`),
-  fuera de los márgenes. Límites: la cuenta automática es la del documento (con portadas
-  o dos series conviene la manual); el paginador se **superpone**, y falta que un preset
+  fuera de los márgenes. Una portada o una página sin `pager` no cuenta, y una lámina con índice
+  y total a mano tampoco entra en la serie. Límites: el paginador se **superpone**, y falta que un preset
   pueda reservar su zona; los 15 estilos de v1 de `inscription`, que no pasan por el
-  scaffold, lo ignoran en silencio. `tests/pager.typ` lo cubre.
+  scaffold, lo ignoran en silencio. `tests/pager.typ` y `tests/pager-reset.typ` lo cubren.
 - **`repeat` y la continuidad entre láminas** (las curvas de `curvas.campo`/`ventana`, que
   cada lámina dibuja por ventanas): **aplazado**. Necesita rehacer `topography`, y primero
   hay que afirmar ese módulo.

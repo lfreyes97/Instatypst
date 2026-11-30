@@ -12,9 +12,10 @@
 //            declara el preset en su descriptor, `artboard:`; si no, "retrato")
 //  theme, accent, brand   solo se entregan al preset si se dan: un preset que no
 //            tiene acento no ve nunca `accent:` salvo que alguien lo pase
-//  pager     false (por defecto) | true | (index:, total:): el paginador de v1 `lamina`
-//            (barra, «03 / 08», `next`). `true` cuenta las páginas del documento; el
-//            diccionario es la cuenta manual. Global: `frame.with(pager: true)`.
+//  pager     false (por defecto) | true | (index:, total:, reset:): el paginador de v1
+//            `lamina` (barra, «03 / 08», `next`). `true` cuenta las láminas con paginador
+//            del documento; `reset: true` abre una serie nueva; `index`/`total` son la
+//            cuenta manual. Global: `frame.with(pager: true)`.
 //  ..options se pasan tal cual al preset
 //
 //  Cada preset del paquete exporta su frame, y es una sola línea:
