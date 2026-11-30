@@ -1,6 +1,6 @@
 // timepiece, "month": el calendario mensual de WallTypst (`calendario`), en sintaxis V2.
 // Compilar desde la raíz del repo:
-//   typst compile --root . .labs/Walltypst-Framed/ejemplos/timepiece-month.typ out.svg
+//   typst compile --root . examples/walltypst/timepiece-month.typ out.svg
 #import "/src/lib.typ": calendar
 #import "/src/presets/timepiece/timepiece.typ": timepiece
 

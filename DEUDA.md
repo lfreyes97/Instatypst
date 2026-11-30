@@ -314,7 +314,7 @@ Las pruebas de V2 ya están en esta rama: 56 archivos en `tests/` (presets, `azu
 `inscription/`, `modules/`) y el harness (`tests/harness/`, 184 casos). El harness de
 paridad contra v1 no se ejecuta (la referencia `instatypst-ref` no se instala, ver
 abajo): la paridad de V2 ya se dio por establecida. Para los cambios de cableado se
-comparan los SVG de `tests/` y de `.labs/Walltypst-Framed/ejemplos/` antes y después
+comparan los SVG de `tests/` y de `examples/walltypst/` antes y después
 (`tests/modules/importa.typ` comprueba que cada módulo se importa solo).
 
 - **La referencia de paridad de v1** (`@local/instatypst-ref`, commit `09e5fff`) ya no
@@ -594,7 +594,8 @@ lenguas (latín, griego, hebreo); i18n son los nombres de la API.
 
 ## 6. La fase WallTypst
 
-El port está hecho y V2 la absorbe. Vive en `src/presets/` (antes en `.labs/Walltypst-Framed`, que conserva ejemplos y harness). La referencia
+El port está hecho y V2 la absorbe. Vive en `src/presets/`, con sus ejemplos en `examples/walltypst/` (la paridad medida, variante por
+variante, está en el historial de git: `.labs/Walltypst-Framed/README.md`). La referencia
 contra la que se midió la paridad (`.labs/Walltypst/`) sigue solo en el repositorio
 `InstatypstV2` (rama `pre-fusion`) y no se ha traído aquí. Es una fase previa a la
 fusión: lo vendorizado y lo provisional está aislado y se funde después en módulos.
@@ -646,15 +647,11 @@ el rol `dark`, y V2 usa la `ink` del tema). Están registrados en `src/lib.typ` 
   mismo nombre que los de V2: decidir si son variantes o se descartan.
 - Pendiente: `measure` y `max-width` (los usan `cartel-numeral` y `bauhaus`).
 
-**El laboratorio.** Los prototipos de `.labs/` (`glitcher.typ`, `presets/capas|stamp|regla`,
-`plain/variants/anaglyph.typ`) no son portes: difieren de WallTypst entre 4 y 79 %. Se
-retiran o se funden cuando `glitcher` sea módulo.
-
 ---
 
 ## 7. Orden sugerido
 
-1. **Cerrar el volcado:** las pruebas de los presets (§2.5) y `.labs/`.
+1. ~~Cerrar el volcado~~ (hecho el 30 nov 2026: pruebas traídas y `.labs/` retirado).
 2. **Que `lib` exporte la API pública de recursos** (§2.3), para poder migrar los
    proyectos de §5.2.
 3. **Los ayudantes de `core/parts`** (§3.1, tanda 3, punto 3): no necesitan decisión y

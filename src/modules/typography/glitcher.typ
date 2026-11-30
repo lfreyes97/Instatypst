@@ -3,7 +3,7 @@
 //
 //  Un cuerpo, N pasadas de tinta, ajustado a una caja. Es la pieza común de la familia
 //  `anaglyph` (la capa `texto` y las pasadas de WallTypst). Hereda el vocabulario del
-//  prototipo `.labs/glitcher.typ` (hash, azar, rango) y la semántica de WallTypst
+//  prototipo del laboratorio (`.labs/glitcher.typ`, ya retirado) (hash, azar, rango) y la semántica de WallTypst
 //  (`pasada`, `apilar`, la capa `texto` forma «linea», `en`, `fuente-texto`).
 //  Parte del módulo `typography` (lo consume y lo exporta como `glitcher`); no importa nada de Instatypst.
 //
