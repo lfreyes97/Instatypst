@@ -604,7 +604,7 @@ el rol `dark`, y V2 usa la `ink` del tema). No están registrados en `src/lib.ty
 | retícula (columnas × filas, zona segura, sangrado) | módulo `grid` (**hecho**, `src/modules/grid`); falta unirlo con `swiss` / `put` (§1.5, caso 7) |
 | reloj (`_dial`, `_clock`, `_sky`, el tema por día de la semana) | engine de reloj |
 | pasadas de tinta, ajuste de texto, `azar`/`rango`/`choose` | `glitcher`, dentro del módulo `typography` (**hecho**: `typography/glitcher.typ`) |
-| nombres de meses y días | módulo i18n (§5.3) |
+| nombres de meses y días | módulo i18n (§5.3): **hecho** para meses y días (`src/modules/i18n`); falta el resto de nombres |
 | `aspect` / `pick` (`{ apaisado, ultra, vertical }`) | el «lenguaje de valores» |
 | ajuste multiplicativo ×0,95 | `fit-down` con `factor:`; toca `scaffold.typ` |
 | grano de papel (capa `ruido`) | recurso `grain` |

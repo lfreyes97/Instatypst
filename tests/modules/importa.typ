@@ -22,3 +22,7 @@ ok
 #import "/src/modules/helpers/helpers.typ" as helpers
 #assert(helpers.pick((apaisado: 1, vertical: 2), helpers.aspect(10, 20)) == 2, message: "helpers: aspect y pick")
 #assert(helpers.azar("k", 1) == glitcher.azar("k", 1) and helpers.rango("k", 1, 5) in range(1, 6), message: "helpers: azar")
+#import "/src/modules/i18n/i18n.typ" as i18n
+#assert(i18n.month-name("es", 11) == "noviembre" and i18n.day-name("es", 7) == "domingo", message: "i18n: nombres")
+#assert(i18n.day-initials("es", monday-first: false).first() == "D" and helpers.days-in-month(2026, 2) == 28, message: "i18n: iniciales; helpers: days-in-month")
+#assert(i18n.long-date("es", datetime(year: 2026, month: 11, day: 19)) == "jueves 19 de noviembre", message: "i18n: fecha larga")

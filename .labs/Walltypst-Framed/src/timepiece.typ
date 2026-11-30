@@ -72,6 +72,8 @@
 #import "/src/modules/topography/topography.typ" as curvas
 #import "/src/modules/grid/grid.typ": reticula
 #import "/src/modules/typography/typography.typ": glitcher
+#import "/src/modules/helpers/helpers.typ": days-in-month
+#import "/src/modules/i18n/i18n.typ" as i18n
 #import "common.typ": legible, verse-block, aspect, pick, in-cell
 
 #let _themes = (
@@ -107,14 +109,6 @@
   ),
 )
 
-#let _dias = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
-#let _meses = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
-
-#let _dias-mes(y, mo) = int((
-  if mo == 12 { datetime(year: y + 1, month: 1, day: 1) } else { datetime(year: y, month: mo + 1, day: 1) }
-  - datetime(year: y, month: mo, day: 1)
-).days())
-
 // el calendario: devuelve el bloque. `cell` y `month-size` en k; `rule` pinta el filete bajo el mes
 #let _calendar(ctx, props, k, cell: 64, month-size: 72, gap: 26, rule: true, legend: true, today-fill: auto, year-scale: 0.42) = {
   let L(v) = v * k
@@ -130,7 +124,7 @@
 
   let cell = L(props.at("cell", default: cell))
   let fs = cell * 0.4
-  let initials = if monday-first { ("L", "M", "X", "J", "V", "S", "D") } else { ("D", "L", "M", "X", "J", "V", "S") }
+  let initials = i18n.day-initials("es", monday-first: monday-first)
   let first = datetime(year: year, month: month, day: 1).weekday()
   let gap-days = if monday-first { first - 1 } else { calc.rem(first, 7) }
   let is-sunday(i) = if monday-first { calc.rem(i, 7) == 6 } else { calc.rem(i, 7) == 0 }
@@ -141,7 +135,7 @@
   let fill-today = if today-fill == auto { ink } else { today-fill }
 
   let head = {
-    let name = _meses.at(month - 1)
+    let name = i18n.month-name("es", month)
     let m = text(font: family-display, size: size-month, weight: 400, fill: on(ink, size-month), upper(name.slice(0, 1)) + name.slice(1))
     let y = text(font: family-body, size: size-month * year-scale, fill: on(muted, size-month * year-scale), str(year))
     box(width: 7 * cell, align(left, stack(dir: ltr, spacing: cell * 0.25, m, y)))
@@ -152,7 +146,7 @@
       fill: on(if is-sunday(i) { accent } else { muted }, fs * 0.78), initials.at(i)))))
 
   let on-disc = legible(paper, fill-today, ink, 0pt)
-  let cells = range(gap-days).map(_ => box(width: cell, height: cell)) + range(1, _dias-mes(year, month) + 1).map(d => {
+  let cells = range(gap-days).map(_ => box(width: cell, height: cell)) + range(1, days-in-month(year, month) + 1).map(d => {
     let i = gap-days + d - 1
     let marked = marks.any(x => x.day == d)
     let is-today = d == hoy
@@ -184,7 +178,6 @@
     datetime(year: y, month: mo, day: dd)
   } else { d }
 }
-#let _long-date(d) = _dias.at(d.weekday() - 1) + " " + str(d.day()) + " de " + _meses.at(d.month() - 1)
 
 // la esfera: índices de imprenta y dos agujas, con filetes
 #let _dial(ctx, hour, minute, d, minutes: true) = {
@@ -224,7 +217,7 @@
   let show-time = if show-time == auto { props.at("show-time", default: true) } else { show-time }
   let time = props.at("time", default: none)
   let date-line = text(font: (ctx.font)(date-font), size: ds, weight: date-weight, tracking: date-tracking * 1em,
-    fill: on(dc, ds), upper(_long-date(_date(props))))
+    fill: on(dc, ds), upper(i18n.long-date("es", _date(props))))
   let face = if time == none or not show-time { none } else if style == "analog" {
     let (h, mi) = time.split(":").map(int)
     _dial(ctx, h, mi, s)
@@ -363,7 +356,7 @@
 
     // el nombre del día (o «Día del Señor») a todo el ancho, sangrando a los lados
     let c = cell((row: 1, rows: 4, bleed: "x"))
-    let title = upper(if sunday { "Día del Señor" } else { _dias.at(_date(props).weekday() - 1) })
+    let title = upper(if sunday { "Día del Señor" } else { i18n.day-name("es", _date(props).weekday()) })
     place(top + left, dx: c.x * 1pt, dy: c.y * 1pt, box(width: c.w * 1pt, height: c.h * 1pt, context {
       let t = glitcher.line(title, c.w * 1pt, c.h * 1pt, ((color: if sunday { ctx.tm.ink } else { ctx.tm.tone }),), k, font: (ctx.font)("Bebas Neue"))
       place(top + left, dx: L(24), dy: c.h * 1pt / 2 - measure(t).height / 2, t)

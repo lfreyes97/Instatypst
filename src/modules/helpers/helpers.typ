@@ -11,6 +11,7 @@
 //    choose(list, key, seed)      un elemento de la lista, por clave y semilla
 //    aspect(width, height)        "apaisado" | "ultra" | "vertical"
 //    pick(v, asp)                 el valor de `{ apaisado:, ultra:, vertical: }` para ese aspecto
+//    days-in-month(year, month)   los días del mes (month: 1–12)
 //    anchors                      "top-left" … "bottom-right" → alignment
 // ─────────────────────────────────────────────────────────────
 
@@ -43,3 +44,8 @@
 #let anchors = ("top-left": top + left, "top": top + center, "top-right": top + right, "left": horizon + left,
   "center": horizon + center, "right": horizon + right, "bottom-left": bottom + left, "bottom": bottom + center,
   "bottom-right": bottom + right)
+
+#let days-in-month(y, mo) = int((
+  if mo == 12 { datetime(year: y + 1, month: 1, day: 1) } else { datetime(year: y, month: mo + 1, day: 1) }
+  - datetime(year: y, month: mo, day: 1)
+).days())
