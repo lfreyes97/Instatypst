@@ -232,11 +232,17 @@ hueco que dejan márgenes, epígrafe y marca: el aire de arriba es 2/3 del de ab
 
 ### 2.1 Presets: falta 1 de 23
 
-- **`lamina`** → `series` o `slide` (sin decidir), con el elemento `next` y la
-  decisión sobre `repeat`: esta spec lo resolvía en `frame`; un borrador anterior
-  decía que era responsabilidad de los presets numerados (`series`), que declaran
-  `index` y `total`. **El código de `lamina` de v1 no está en `main`**: vive solo en
-  el commit `09e5fff` (rama `laboratorios`). Ver §5.5.
+- **`lamina`: decidido el 30 nov 2026, sin implementar.** No es un preset ni lleva
+  nombre propio: `frame` ya es la lámina (`#frame[…] #frame[…]` son dos). Lo que v1 hacía
+  en `lamina` (barra de progreso segmentada, `03 / 08`, el `next` que no sale en la
+  última) pasa a ser un **contador** opcional de `frame`: apagado por defecto,
+  `counter: true` lo activa con cuenta interna (`counter(page)`), y un índice y total
+  dados a mano sirven cuando se prefiere la cuenta manual. Lo global es `frame.with(counter:
+  true)` y lo local, `counter: false` en una lámina. Falta decidir dónde se dibuja
+  (el scaffold lo superpone, o reserva sus zonas) y la forma exacta del argumento.
+- **`repeat` y la continuidad entre láminas** (las curvas de `curvas.campo`/`ventana`, que
+  cada lámina dibuja por ventanas): **aplazado**. Necesita rehacer `topography`, y primero
+  hay que afirmar ese módulo.
 - **`proof` va a rediseño** (§3.1).
 - **Casos de v1 que quedaron fuera o retocados**: `blueprint` (dos casos sin apagar
   recursos), `obituary` (el atajo `papel:`), `contrast` (el ítem «neutro» y el
