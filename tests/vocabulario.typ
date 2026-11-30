@@ -6,5 +6,5 @@
 #let nombres = dictionary(elements).keys().filter(n => not n.starts-with("_"))
 #let choques = nombres.filter(n => n in dictionary(std))
 #assert(choques == (), message: "elementos que tapan a la librería estándar: " + repr(choques))
-#assert(nombres.len() == 30, message: "se esperaban 30 elementos definidos, hay " + str(nombres.len()) + ": " + repr(nombres))
+#assert(nombres.len() == 31, message: "se esperaban 31 elementos definidos, hay " + str(nombres.len()) + ": " + repr(nombres))
 ok

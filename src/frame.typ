@@ -12,6 +12,9 @@
 //            declara el preset en su descriptor, `artboard:`; si no, "retrato")
 //  theme, accent, brand   solo se entregan al preset si se dan: un preset que no
 //            tiene acento no ve nunca `accent:` salvo que alguien lo pase
+//  pager     false (por defecto) | true | (index:, total:): el paginador de v1 `lamina`
+//            (barra, «03 / 08», `next`). `true` cuenta las páginas del documento; el
+//            diccionario es la cuenta manual. Global: `frame.with(pager: true)`.
 //  ..options se pasan tal cual al preset
 //
 //  Cada preset del paquete exporta su frame, y es una sola línea:
@@ -19,10 +22,11 @@
 //  Así el azúcar es la forma explícita por construcción (`DEUDA.md` §1.5, caso 2). Que
 //  ningún preset del paquete se desvíe lo vigilan las reglas de capas (`DEUDA.md` §2.5); lo que haga quien
 //  usa el paquete en su propio espacio es cosa suya.
-//  `repeat` no está (`DEUDA.md` §2.1).
+//  `repeat` no está (`DEUDA.md` §2.1: espera a `topography`).
 // ─────────────────────────────────────────────────────────────
 
 #import "/src/core/artboard.typ": resolve-artboard
+#import "/src/core/parts.typ" as _parts
 
 #let frame(
   preset: auto,
@@ -31,6 +35,7 @@
   theme: auto,
   accent: auto,
   brand: none,
+  pager: false,
   ..options,
   body,
 ) = {
@@ -52,5 +57,9 @@
   if accent != auto { common.insert("accent", accent) }
   if brand != none { common.insert("brand", brand) }
   if variant != auto { common.insert("variant", variant) }
+  // `pager` viaja como un elemento más del cuerpo; lo lee el scaffold (los presets no cambian)
+  let body = if pager == false or pager == none { body } else {
+    _parts.part("pager", none, ..if type(pager) == dictionary { pager } else { (:) }) + body
+  }
   (entry.make)(body, ..common, ..options.named())
 }

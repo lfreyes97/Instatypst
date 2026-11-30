@@ -64,7 +64,7 @@ apariencia.
 
 ### 1.3 Vocabulario
 
-`spec/vocabulario.md` es la fuente única: 30 elementos definidos (más `quote` y
+`spec/vocabulario.md` es la fuente única: 31 elementos definidos (más `quote` y
 `list`, de Typst), los 13 nombres descartados y las razones. `quote` y `list` son los de la librería
 estándar (`std`): no se definen, el preset los reconoce en el cuerpo y los estiliza
 con `show`; `itemize` es alias de `list`. La atribución se aplana en cuatro
@@ -232,14 +232,18 @@ hueco que dejan márgenes, epígrafe y marca: el aire de arriba es 2/3 del de ab
 
 ### 2.1 Presets: falta 1 de 23
 
-- **`lamina`: decidido el 30 nov 2026, sin implementar.** No es un preset ni lleva
-  nombre propio: `frame` ya es la lámina (`#frame[…] #frame[…]` son dos). Lo que v1 hacía
-  en `lamina` (barra de progreso segmentada, `03 / 08`, el `next` que no sale en la
-  última) pasa a ser un **contador** opcional de `frame`: apagado por defecto,
-  `counter: true` lo activa con cuenta interna (`counter(page)`), y un índice y total
-  dados a mano sirven cuando se prefiere la cuenta manual. Lo global es `frame.with(counter:
-  true)` y lo local, `counter: false` en una lámina. Falta decidir dónde se dibuja
-  (el scaffold lo superpone, o reserva sus zonas) y la forma exacta del argumento.
+- **`lamina`: hecho el 30 nov 2026.** No es un preset ni lleva nombre propio: `frame` ya
+  es la lámina (`#frame[…] #frame[…]` son dos). Lo que v1 hacía en `lamina` (barra
+  segmentada, `03 / 08`, el `next` que no sale en la última) es el **paginador** de
+  `frame`: `pager: false` por defecto, `pager: true` cuenta las páginas del documento
+  (`counter(page)`) y `pager: (index:, total:)` es la cuenta manual. Global:
+  `frame.with(pager: true)`; local: `pager: false`. (No se llama `counter` porque choca
+  con la librería estándar.) Viaja como el elemento `pager`, que lee el scaffold, así que
+  ningún preset cambió; lo dibuja `core/pager.typ` sobre la página entera (`foreground`),
+  fuera de los márgenes. Límites: la cuenta automática es la del documento (con portadas
+  o dos series conviene la manual); el paginador se **superpone**, y falta que un preset
+  pueda reservar su zona; los 15 estilos de v1 de `inscription`, que no pasan por el
+  scaffold, lo ignoran en silencio. `tests/pager.typ` lo cubre.
 - **`repeat` y la continuidad entre láminas** (las curvas de `curvas.campo`/`ventana`, que
   cada lámina dibuja por ventanas): **aplazado**. Necesita rehacer `topography`, y primero
   hay que afirmar ese módulo.
@@ -559,7 +563,7 @@ conjunto de nombres a mantener:
 
 | Capa | Contenido |
 |---|---|
-| Núcleo (V2) | `swiss`, `inscription`, `bands`, `stairs`… y los 30 elementos de `elements.typ` |
+| Núcleo (V2) | `swiss`, `inscription`, `bands`, `stairs`… y los 31 elementos de `elements.typ` |
 | i18n `es` | `suizo`, `epigrafe`, `franjas`, `escalera`…, más los nombres de elementos y parámetros (`cita`, `marca`, `formato`…) |
 
 La tabla `es` sale casi hecha de `spec/vocabulario.md` (columna «Español») y de

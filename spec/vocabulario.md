@@ -42,6 +42,7 @@ documento legible; su comprobación automática (`verificar`) está pendiente
 | `clock` | reloj | La hora y la fecha de un instante, en cifras o en esfera. No lleva cuerpo: `time`, `date`, `style`, `show-time`. Decidido el 27 de noviembre de 2026 al portar WallTypst. | — | `timepiece` |
 | `glyph` | glifo | Un carácter protagonista, muy grande, que el preset ancla y recorta; lleva el carácter como cuerpo. Decidido el 27 de noviembre de 2026 al portar WallTypst (`cartel-capas`). | — | `anaglyph` |
 | `ruler` | regla | Una escala graduada con una marca destacada (p. ej. el versículo dentro del capítulo). No lleva cuerpo: `total`, `current`. Decidido el 27 de noviembre de 2026 al portar WallTypst (`escala-versiculos`). | — | `inscription` |
+| `pager` | paginador | El lugar de una lámina en su serie: la barra, el «03 / 08» y el `next` (salvo en la última). No lleva cuerpo: `index`, `total` (la cuenta manual; sin ellos cuenta las páginas del documento). Normalmente no se escribe: lo pone `frame(pager: true)`. Decidido el 30 de noviembre de 2026 (era `lamina` de v1; `counter` choca con la librería estándar). | `lamina` | `frame` |
 
 `Antes` es el nombre que tenía en `core/v2` antes de migrar; `—` significa que
 no era hijo de un preset. Las notas significan:

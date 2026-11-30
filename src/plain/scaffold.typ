@@ -42,6 +42,7 @@
 #import "/src/core/artboard.typ": dimensions, unit, len as _len
 #import "/src/modules/color/color.typ": resolve-theme
 #import "/src/modules/typography/fonts.typ": resolve-fonts, resolve-font, pairings
+#import "/src/core/pager.typ": pager-layer
 #import "canvas.typ": canvas, resolve-brand
 
 // El autoajuste común (antes estaba en plain "post", en swiss y en _legado/_base).
@@ -98,8 +99,14 @@
   let u = unit(artboard)
   let tm = resolve-theme(theme, default-theme, accent: accent, extra: extra-roles, fn: fn)
   let fs = _fonts(fonts, default-fonts, fn)
-  let r = read-parts(body, known: known)
+  // el paginador (`frame(pager:)`) llega como el elemento `pager`; con él, `next` también es del scaffold
+  let pg = read-parts(body, known: ("pager",)).parts.at("pager", default: none)
+  let scanned = if known == auto { auto } else if pg != none and "next" not in known { known + ("pager", "next") } else { known + ("pager",) }
+  let r = read-parts(body, known: scanned)
   let parts = r.parts
+  let next = if pg != none and known != auto and "next" not in known { parts.at("next", default: (body: none)).body } else { none }
+  if pg != none and known != auto and "next" not in known { let _ = parts.remove("next", default: none) }
+  let _ = parts.remove("pager", default: none)
   // `elements` es el `..elements` del preset (o un diccionario)
   if type(elements) == arguments {
     assert(elements.pos().len() == 0, message: fn + ": sobran argumentos posicionales "
@@ -132,5 +139,8 @@
     set text(fill: tm.ink)
     set text(font: fs.body) if "body" in fs
     rules(ctx)
+  }, foreground: if pg != none {
+    pager-layer(width, height, u, paper: tm.paper, ink: tm.ink, accent: if tm.accent == none { tm.ink } else { tm.accent },
+      props: pg.props, next: if known != auto and "next" in known { parts.at("next", default: (body: none)).body } else { next })
   })
 }
