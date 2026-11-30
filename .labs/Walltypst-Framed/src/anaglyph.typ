@@ -94,7 +94,8 @@
 #import "/src/modules/superbg/lib.typ": superbg
 #import "/src/modules/typography/typography.typ": glitcher
 #import "/src/modules/grid/grid.typ": reticula
-#import "common.typ": verse-block, in-cell, aspect, pick, legible, block-at, title-block
+#import "/src/core/blocks.typ": verse-block, in-cell, block-at, title-block
+#import "/src/modules/helpers/helpers.typ": aspect, pick, legible
 #import "/src/resources/dropcaps/dropcaps.typ": capitular
 
 #let _themes = (

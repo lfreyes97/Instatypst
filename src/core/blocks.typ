@@ -1,18 +1,16 @@
 // ─────────────────────────────────────────────────────────────
-//  common.typ — piezas que comparten los presets de Framed (timepiece, anaglyph…)
+//  core/blocks.typ — bloques de maquetación que comparten los presets de WallTypst
+//  (timepiece, anaglyph, tableau, inscription)
 //
-//  Auditoría contra V2 (27 nov 2026): lo que aquí vive NO existe en V2 como pieza
-//  exportada. `scaffold.fit-width` sí existe y se usa (modules/typography/glitcher.typ); el ajuste
-//  multiplicativo de `verse-block` (×0,95, el de WallTypst) no es `fit-down` (aditivo, en pt).
+//  Reciben `ctx` (tema, fuentes, medidas del scaffold), por eso son de `core` y no
+//  módulos. Los ayudantes puros (`legible`, `aspect`, `pick`, `anchors`) están en
+//  `modules/helpers`. Todo en k de WallTypst (lado corto / 1000).
 //
-//    legible(c, on, ink, size)     c, o el de mayor contraste (`readable-on`) si no se lee sobre `on`
-//    aspect(width, height)         "apaisado" | "ultra" | "vertical"
-//    pick(v, asp)                  el valor de `{ apaisado:, ultra:, vertical: }` para ese aspecto
-//    in-cell(c, anchor, body)      el cuerpo anclado dentro de una celda de la retícula
-//    verse-block(ctx, body, ref, k, …)   el verso o la cita: el mayor tamaño que cabe, y su referencia o su `signature` ya armada
-//
-//  Destino en la fusión: `aspect`/`pick` son el «lenguaje de valores» abierto de la Spec;
-//  `in-cell` va con el engine de retículas; `verse-block` con el elemento `verse`.
+//    verse-block(ctx, body, ref, k, …)    el verso o la cita: el mayor tamaño que cabe (bajando ×0,95;
+//                                         no es `fit-down`, que es aditivo), y su referencia o su `signature` ya armada
+//    title-block(ctx, tag, main, sub, k, …)  kicker, título, filete opcional y bajada (`bloque` de WallTypst)
+//    block-at(position, mx, my, k, body)  un bloque colocado por posición y márgenes (`colocar`)
+//    in-cell(c, anchor, body)             el cuerpo anclado dentro de una celda de `grid`
 // ─────────────────────────────────────────────────────────────
 
 #import "/src/modules/helpers/helpers.typ": legible, aspect, pick, anchors

@@ -2,7 +2,7 @@
 //  inscription.typ — `inscription` de V2 más las variantes de verso de WallTypst
 //
 //  Extensión de laboratorio: las 15 variantes de V2 (`src/presets/inscription`) se delegan tal cual;
-//  las nuevas son scaffold + reglas, sobre las mismas piezas de Framed (common, modules).
+//  las nuevas son scaffold + reglas, sobre las mismas piezas de Framed (`core/blocks`, módulos).
 //  No se toca `src/`. En la fusión, cada variante nueva pasa a `src/presets/inscription/variants/`.
 //
 //    variant      WallTypst            qué es
@@ -38,7 +38,8 @@
 #import "/src/presets/inscription/inscription.typ" as v2
 #import "/src/modules/typography/typography.typ": glitcher
 #import "/src/modules/grid/grid.typ": reticula
-#import "common.typ": verse-block, in-cell, aspect, pick, anchors, legible
+#import "/src/core/blocks.typ": verse-block, in-cell
+#import "/src/modules/helpers/helpers.typ": aspect, pick, anchors, legible
 #import "/src/resources/dropcaps/dropcaps.typ": capitular-ornamentada
 #import "/src/modules/fleurones/fleurones.typ" as fleurones
 

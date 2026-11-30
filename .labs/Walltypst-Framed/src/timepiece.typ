@@ -72,10 +72,10 @@
 #import "/src/modules/topography/topography.typ" as curvas
 #import "/src/modules/grid/grid.typ": reticula
 #import "/src/modules/typography/typography.typ": glitcher
-#import "/src/modules/helpers/helpers.typ": days-in-month
 #import "/src/modules/i18n/i18n.typ" as i18n
 #import "/src/modules/clock/clock.typ" as clock-lib
-#import "common.typ": legible, verse-block, aspect, pick, in-cell
+#import "/src/core/blocks.typ": verse-block, in-cell
+#import "/src/modules/helpers/helpers.typ": days-in-month, legible, aspect, pick
 
 #let _themes = (
   default: (

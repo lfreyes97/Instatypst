@@ -42,7 +42,8 @@
 #import "/src/frame.typ": frame
 #import "/src/modules/superbg/lib.typ": superbg
 #import "/src/modules/typography/typography.typ": glitcher
-#import "common.typ": verse-block, aspect, pick, block-at, title-block
+#import "/src/core/blocks.typ": verse-block, block-at, title-block
+#import "/src/modules/helpers/helpers.typ": aspect, pick
 
 #let _themes = (
   cross: (paper: rgb("#e6e7e2"), ink: rgb("#1d1a17"), accent: none, tint-a: rgb("#d6d9d2")),

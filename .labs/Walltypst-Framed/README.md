@@ -107,7 +107,7 @@ Pendientes: ver `DEUDA.md`, sección 4.
 
 ## Auditoría contra V2 (27 nov 2026): ¿qué está duplicado?
 
-Lo que comparten los presets de Framed vive en `src/common.typ` y `src/modules/typography/glitcher.typ`. Contra `src/` de V2:
+Lo que comparten los presets de Framed vive en `src/core/blocks.typ` y `src/modules/typography/glitcher.typ`. Contra `src/` de V2:
 
 | Pieza | ¿Existe en V2? | Estado |
 |---|---|---|
