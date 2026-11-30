@@ -29,3 +29,5 @@ ok
 #import "/src/modules/clock/clock.typ" as clock
 #assert(clock.to-minutes("09:48") == 588 and clock.parse-date("2026-11-19").weekday() == 4, message: "clock: minutos y fechas")
 #assert(clock.sky("22:00").height == 0.24 and clock.sky("12:00").sun == rgb("#f4c44e"), message: "clock: cielo")
+#import "/src/modules/calendar/calendar.typ" as calendar
+#assert(type(calendar.month) == function and type(clock.readout) == function, message: "calendar y clock: month y readout")

@@ -1,13 +1,15 @@
 // ─────────────────────────────────────────────────────────────
 //  modules/clock — la lógica y la esfera de un reloj, sin tema ni fuentes
 //
-//  Todo recibe sus colores como argumentos: el módulo no conoce el tema de Instatypst
-//  (salió de `timepiece`, donde dependía de `ctx`). No importa nada.
+//  Todo recibe sus colores (y `font-of`, una función nombre → fuente) como argumentos: el módulo no conoce el tema de Instatypst
+//  (salió de `timepiece`, donde dependía de `ctx`). Depende de `helpers` (`legible`) e `i18n`.
 //
 //    parse-date(d)            d: datetime, "AAAA-MM-DD" o none (hoy) → datetime
 //    to-minutes("HH:MM")      minutos desde las 00:00
 //    dial(hour, minute, d, ink:, accent:, muted:, minutes:)
 //                             la esfera: índices de imprenta y dos agujas, con filetes; `d` es el diámetro
+//    readout(props, k, style, paper:, ink:, accent:, muted:, font-of:, lang:, …)
+//                             el reloj: hora (cifras o esfera) y fecha debajo; `props` lleva time, date, show-time
 //    sky-bands                las cuatro franjas de WallTypst: (inicio, (cielo alto, cielo bajo, tinta, astro, altura del astro))
 //    sky(time, bands:)        (high:, low:, ink:, sun:, height:) de la franja que rige a esa hora
 //
@@ -15,6 +17,9 @@
 //  arreglos su `mezclar` no mezcla: elige la franja anterior o la nueva según pasen o no de la mitad.
 //  Aquí se replica ese comportamiento (DEUDA.md §6, `hora-del-dia`).
 // ─────────────────────────────────────────────────────────────
+
+#import "/src/modules/helpers/helpers.typ": legible
+#import "/src/modules/i18n/i18n.typ"
 
 #let parse-date(d) = {
   if d == none { datetime.today() } else if type(d) == str {
@@ -66,3 +71,27 @@
   let v = if elapsed < 60 and elapsed / 60 < 0.5 { prev } else { val }
   (high: rgb(v.at(0)), low: rgb(v.at(1)), ink: rgb(v.at(2)), sun: rgb(v.at(3)), height: v.at(4))
 }
+
+// el reloj: hora (cifras o esfera) + fecha debajo. `size` y `gap` en k
+#let readout(props, k, style, paper: white, ink: black, accent: red, muted: gray, font-of: n => n, lang: "es", size: 300, weight: 100, tracking: -0.02, date-step: 4.6, date-min: 22,
+    date-weight: 400, date-tracking: 0.24, date-color: auto, gap: 26, font: "Outfit", date-font: "Outfit", align-to: right,
+    show-time: auto) = {
+  let L(v) = v * k
+  let on(c, s) = legible(c, paper, ink, s)
+  let s = L(size)
+  let ds = calc.max(L(date-min), s / calc.pow(1.618, date-step))
+  let dc = if date-color == auto { accent } else { date-color }
+  let show-time = if show-time == auto { props.at("show-time", default: true) } else { show-time }
+  let time = props.at("time", default: none)
+  let date-line = text(font: font-of(date-font), size: ds, weight: date-weight, tracking: date-tracking * 1em,
+    fill: on(dc, ds), upper(i18n.long-date(lang, parse-date(props.at("date", default: none)))))
+  let face = if time == none or not show-time { none } else if style == "analog" {
+    let (h, mi) = time.split(":").map(int)
+    dial(h, mi, s, ink: ink, accent: accent, muted: muted)
+  } else {
+    text(font: font-of(font), size: s, weight: weight, tracking: tracking * 1em, fill: on(ink, s),
+      number-width: "tabular", top-edge: "cap-height", bottom-edge: "baseline", time)
+  }
+  stack(dir: ttb, spacing: L(gap), ..(face, date-line).filter(x => x != none).map(x => align(align-to, x)))
+}
+

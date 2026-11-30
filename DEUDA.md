@@ -1,6 +1,6 @@
 # Instatypst v2: contrato, deuda y migración
 
-Estado al 27 de noviembre de 2026, rama `feat-v2`. Este documento reúne tres cosas
+Estado al 30 de noviembre de 2026, rama `feat-v2`. Este documento reúne tres cosas
 que en V2 estaban separadas: el **contrato** (lo que era `Spec.MD`, §1), lo que
 **falta** para igualar a v1 (§2) y la **deuda técnica** (§3), más lo que queda
 abierto (§4), el estado de la **migración** (§5) y la fase WallTypst (§6). Los
@@ -10,12 +10,15 @@ en `spec/protocolo-traduccion.md`. Lo que aquí se decide se mueve a §1; lo que
 resuelve se borra de aquí.
 
 **Dónde estamos.** Todo el `src/` de V2 ya está en esta rama: `frame`, `elements`,
-`core`, `plain`, `modules` (`validate`, `color`, `typography`, `superbg`,
-`fleurones`, `theme-v1`), `resources` y los **22 presets traducidos** de los 23 de v1
+`core` (con `blocks`), `plain`, `modules` (`validate`, `color`, `typography` con
+`glitcher`, `superbg`, `fleurones`, `theme-v1`, y los que salieron de WallTypst:
+`helpers`, `i18n`, `clock`, `calendar`, `grid`, `topography`), `resources` y los **22 presets traducidos** de los 23 de v1
 (falta `lamina`): `plain` (`post` = `liso`), `swiss`, `inscription`, `bauhaus`,
 `blueprint`, `bands`, `proof`, `mosaic`, `tiles`, `leaves`, `obituary`, `folio`,
 `bordered-quote`, `bordered-chapter`, `bordered-question`, `timeline`, `event`,
-`contrast`, `tip`, `hinge`, `stairs` y `social-quote`. Las 68 pruebas de V2 dan 229
+`contrast`, `tip`, `hinge`, `stairs` y `social-quote`; más 3 de WallTypst
+(`timepiece`, `anaglyph`, `tableau`, nombres provisionales) y 5 variantes nuevas de
+`inscription` (§6). Las 68 pruebas de V2 dan 229
 páginas idénticas, píxel a píxel, a las de V2. v1 sigue entero en `main` y en la
 etiqueta `v1-final` (`fdc248b`). El `src/` de v1 que esta rama aún conserva es lo
 que falta traducir, o lo que ya está traducido y se puede borrar (§2.2).
@@ -206,7 +209,7 @@ hueco que dejan márgenes, epígrafe y marca: el aire de arriba es 2/3 del de ab
   resuelta: mide el artboard, resuelve el tema (`modules/color`) y las fuentes
   (`modules/typography`), lee los elementos que el preset reconoce y la marca, y lo
   entrega todo en un contexto a las reglas del preset (`rules: ctx => …`). Trae el
-  autoajuste común (`fit-down`, `fit-width`).
+  autoajuste común (`fit-down`; `fit-width` viene de `modules/helpers`).
 - **La estructura de `src/`.** `modules/` guarda subsistemas autónomos que no
   importan nada fuera de su carpeta salvo otro módulo declarado; `core/` es `parts`,
   `artboard` y `pliego`; `resources/` es lo que consumen los presets; `plain/` es la
@@ -307,13 +310,13 @@ decisión sobre `brand` (§4).
 
 ### 2.5 Verificación
 
-En esta rama hay siete pruebas: las de `tests/modules/` (`importa`, `derivadores`,
-`verificadores`, `superbg-color`, `superbg-tamano`) y `core-parts` y `vocabulario`.
+Las pruebas de V2 ya están en esta rama: 56 archivos en `tests/` (presets, `azucar-*`,
+`inscription/`, `modules/`) y el harness (`tests/harness/`, 184 casos). El harness de
+paridad contra v1 no se ejecuta (la referencia `instatypst-ref` no se instala, ver
+abajo): la paridad de V2 ya se dio por establecida. Para los cambios de cableado se
+comparan los SVG de `tests/` y de `.labs/Walltypst-Framed/ejemplos/` antes y después
+(`tests/modules/importa.typ` comprueba que cada módulo se importa solo).
 
-- **No se trajeron** las 53 pruebas de los presets de V2 (`tests/<preset>.typ`,
-  `azucar-*`, `inscription/`), ni el harness que las ejecutaba. Hasta que se traigan,
-  los presets se comprueban a mano contra V2 (hash de cada página, tras comprobar que
-  el render es determinista). Lo hecho: 68 pruebas, 229 páginas, todas idénticas.
 - **La referencia de paridad de v1** (`@local/instatypst-ref`, commit `09e5fff`) ya no
   es útil como código: cumplió su función al igualar los renders. No se trae. Se
   conservan `v1-final` y la rama `main` como referencia de v1.
@@ -321,12 +324,13 @@ En esta rama hay siete pruebas: las de `tests/modules/` (`importa`, `derivadores
   vez escogido y descartado, los `std` existen, los choques son exactamente
   `choques-std`) no existe. `choques-std` es `()`.
 - Los casos 6, 7 y 8 de §1.5 no tienen cobertura.
-- **Weft** (`../Weft/target/release/weft`; `weft index .` y después `weft doctor`,
+- **Weft** (`../Weft/target/release/weft`, que el 30 nov 2026 **no está** en esa ruta, así que lo siguiente está sin recomprobar desde entonces; `weft index .` y después `weft doctor`,
   `weft graph --format json`, `weft impact`, `weft callers`) sustituye lo que antes
   hacía el caso de capas del harness. Medido el 27 nov 2026 sobre esta rama: **0
   ciclos**; ningún archivo de V2 importa v1; **ningún preset importa otro preset**;
   ningún módulo importa fuera de su carpeta salvo otro módulo
-  (`color` → `validate`; `typography` → `color`, `validate`; `superbg`, `theme-v1` →
+  (`color` → `validate`; `typography` → `color`, `validate`, `helpers`; `helpers` → `color`;
+  `clock` y `calendar` → `helpers`, `i18n`; `i18n`, `grid`, `topography` → nada; `superbg`, `theme-v1` →
   `color`; `fleurones` → `typography`); `plain` solo importa `core`, `frame`/`elements`
   y los módulos `color` y `typography`. `doctor` da 65/100, y todo lo que resta es v1:
   **51 imports sin resolver**, todos en `src/` de v1 (48), `examples-v1/` (2) y
@@ -348,6 +352,13 @@ En esta rama hay siete pruebas: las de `tests/modules/` (`importa`, `derivadores
   sostiene con `main` y el que se niega con `versus`, un préstamo semántico:
   `versus` es «dos términos enfrentados». `cuerpo-lectura` y `signo` de v1 no tienen
   destino, y la retícula se dibuja siempre.
+- **`inscription` se replantea como `quotation`** (decidido el 30 nov 2026: es el nombre
+  más semántico; `epigraph` sigue siendo el elemento). Hoy `inscription` son dos
+  archivos: `inscription.typ` (las 15 variantes de v1, con código de v1) y
+  `extended.typ` (las 5 de WallTypst, sobre `scaffold`), que **importa el primero y es
+  un preset que importa otro preset**: rompe §1.9. La excepción desaparece al
+  replantearlo: una sola `quotation` con todas las variantes sobre `plain`. Sin hacer;
+  mientras tanto `lib` registra `inscription` como el extendido.
 - **El papel de una variante.** El lienzo del scaffold pinta siempre `tm.paper`; las
   variantes `u` y `u-inverted` de `mosaic` usan otro rol como papel y lo tapan con
   un rectángulo. Convendría que el scaffold aceptara qué rol es el papel.
@@ -602,7 +613,7 @@ el rol `dark`, y V2 usa la `ink` del tema). Están registrados en `src/lib.typ` 
 |---|---|
 | curvas de nivel (`curvas.campo`/`ventana`) | módulo `topography` (curvas, ondas, flujo, órbitas): **hecho**, `src/modules/topography` |
 | retícula (columnas × filas, zona segura, sangrado) | módulo `grid` (**hecho**, `src/modules/grid`); falta unirlo con `swiss` / `put` (§1.5, caso 7) |
-| reloj (`_dial`, `_clock`, `_sky`, el tema por día de la semana) | módulo `clock` (**hecho**: esfera, cielo y fechas, sin tema); `_clock` y el tema por día siguen en `timepiece`, porque usan `ctx` |
+| reloj (`_dial`, `_clock`, `_sky`) y calendario | módulos `clock` (esfera, cielo, fechas y `readout`) y `calendar` (`month`), **hechos**: reciben colores y fuentes como argumentos; el tema por día de la semana sigue en `timepiece` |
 | pasadas de tinta, ajuste de texto, `azar`/`rango`/`choose` | `glitcher`, dentro del módulo `typography` (**hecho**: `typography/glitcher.typ`) |
 | nombres de meses y días | módulo i18n (§5.3): **hecho** para meses y días (`src/modules/i18n`); falta el resto de nombres |
 | `aspect` / `pick` (`{ apaisado, ultra, vertical }`) | el «lenguaje de valores» |
