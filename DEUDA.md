@@ -279,8 +279,11 @@ lo comprueba. **Lo que sigue bloqueando §5.2** no es esto: un grep de los proye
 (`Post`, `Kuyper`, `unotypst`, `grammata`, `CoverBook`) da `carteles.*` como lo más usado
 (`suizo` 34, `liso` 25, `epigrafe` 13, `demostracion` 12, `rayar` 9, `hoja` 6…), es
 decir, los presets de v1 con su firma de v1, y `theme` (`theme.define`, `theme(paleta:…)`,
-de `modules/theme-v1`, que `lib` no exporta). Migrarlos es pasar cada llamada a
-`frame(preset: …)`; `rayar`, `hoja`, `lienzo-orlado`, `temas-orla`, `reticula` y
+de `modules/theme-v1`, que `lib` no exporta). Migrarlos **no es un cambio de nombre**: la sintaxis cambia (§1.8). Los
+posicionales de v1 pasan a elementos en el cuerpo, `cuerpo-X`/`fuente-X`/`X-y` pasan
+a propiedades del elemento, `fondo`/`tinta` a `paper`/`ink` del tema, y los nombres de
+temas, formatos y variantes cambian de lengua. Cada llamada hay que reescribirla
+con criterio, preset por preset; `rayar`, `hoja`, `lienzo-orlado`, `temas-orla`, `reticula` y
 `cuerpo-al-ancho` no tienen equivalente todavía.
 
 ### 2.4 Lo que el contrato describe y no existe
@@ -535,7 +538,7 @@ v1 para medir píxeles).
 
 El paquete instalado `@local/instatypst:0.1.0` es un symlink a `src/` de este
 directorio, así que mientras `feat-v2` esté extraída esos proyectos leen V2 y no
-compilan. Se asume: migrarlos es poco trabajo, y `frame` lo facilita. Importan el
+compilan. Se asumió que migrarlos era poco trabajo; no lo es (§2.3: la sintaxis cambia, no solo los nombres). Importan el
 paquete: `Post` (18 archivos), `Kuyper` (7), `unotypst` (2), `presets` (2),
 `grammata` (2), `CoverBook` (2) y archivos sueltos en `~/Documents` (2). `WallTypst`
 (3) queda cubierto por su port (§6). Usan la API de v1: `fleurones`, `capitular`,
