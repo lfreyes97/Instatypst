@@ -602,7 +602,7 @@ el rol `dark`, y V2 usa la `ink` del tema). No están registrados en `src/lib.ty
 |---|---|
 | curvas de nivel (`curvas.campo`/`ventana`) | módulo `topography` (curvas, ondas, flujo, órbitas): **hecho**, `src/modules/topography` |
 | retícula (columnas × filas, zona segura, sangrado) | módulo `grid` (**hecho**, `src/modules/grid`); falta unirlo con `swiss` / `put` (§1.5, caso 7) |
-| reloj (`_dial`, `_clock`, `_sky`, el tema por día de la semana) | engine de reloj |
+| reloj (`_dial`, `_clock`, `_sky`, el tema por día de la semana) | módulo `clock` (**hecho**: esfera, cielo y fechas, sin tema); `_clock` y el tema por día siguen en `timepiece`, porque usan `ctx` |
 | pasadas de tinta, ajuste de texto, `azar`/`rango`/`choose` | `glitcher`, dentro del módulo `typography` (**hecho**: `typography/glitcher.typ`) |
 | nombres de meses y días | módulo i18n (§5.3): **hecho** para meses y días (`src/modules/i18n`); falta el resto de nombres |
 | `aspect` / `pick` (`{ apaisado, ultra, vertical }`) | el «lenguaje de valores» |

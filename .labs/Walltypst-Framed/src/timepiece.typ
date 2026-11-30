@@ -74,6 +74,7 @@
 #import "/src/modules/typography/typography.typ": glitcher
 #import "/src/modules/helpers/helpers.typ": days-in-month
 #import "/src/modules/i18n/i18n.typ" as i18n
+#import "/src/modules/clock/clock.typ" as clock-lib
 #import "common.typ": legible, verse-block, aspect, pick, in-cell
 
 #let _themes = (
@@ -171,38 +172,7 @@
 }
 
 // la fecha de `clock`: un datetime, "AAAA-MM-DD" o (sin dar) hoy
-#let _date(props) = {
-  let d = props.at("date", default: none)
-  if d == none { datetime.today() } else if type(d) == str {
-    let (y, mo, dd) = d.split("-").map(int)
-    datetime(year: y, month: mo, day: dd)
-  } else { d }
-}
-
-// la esfera: índices de imprenta y dos agujas, con filetes
-#let _dial(ctx, hour, minute, d, minutes: true) = {
-  let (ink, accent, muted) = (ctx.tm.ink, ctx.tm.accent, ctx.tm.quiet)
-  let r = d / 2
-  let pt(a, rr) = (r + rr * calc.cos(a), r + rr * calc.sin(a))
-  let ticks = range(60).map(i => {
-    let major = calc.rem(i, 5) == 0
-    if not major and not minutes { return none }
-    let a = i * 6deg - 90deg
-    let l = if major { d * 0.075 } else { d * 0.03 }
-    let r0 = r * 0.94
-    place(top + left, line(start: pt(a, r0 - l), end: pt(a, r0),
-      stroke: (paint: if major { ink } else { muted }, thickness: if major { d * 0.012 } else { d * 0.004 }, cap: "butt")))
-  })
-  let hand(a, len, w, c) = place(top + left, line(start: pt(a + 180deg, d * 0.07), end: pt(a, len), stroke: (paint: c, thickness: w, cap: "butt")))
-  let ah = (calc.rem(hour, 12) + minute / 60) * 30deg - 90deg
-  let am = minute * 6deg - 90deg
-  box(width: d, height: d, {
-    ticks.filter(x => x != none).join()
-    hand(ah, r * 0.52, d * 0.034, ink)
-    hand(am, r * 0.8, d * 0.022, ink)
-    place(top + left, dx: r - d * 0.025, dy: r - d * 0.025, circle(radius: d * 0.025, fill: accent))
-  })
-}
+#let _date(props) = clock-lib.parse-date(props.at("date", default: none))
 
 // el reloj: hora (cifras o esfera) + fecha debajo. `size` y `gap` en k
 #let _clock(ctx, props, k, style, size: 300, weight: 100, tracking: -0.02, date-step: 4.6, date-min: 22,
@@ -220,7 +190,7 @@
     fill: on(dc, ds), upper(i18n.long-date("es", _date(props))))
   let face = if time == none or not show-time { none } else if style == "analog" {
     let (h, mi) = time.split(":").map(int)
-    _dial(ctx, h, mi, s)
+    clock-lib.dial(h, mi, s, ink: ink, accent: accent, muted: ctx.tm.quiet)
   } else {
     text(font: (ctx.font)(font), size: s, weight: weight, tracking: tracking * 1em, fill: on(ink, s),
       number-width: "tabular", top-edge: "cap-height", bottom-edge: "baseline", time)
@@ -228,28 +198,8 @@
   stack(dir: ttb, spacing: L(gap), ..(face, date-line).filter(x => x != none).map(x => align(align-to, x)))
 }
 
-// el cielo de `daylight`: las cuatro franjas de WallTypst (`vars.cielo`) según la hora de `clock`.
-// Cada franja: (cielo alto, cielo bajo, tinta, astro, altura del astro). Rige la última que ya empezó.
-// Durante `mezcla` minutos WallTypst «interpola», pero sobre arreglos su `mezclar` no mezcla: elige
-// la anterior o la nueva según pasen o no de la mitad. Aquí se replica ese comportamiento.
-#let _bands = (
-  ("05:30", ("#f3d6c1", "#fbeee2", "#3a2a2a", "#e8754a", 0.66)),
-  ("10:00", ("#cfe2ee", "#f4f1ea", "#1d2a33", "#f4c44e", 0.3)),
-  ("17:30", ("#3a2f55", "#e48a5a", "#fbf1e6", "#ffb35c", 0.7)),
-  ("20:30", ("#0d1220", "#1c2438", "#e8e2d4", "#e8e2d4", 0.24)),
-)
-#let _minutes(t) = { let (a, b) = t.split(":").map(int); a * 60 + b }
-#let _sky(props) = {
-  let time = props.at("time", default: "12:00")
-  let now = _minutes(time)
-  let i = range(_bands.len()).filter(j => _minutes(_bands.at(j).first()) <= now)
-  let i = if i.len() == 0 { _bands.len() - 1 } else { i.last() }
-  let (start, val) = (_bands.at(i).first(), _bands.at(i).last())
-  let prev = _bands.at(calc.rem(i - 1 + _bands.len(), _bands.len())).last()
-  let elapsed = calc.rem(now - _minutes(start) + 1440, 1440)
-  let v = if elapsed < 60 and elapsed / 60 < 0.5 { prev } else { val }
-  (high: rgb(v.at(0)), low: rgb(v.at(1)), ink: rgb(v.at(2)), sun: rgb(v.at(3)), height: v.at(4))
-}
+// el cielo de `daylight`: la franja de `clock-lib.sky` según la hora de `clock`
+#let _sky(props) = clock-lib.sky(props.at("time", default: "12:00"))
 
 // dia-del-senor: el domingo, vino; los demás días, papel. Colores de `vars.tema`.
 #let _is-sunday(props) = _date(props).weekday() == 7

@@ -26,3 +26,6 @@ ok
 #assert(i18n.month-name("es", 11) == "noviembre" and i18n.day-name("es", 7) == "domingo", message: "i18n: nombres")
 #assert(i18n.day-initials("es", monday-first: false).first() == "D" and helpers.days-in-month(2026, 2) == 28, message: "i18n: iniciales; helpers: days-in-month")
 #assert(i18n.long-date("es", datetime(year: 2026, month: 11, day: 19)) == "jueves 19 de noviembre", message: "i18n: fecha larga")
+#import "/src/modules/clock/clock.typ" as clock
+#assert(clock.to-minutes("09:48") == 588 and clock.parse-date("2026-11-19").weekday() == 4, message: "clock: minutos y fechas")
+#assert(clock.sky("22:00").height == 0.24 and clock.sky("12:00").sun == rgb("#f4c44e"), message: "clock: cielo")
