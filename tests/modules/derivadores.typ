@@ -1,5 +1,5 @@
 // tests/derivadores.typ — pruebas de lib/palettes/color-math.typ y derive.typ (migradas de
-// WIP-color/pruebas.typ; APCA temporal). Compila sin error si todo se cumple; lo ejecuta tests/run.sh.
+// WIP-color/pruebas.typ; Lc temporal). Compila sin error si todo se cumple; lo ejecuta tests/run.sh.
 #import "/src/modules/color/palettes/color-math.typ": *
 #import "/src/modules/color/palettes/derive.typ": *
 #import "/src/modules/color/palettes.typ": palettes
@@ -8,13 +8,13 @@
 #let check(ok, what) = { assert(ok, message: "prueba: " + what); n.update(x => x + 1) }
 #let near(a, b, eps) = calc.abs(a - b) <= eps
 
-// ── APCA: los valores de prueba de apca-w3 0.1.9 (test/index.js), texto sobre fondo ──
-#for (t, b, lc) in (
+// ── Lc: los valores de prueba del original (apca-w3 0.1.9, test/index.js), texto sobre fondo ──
+#for (t, b, esperado) in (
   ("#888", "#fff", 63.056469930209424), ("#fff", "#888", -68.54146436644962),
   ("#000", "#aaa", 58.146262578561334), ("#aaa", "#000", -56.24113336839742),
   ("#123", "#def", 91.66830811481631), ("#def", "#123", -93.06770049484275),
   ("#123", "#444", 8.32326136957393), ("#444", "#123", -7.526878460278154),
-) { check(near(apca(rgb(t), rgb(b)), lc, 1e-9), "APCA " + t + " sobre " + b + " = " + str(lc) + ", sale " + str(apca(rgb(t), rgb(b)))) }
+) { check(near(lc(rgb(t), rgb(b)), esperado, 1e-9), "Lc " + t + " sobre " + b + " = " + str(esperado) + ", sale " + str(lc(rgb(t), rgb(b)))) }
 
 // ── WCAG y gamut ──
 #check(near(wcag(black, white), 21, 1e-9), "WCAG negro/blanco = 21")
@@ -65,8 +65,8 @@
   check(cr.misses == (), "contrast: sin fallos (" + seed + ")")
   for (k, c) in cr.ramp.values().zip(tg) { check(wcag(k, white) >= c * 0.995, "contrast wcag " + seed + " " + str(c)) }
 }
-#let ca = contrast-ramp("#0f766e", targets: (15, 30, 45, 60, 75, 90), metric: "apca")
-#check(ca.ramp.values().zip((15, 30, 45, 60, 75, 90)).all(((c, t)) => calc.abs(apca(c, white)) >= t * 0.99), "contrast apca")
+#let ca = contrast-ramp("#0f766e", targets: (15, 30, 45, 60, 75, 90), metric: "lc")
+#check(ca.ramp.values().zip((15, 30, 45, 60, 75, 90)).all(((c, t)) => calc.abs(lc(c, white)) >= t * 0.99), "contrast lc")
 
 // ── shape-ramp: con la semilla de la propia rampa vendor, la reproduce ──
 #for f in ("red", "blue", "emerald", "slate") {

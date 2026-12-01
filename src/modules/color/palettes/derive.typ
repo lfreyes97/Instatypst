@@ -16,7 +16,7 @@
 //
 // Todas devuelven un diccionario paso → color (como palettes.tw4.family).
 
-#import "color-math.typ": oklch-linear, in-gamut, max-chroma, lch, de-ok, wcag, apca
+#import "color-math.typ": oklch-linear, in-gamut, max-chroma, lch, de-ok, wcag, lc
 
 // ───────────────────────── Open Props ─────────────────────────
 // Fuente (MIT, Adam Argyle): open-props 2.0.0-beta.5 de npm, css/color/palette.oklch.css,
@@ -144,18 +144,18 @@
 }
 
 /// Regla: para cada paso k, L es la que da contraste `targets.at(k)` contra `against`
-/// (WCAG 2.x si `metric: "wcag"`, |Lc| de APCA si `"apca"` (temporal, ver LICENSE-apca), o `metric:` una función (a, b) => número o un verificador de palettes.verify; más es más contraste), con el croma relativo y el matiz
+/// (WCAG 2.x si `metric: "wcag"`, |Lc| si `"lc"` (temporal, ver LICENSE-apca), o `metric:` una función (a, b) => número o un verificador de palettes.verify; más es más contraste), con el croma relativo y el matiz
 /// de la semilla. Los objetivos los da el diseñador (no hay valores por defecto).
 /// Si un objetivo no se alcanza dentro de sRGB, el paso queda en el extremo y se avisa en `misses`.
 #let contrast-ramp(seed, targets: none, names: none, against: white, metric: "wcag", tolerance: 0.005) = {
   assert(type(targets) == array, message: "contrast-ramp: `targets` es obligatorio (un contraste por paso)")
-  assert(type(metric) in (function, dictionary) or metric in ("wcag", "apca"), message: "contrast-ramp: `metric` debe ser \"wcag\", \"apca\", una función (a, b) => número o un verificador (palettes.verify.*), no " + repr(metric))
+  assert(type(metric) in (function, dictionary) or metric in ("wcag", "lc"), message: "contrast-ramp: `metric` debe ser \"wcag\", \"lc\", una función (a, b) => número o un verificador (palettes.verify.*), no " + repr(metric))
   let s = _as-color(seed)
   let keys = _names(names, targets.len())
   let (Ls, Cs, Hs) = lch(s)
   let rel = _rel(Ls, Cs, Hs)
   let mk(L) = oklch(L * 100%, rel * max-chroma(L, Hs), _deg(Hs))
-  let m(c) = if type(metric) == function { metric(c, against) } else if type(metric) == dictionary { (metric.measure)(c, against) } else if metric == "apca" { calc.abs(apca(c, against)) } else { wcag(c, against) }
+  let m(c) = if type(metric) == function { metric(c, against) } else if type(metric) == dictionary { (metric.measure)(c, against) } else if metric == "lc" { calc.abs(lc(c, against)) } else { wcag(c, against) }
   // ¿el fondo es claro? entonces más contraste = más oscuro
   let bg-light = lch(_as-color(against)).at(0) > 0.5
   let out = (:)

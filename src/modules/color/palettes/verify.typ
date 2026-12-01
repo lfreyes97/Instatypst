@@ -20,7 +20,7 @@
 //  de estos verificadores.
 // ─────────────────────────────────────────────────────────────
 
-#import "color-math.typ": wcag as wcag-ratio, apca as apca-lc, lstar, lrv, in-gamut, max-chroma, lch, de-ok
+#import "color-math.typ": wcag as wcag-ratio, lc as lc-of, lstar, lrv, in-gamut, max-chroma, lch, de-ok
 
 #let all-media = ("screen", "wallpaper", "print")
 
@@ -60,10 +60,10 @@
   note: "Diferencia de LRV entre superficies: 30 puntos (guía BS 8300; 20 con más de 200 lux). Aproximación: el CMYK de Typst no lleva perfil.",
 )
 
-/// Lc de APCA (valor absoluto). Solo pantallas autoiluminadas. TEMPORAL: ver LICENSE-apca.
-#let apca = (
+/// Lc (valor absoluto). Solo pantallas autoiluminadas. TEMPORAL: ver LICENSE-apca.
+#let lc = (
   name: "Lc", kind: "pair", media: ("screen", "wallpaper"), unit: "|Lc|", better: "higher",
-  measure: (a, b) => calc.abs(apca-lc(a, b)),
+  measure: (a, b) => calc.abs(lc-of(a, b)),
   levels: (body: 75, large: 45, line: 15),
   note: "|Lc| (temporal, uso personal; ver LICENSE-apca). 75 texto de cuerpo mínimo, 45 texto grande mínimo, 15 punto de invisibilidad. Solo pantalla.",
 )
@@ -88,7 +88,7 @@
   note: "Croma relativo al máximo de sRGB; más de 1 se sale de la pantalla y Typst lo recorta.",
 )
 
-#let verifiers = (wcag, delta-l-star, delta-l-oklab, lrv-diff, apca, delta-e, gamut)
+#let verifiers = (wcag, delta-l-star, delta-l-oklab, lrv-diff, lc, delta-e, gamut)
 
 /// Los verificadores que valen en un medio ("screen", "wallpaper" o "print").
 #let for-medium(medium) = {

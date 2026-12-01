@@ -12,7 +12,7 @@
 //
 // Matrices OKLab de Björn Ottosson (https://bottosson.github.io/posts/oklab/), las mismas que
 // usa scripts/gen-vendors.mjs.
-//   apca(text, bg)          Lc de APCA (TEMPORAL: ver el bloque APCA y lib/palettes/LICENSE-apca)
+//   lc(text, bg)            Lc, el contraste de luminosidad (TEMPORAL: ver su bloque y LICENSE-apca)
 
 #import "contrast.typ": contrast as _wcag, luminance
 
@@ -75,7 +75,7 @@
 /// (sRGB, sin perfil de impresión: una aproximación, no una medida del impreso).
 #let lrv(c) = luminance(c) * 100
 
-// ───────────────────────── APCA (TEMPORAL, uso personal) ─────────────────────────
+// ───────────────────────── Lc: contraste de luminosidad (TEMPORAL, uso personal) ─────────────────────────
 // Esta obra incluye material derivado de apca-w3 0.1.9 (https://github.com/Myndex/apca-w3):
 // Copyright © 2019-2023 Andrew Somers / Myndex™. All Rights Reserved. Patent(s) pending.
 // Algoritmo base 0.0.98G-4g con el recorte de salida (loClip) de apca-w3 0.1.9.
@@ -89,18 +89,18 @@
   blkThrs: 0.022, blkClmp: 1.414, scaleBoW: 1.14, scaleWoB: 1.14,
   loBoWoffset: 0.027, loWoBoffset: 0.027, deltaYmin: 0.0005, loClip: 0.1)
 
-/// Y de APCA desde el sRGB de 8 bits que exporta Typst (como sRGBtoY con enteros 0..255).
-#let apca-y(c) = {
+/// Y (luminancia) desde el sRGB de 8 bits que exporta Typst (como sRGBtoY con enteros 0..255).
+#let lc-y(c) = {
   let k = c.rgb().components()
   let ch(v) = calc.pow(calc.round(v / 100% * 255) / 255, _sa.mainTRC)
   _sa.sR * ch(k.at(0)) + _sa.sG * ch(k.at(1)) + _sa.sB * ch(k.at(2))
 }
 
-/// Lc de APCA del texto `text` sobre el fondo `bg` (positivo: oscuro sobre claro; negativo: al revés).
-#let apca(text, bg) = {
+/// Lc del texto `text` sobre el fondo `bg` (positivo: oscuro sobre claro; negativo: al revés).
+#let lc(text, bg) = {
   let clamp(y) = if y > _sa.blkThrs { y } else { y + calc.pow(_sa.blkThrs - y, _sa.blkClmp) }
-  let t = clamp(apca-y(text))
-  let b = clamp(apca-y(bg))
+  let t = clamp(lc-y(text))
+  let b = clamp(lc-y(bg))
   if calc.abs(b - t) < _sa.deltaYmin { return 0.0 }
   let out = if b > t {
     let s = (calc.pow(b, _sa.normBG) - calc.pow(t, _sa.normTXT)) * _sa.scaleBoW

@@ -15,11 +15,11 @@
 //   swatch, swatches, ramp-row, family-grid
 // Derivadores explícitos de rampas de n pasos (lib/derive.typ, migrado de WIP-color):
 //   op-ramp (Open Props v2 beta, 16 pasos; croma 1 por defecto), op1-ramp, op1-gray-ramp, op-hues,
-//   anchored-ramp, gamut-ramp, contrast-ramp (WCAG; APCA temporal), shape-ramp
+//   anchored-ramp, gamut-ramp, contrast-ramp (WCAG; Lc temporal), shape-ramp
 // Matemática de color (lib/color-math.typ):
-//   oklch-linear, in-gamut, max-chroma, lch, de-ok, lstar, lrv, apca (TEMPORAL: ver LICENSE-apca)
+//   oklch-linear, in-gamut, max-chroma, lch, de-ok, lstar, lrv, lc (TEMPORAL: ver LICENSE-apca)
 // Verificadores con interfaz común (lib/verify.typ), como `palettes.verify`:
-//   wcag, delta-l-star, delta-l-oklab, lrv-diff, apca, delta-e, gamut; check, for-medium, theme, failures, assert-ok, format
+//   wcag, delta-l-star, delta-l-oklab, lrv-diff, lc, delta-e, gamut; check, for-medium, theme, failures, assert-ok, format
 // Proveedores como namespaces (no se exportan planos porque todos
 // tienen `get`/`family`/`families`/`steps`):
 //   palettes.tw4.get("blue", 500)   palettes.rx.get("tomato", 9, variant: "dark")   palettes.oc.get("grape", 5)
@@ -29,7 +29,7 @@
 #import "contrast.typ": luminance, contrast, is-aa, is-aaa, readable-on, auto-pair, auto-pair-tinted
 #import "preview.typ": swatch, swatches, ramp-row, family-grid
 #import "derive.typ": op-ramp, op1-ramp, op1-gray-ramp, op-hues, anchored-ramp, gamut-ramp, contrast-ramp, shape-ramp
-#import "color-math.typ": oklch-linear, in-gamut, max-chroma, lch, de-ok, apca, lstar, lrv
+#import "color-math.typ": oklch-linear, in-gamut, max-chroma, lch, de-ok, lc, lstar, lrv
 #import "verify.typ" as verify
 #import "vendors/tw4.typ" as tw4
 #import "vendors/rx.typ" as rx

@@ -15,20 +15,20 @@
 #assert(near((v.delta-l-star.measure)(black, white), 100, 1e-6), message: "ΔL* negro/blanco = 100")
 #assert(near((v.delta-l-oklab.measure)(black, white), 100, 0.01), message: "ΔL OKLab negro/blanco ≈ 100")
 #assert(near((v.lrv-diff.measure)(black, white), 100, 1e-6), message: "ΔLRV negro/blanco = 100")
-#assert(near((v.apca.measure)(black, white), 106, 1.5), message: "|Lc| negro/blanco ≈ 106")
+#assert(near((v.lc.measure)(black, white), 106, 1.5), message: "|Lc| negro/blanco ≈ 106")
 #assert((v.delta-e.measure)(white, white) == 0, message: "ΔE de un color consigo mismo = 0")
 #assert((v.gamut.measure)(rgb("#c8102e")) <= 1.001, message: "un color sRGB cabe")
 #assert((v.gamut.measure)(oklch(70%, 0.35, 150deg)) > 1.2, message: "un OKLCH muy saturado se sale")
 
-// ── simetría: el orden de los colores no cambia el valor (salvo APCA, que tiene polaridad) ──
+// ── simetría: el orden de los colores no cambia el valor (salvo Lc, que tiene polaridad) ──
 #for k in (v.wcag, v.delta-l-star, v.delta-l-oklab, v.lrv-diff, v.delta-e) {
   assert(near((k.measure)(rgb("#c8102e"), rgb("#f3f0e9")), (k.measure)(rgb("#f3f0e9"), rgb("#c8102e")), 1e-9), message: k.name + " es simétrico")
 }
-#assert((v.apca.measure)(black, white) != 0, message: "apca distingue")
+#assert((v.lc.measure)(black, white) != 0, message: "lc distingue")
 
 // ── medios ──
 #let names(m) = v.for-medium(m).map(k => k.name)
-#assert("Lc" in names("screen") and "Lc" in names("wallpaper") and "Lc" not in names("print"), message: "APCA solo en pantalla")
+#assert("Lc" in names("screen") and "Lc" in names("wallpaper") and "Lc" not in names("print"), message: "Lc solo en pantalla")
 #assert("ΔLRV" in names("print") and "ΔLRV" not in names("screen"), message: "ΔLRV solo en impreso")
 #assert(("wcag", "ΔL*", "ΔE", "gamut").all(n => n in names("print") and n in names("screen")), message: "wcag, ΔL*, ΔE y gamut valen en todos")
 
@@ -46,7 +46,7 @@
 #assert(rows.len() > 0 and rows.all(r => "pair" in r and "name" in r and "value" in r), message: "theme da filas")
 #assert(rows.filter(r => r.pair == "ink/paper" and r.name == "wcag").first().pass == true, message: "suizo: tinta/papel pasa AA")
 #assert(rows.filter(r => r.name == "ΔLRV").len() == 0, message: "en pantalla no sale ΔLRV")
-#assert(v.theme(suizo, medium: "print").filter(r => r.name == "Lc").len() == 0, message: "en impreso no sale APCA")
+#assert(v.theme(suizo, medium: "print").filter(r => r.name == "Lc").len() == 0, message: "en impreso no sale Lc")
 #assert(v.theme(suizo, medium: "print").filter(r => r.name == "ΔLRV").len() > 0, message: "en impreso sale ΔLRV")
 #let malo = (paper: white, ink: rgb("#cccccc"), quiet: rgb("#dddddd"), accent: none, guide: white)
 #assert(v.failures(v.theme(malo, medium: "screen")).len() > 0, message: "un tema ilegible tiene fallos")

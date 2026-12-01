@@ -194,10 +194,10 @@ si el contraste texto/fondo es bajo, como hace hoy `extract --suggest-accent`.
 
 | Entrada | Salida |
 |---|---|
-| `a`, `b`: colores | `wcag: number`, `aa: bool`, `aaa: bool` y, si está habilitado, `apca` |
+| `a`, `b`: colores | `wcag: number`, `aa: bool`, `aaa: bool` y, si está habilitado, `lc` |
 
-`apca` solo se devuelve si el paquete lo trae y está habilitado: APCA está dentro de
-V2 de forma temporal y con una licencia restrictiva (DEUDA §3.4). Cuando esa
+`lc` solo se devuelve si el paquete lo trae y está habilitado: está dentro de V2 con la
+licencia del original (DEUDA §3.4). Cuando esa
 decisión se cierre, este campo se mantiene o se retira.
 
 ### `fonts`
@@ -351,7 +351,7 @@ nombres.
 - **Contenido con formato.** ¿Bastan `emph`, `strong` y `br`? Los carteles de v1
   usaban también versalitas y color en una palabra; se decide con casos reales.
 - **El catálogo, a mano o derivado** (§6, punto 1).
-- **APCA en `contrast`** (§5).
+- **`lc` en `contrast`** (§5).
 - **Nombres de las herramientas:** en inglés, como el resto de la API, o en español,
   como las del servidor viejo (`compilar`, `renderizar`).
 - **`brand` y `accent`** siguen sin decidir como elemento o recurso (DEUDA §3.3); la
