@@ -9,7 +9,11 @@
 //
 //    scaffold(body, artboard:, theme:, accent:, brand:, fonts:,
 //             default-theme:, default-fonts:, extra-roles:, known:,
-//             elements:, page-margin:, fn:, rules: ctx => contenido)
+//             elements:, page-margin:, default-pager:, fn:, rules: ctx => contenido)
+//
+//  default-pager  (style: …) lo que el preset o la variante fija para el paginador cuando
+//                 `frame(pager:)` lo enciende; lo que el usuario da en `pager:` gana. No lo
+//                 enciende (el paginador es opt-in): solo elige cómo se ve (core/pager.typ).
 //
 //  Elementos como argumentos: `#frame(preset: "swiss", author: [X])[…]` es azúcar
 //  de `#author[X]` en el cuerpo. El preset recibe sus argumentos sueltos con
@@ -90,6 +94,7 @@
   default-fonts: none,
   extra-roles: (),
   known: (),
+  default-pager: (:),
   elements: (:),
   page-margin: 0pt,
   fn: "preset",
@@ -143,6 +148,6 @@
     rules(ctx)
   }, foreground: if pg != none {
     pager-layer(width, height, u, paper: tm.paper, ink: tm.ink, accent: if tm.accent == none { tm.ink } else { tm.accent },
-      props: pg.props, next: if known != auto and "next" in known { parts.at("next", default: (body: none)).body } else { next })
+      props: default-pager + pg.props, next: if known != auto and "next" in known { parts.at("next", default: (body: none)).body } else { next })
   })
 }

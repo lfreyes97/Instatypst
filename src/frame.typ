@@ -12,8 +12,9 @@
 //            declara el preset en su descriptor, `artboard:`; si no, "retrato")
 //  theme, accent, brand   solo se entregan al preset si se dan: un preset que no
 //            tiene acento no ve nunca `accent:` salvo que alguien lo pase
-//  pager     false (por defecto) | true | (index:, total:, reset:): el paginador de v1
-//            `lamina` (barra, «03 / 08», `next`). `true` cuenta las láminas con paginador
+//  pager     false (por defecto) | true | (style:, index:, total:, reset:, lang:): el paginador de
+//            v1 `lamina` (contador «3 / 8» y `next`; `style:` elige cómo se ve, y un preset o una
+//            variante puede fijar el suyo, ver core/pager.typ). `true` cuenta las láminas con paginador
 //            del documento; `reset: true` abre una serie nueva; `index`/`total` son la
 //            cuenta manual. Global: `frame.with(pager: true)`.
 //  ..options se pasan tal cual al preset
