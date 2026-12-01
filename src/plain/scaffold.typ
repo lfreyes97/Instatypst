@@ -135,7 +135,9 @@
     fit-down: fit-down,
     fit-width: fit-width,
   )
-  canvas(artboard, tm, margin: page-margin, {
+  // si el paginador tomó `next`, no se dibuja otra vez en el cuerpo
+  let taken = if pg != none and known != auto and "next" not in known { ("pager", "next") } else { ("pager",) }
+  canvas(artboard, tm, margin: page-margin, hide: taken, {
     set text(fill: tm.ink)
     set text(font: fs.body) if "body" in fs
     rules(ctx)
