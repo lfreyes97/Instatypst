@@ -26,7 +26,7 @@
 
 // Las dos familias de flores salen del registro de tipografía, no de un texto
 // fijo: así la dependencia de fleurones con typography es una arista del grafo.
-#import "/src/modules/typography/font-tokens.typ": tokens as _font-tokens
+#import "/src/modules/typography/font-tokens.typ": tokens as _font-tokens, family as _family
 #let f1 = _font-tokens.at("im-fell-flowers-1").family
 #let f2 = _font-tokens.at("im-fell-flowers-2").family
 
@@ -343,3 +343,46 @@
   banda(f1, "IJ", ancho, alto, color),
   line(length: ancho, stroke: 1.3pt + linea),
 )
+
+// ─────────────────────────────────────────────────────────────
+//  `orn` — ornamentos de un carácter (v1 lo traía en `idiomas.typ`)
+// ─────────────────────────────────────────────────────────────
+// Ornamentos tipográficos (fleurons) — remates decorativos de apertura o
+// cierre de cita, como el `orn[e]`/`orn[s]` de un diseño de referencia que
+// usaba la fuente "Orments" (dingbats: cada letra del alfabeto mapea a una
+// floritura horizontal distinta, no a texto legible — confirmado
+// renderizando el alfabeto completo). Esa fuente SÍ está en el proyecto
+// (`Fonts/LigaSF/Orments.otf`, registrada como token "orments" en
+// font-tokens.typ), así que cualquier letra suelta cae directo a ella —
+// úsala tal como en el diseño original: #orn[e], #orn[s].
+//
+// Además, para remates más discretos (un solo carácter, no una filigrana
+// ancha), orn() trae 4 llaves (en inglés) con nombre que resuelven a fleurons Unicode
+// reales, cada uno confirmado (fc-scan) en tipografía ya verificada:
+//   #orn[close]    ❧ U+2767 — Libertinus Serif · remate de cita/párrafo
+//   #orn[open]  ☙ U+2619 — Libertinus Serif · simétrico a "cierre"
+//   #orn[flower]      ❦ U+2766 — Cormorant · más orgánico/cursivo
+//   #orn[pilcrow]   ❡ U+2761 — Bodoni Moda · pilcrow ornamentado
+// Cualquier otro contenido (una letra, un glifo ya elegido) pasa por
+// Orments tal cual: #orn(fill: color)[e]
+#let orn(body, size: 1em, fill: none) = {
+  let clave = if type(body) == str {
+    body
+  } else if type(body) == content and body.func() == text {
+    body.text
+  } else {
+    none
+  }
+  let (fuente, glifo) = (
+    close: (_family("libertinus-serif"), "❧"),
+    open: (_family("libertinus-serif"), "☙"),
+    flower: (_family("cormorant"), "❦"),
+    pilcrow: (_family("bodoni-moda"), "❡"),
+  ).at(clave, default: (_family("orments"), body))
+  if fill == none {
+    text(font: fuente, size: size, glifo)
+  } else {
+    text(font: fuente, size: size, fill: fill, glifo)
+  }
+}
+
