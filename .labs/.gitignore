@@ -1,2 +1,2 @@
-*
-!.gitignore
+# Mi contenido (los carruseles de Post, etc.) no se versiona; el resto de .labs sí.
+post/

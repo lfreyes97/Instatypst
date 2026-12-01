@@ -565,7 +565,7 @@ o recursos (`fleurones`, `capitular`, `curvas`, `pairings`, ya exportados); y un
 la API vieja de `social.typ` y `articulo.typ` (`quote-post`, `canvas`, `sizes`, `make-theme`),
 que V2 no tiene. Sin equivalente: `cuerpo-al-ancho` y `reticula` de `carteles`.
 
-**Prueba en `.labs/post/`** (local: `.labs/` se versiona como carpeta, no su contenido; la prueba y el catálogo de contadores de `.labs/contadores/` solo están en el disco de quien los hizo) (`comun.typ` y `epistemica/carrusel.typ`, la parte 3 de «¿Tenemos
+**Prueba en `.labs/post/`** (local: `.labs/post/` es contenido del autor y no se versiona, ver `.labs/.gitignore`; el catálogo de contadores de `.labs/contadores/` sí) (`comun.typ` y `epistemica/carrusel.typ`, la parte 3 de «¿Tenemos
 derecho a ser cristianos?»): `marco` pasa a `frame(preset: "plain", pager:, brand:)` y el
 «Desliza →» a `#next`; sale `01/11 … 11/11` con `reset` en la portada. Lo que enseñó:
 - el `next` y el `pager` del cuerpo se dibujaban dos veces (en el flujo y en la capa), y el
