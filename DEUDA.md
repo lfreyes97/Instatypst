@@ -222,9 +222,9 @@ hueco que dejan márgenes, epígrafe y marca: el aire de arriba es 2/3 del de ab
 - **Método.** Todo cambio se compara con una línea base, página a página y píxel a
   píxel (primero se comprueba que el render es determinista); lo no decidido se
   marca, no se inventa.
-- **APCA** está dentro (`src/modules/color/palettes/color-math.typ`, licencia en
-  `LICENSE-apca`). Decisión del autor: se queda; hay una política mínima de
-  cumplimiento y falta poco para cumplirla. Se le dedicarán unos turnos (§3.4).
+- **El contraste de luminosidad (`lc`)** está dentro (`src/modules/color/palettes/color-math.typ`,
+  licencia en `LICENSE-apca`). Decisión del autor (30 nov 2026): se usa el modelo matemático
+  **sin el nombre APCA** (la API dice `lc`) y se conservan la atribución y la licencia (§3.4).
 
 ---
 
@@ -269,16 +269,17 @@ excepción:** `carteles/_temas.typ` lo importa `mesa/` (pendiente), así que se 
 hasta resolver `mesa`. Los demás solo los importan `examples-v1/` (que ya incluye `trabajos/`), que
 son de v1 y se migran aparte (§5.2). Ningún archivo de V2 importa nada de v1.
 
+**Ya salvado de v1 (30 nov 2026):** `idiomas` → módulo `languages` (`lat`, `gr`, `he`, `translit`, `interlinear`; `orn`, los ornamentos de un carácter, pasó a `fleurones`); `formas` → `resources/shapes` (`bubble`, `ribbon`, `blob`); `curvas` se borró: era idéntica a `modules/topography` salvo el comentario de cabecera.
+
 **Pendiente de traducir** (clasificado con la ontología de §1.1):
 
 | v1 | Qué es | Destino |
 |---|---|---|
-| `formas` (`bocadillo`), `curvas`, `blockquotes` (`bq-frame`, `bq-mark`, `bq-rule`) | recursos: geometrías y adornos | `resources/` (o `modules/` si son autónomos, como `curvas`) |
-| `scripture` | elemento + recurso: la cita lleva cuerpo; la referencia (`vs`, `ch`, `pasaje`) no | por partir |
+| `blockquotes` (`bq-frame`, `bq-mark`, `bq-rule`) | variantes de cita y adornos | se funde con el replanteo de `inscription` como `quotation` (§3.1) |
+| `scripture` (`scripture`, `vs`, `ch`, `pasaje`) | un pasaje bíblico en el flujo del texto: el número de capítulo grande y los versículos en superíndice. **No está duplicado en V2:** `verse` es texto en líneas de verso para un cartel y `ruler` marca un versículo en una escala; ninguno numera versículos dentro de un párrafo. Depende de `articulo` (`make-theme`, `fondo-editorial`) y de `capitular` | por partir; **nombres: se quedan `scripture`, `vs` y `ch`** (decidido el 30 nov 2026: se hicieron para este contexto y no chocan con nada de V2); solo `pasaje` pasa a `passage`. Espera la decisión sobre `articulo` |
 | `social.typ` (`quote-post`, `tip-card`, `event-post`, `stat-card`, `poll-story`, `versus-post`…) | presets | `presets/`; varios se solapan con los ya traducidos (`tip-card`/`tip`, `event-post`/`event`, `versus-post`/`contrast`) y hay que fundirlos |
-| `carrusel` | preset o `series` | la misma discusión que `lamina` y `repeat` |
+| `carrusel` | barra superior, pie, puntos, numeral de fondo y la lámina de «definición» | casi todo lo cubre `pager` (`dot`; el numeral de fondo está en el catálogo como `ghost`); queda la lámina de definición y la continuidad del fondo (`repeat`, espera a `topography`) |
 | `articulo`, `mesa` | ni preset ni recurso: plantillas de documento | fuera del contrato de `frame`, por decidir |
-| `idiomas` | capa de texto en latín, griego y hebreo (`lat`, `gr`, `he`, `translit`, `interlineal`, `orn`) | módulo autónomo; depende solo de `typography`. **No es** el módulo i18n (§5.3) |
 
 Solo en el commit `09e5fff` (no en `main`): `lamina`, `marca`, `estilo`, `consejo`,
 `evento`, `contraste` y `carteles/firmas.typ`. `marca` es un recurso, atado a la
@@ -494,11 +495,12 @@ comparan los SVG de `tests/` y de `examples/walltypst/` antes y después
 
 ### 3.4 Licencias
 
-- **APCA** (`modules/color/palettes/color-math.typ`, `LICENSE-apca`): solo pantallas,
-  sin uso comercial; nombre y logo protegidos; patente en trámite. Está dentro por
-  decisión del autor (§1.9). Antes de publicar o redistribuir el paquete, o de usarlo
-  para impresos, hay que cumplir la política mínima o retirarlo; los pasos de retiro
-  están en `src/modules/README.md`.
+- **`lc`, portado de apca-w3** (`modules/color/palettes/color-math.typ`, `LICENSE-apca`): la
+  licencia limita el código a contenido web en pantallas, reserva el nombre y el logo y declara
+  patente en trámite. Decidido el 30 nov 2026: el modelo se usa **sin el nombre** (renombrado
+  `apca` → `lc`; ver `src/modules/README.md`), con la atribución y la licencia dentro, y solo
+  para pantallas. Queda abierto, antes de redistribuir, decidir si esto basta o si se cumple la
+  política mínima del original o se retira; no es un dictamen legal.
 - **IM Fell:** la licencia de las fuentes pide la nota de crédito
   (`fleurones.credito`) en toda publicación que las use. El paquete no la estampa;
   nada le recuerda a quien publica que la ponga.
@@ -715,5 +717,5 @@ el rol `dark`, y V2 usa la `ink` del tema). Están registrados en `src/lib.typ` 
    proyectos de §5.2.
 8. **Ajuste fino:** escala `k` → `u`, nombres internos en inglés, variantes de
    `inscription` en inglés.
-9. **Antes de publicar:** APCA (§3.4) y la nota de IM Fell.
+9. **Antes de publicar:** lo de `lc` (§3.4, renombrado hecho) y la nota de IM Fell.
 10. **Fase WallTypst** (§6): `topography`, `glitcher`, retículas, reloj; separar `seed`.

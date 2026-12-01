@@ -16,6 +16,7 @@ podría publicarse como paquete aparte. Las dependencias entre módulos las comp
 | `helpers/` | `color` | ayudantes puros: `fit-width`, `legible`, `azar`/`rango`/`choose`, `aspect`/`pick`, `anchors`, `days-in-month` |
 | `typography/glitcher.typ` | `color` | pasadas de tinta y ajuste de texto (`azar`, `line`, `stacked`, `paragraph`, `glyph`, `bands`…), de `.labs/Walltypst-Framed/src/engines/`; `typography` lo expone como `glitcher` |
 | `i18n/` | — | nombres de meses y días por idioma (hoy `es`); salieron de `timepiece`. `helpers` suma `days-in-month` |
+| `languages/` | `typography` | texto en latín, griego y hebreo, transliteración e interlineal (`lat`, `gr`, `he`, `translit`, `interlinear`); salió de `idiomas.typ` de v1. No es `i18n` |
 | `clock/` | `helpers`, `i18n` | la esfera (`dial`), el cielo por hora (`sky`), `parse-date` y el reloj `readout`; salió de `timepiece` y recibe colores y fuentes como argumentos |
 | `calendar/` | `helpers`, `i18n` | un mes en cuadrícula (`month`); salió de `timepiece`, mismos argumentos que `clock` |
 | `topography/` | — | v1 `src/curvas.typ` 0.1.0, sin cambios de código (`campo`, `ventana`, `panorama`: topo, ondas, flujo, paralelas, cinta, órbitas). Salió de `.labs/Walltypst-Framed/src/vendor/` |
@@ -56,25 +57,25 @@ aacaca4f7828d4c985a2848e34581c459358ddfd33360cf36057bf5cc0f64af1  palettes/vendo
 Sus pruebas vienen con ellos: `tests/modules/derivadores.typ` y
 `tests/modules/verificadores.typ` (y `tests/modules/importa.typ`, nueva).
 
-## APCA: temporal
+## Lc: el contraste de luminosidad (antes `apca`)
 
-`color/palettes/color-math.typ` trae `apca()` (bloque «APCA (TEMPORAL, uso
-personal)»), derivado de apca-w3 0.1.9, con su licencia en
-`color/palettes/LICENSE-apca`: solo contenido web en pantallas, sin uso
-comercial, nombre y logo protegidos, patente en trámite. Está aquí de forma
-temporal, por decisión del usuario (26 nov 2026).
+`color/palettes/color-math.typ` trae `lc()` (bloque «Lc: contraste de luminosidad»),
+**portado de apca-w3 0.1.9** (algoritmo base 0.0.98G-4g con su recorte de salida), con su
+atribución en el propio bloque y su licencia en `color/palettes/LICENSE-apca`.
 
-**Antes de publicar o redistribuir el paquete, o de usarlo para impresos**, hay
-que retirar:
+**Decisión del autor (30 nov 2026):** el modelo matemático se usa **sin el nombre**. La
+licencia restringe usar los nombres «APCA», «SAPC», «SACAM» y similares para describir un
+método que no cumpla su política mínima de cumplimiento; por eso la API no los usa
+(`lc`, `lc-y`, `metric: "lc"`, el verificador `lc`; el valor se sigue llamando `Lc`, que no está
+entre los nombres reservados). Se **conservan** la atribución y `LICENSE-apca`, porque el
+código sigue siendo un derivado. Lo que no cambia: el valor solo se ofrece para pantallas
+(`media: ("screen", "wallpaper")`, nunca en impresos), que es el ámbito de la licencia, y la
+patente en trámite sigue siendo del original. Esto es una decisión de diseño, no un
+dictamen legal.
 
-- el bloque APCA de `color/palettes/color-math.typ`;
-- `color/palettes/LICENSE-apca`;
-- el import de `apca` en `color/palettes/derive.typ`, `color/palettes/verify.typ`
-  y `color/palettes/lib.typ`;
-- las pruebas de APCA de `tests/modules/derivadores.typ` y
-  `tests/modules/verificadores.typ`;
-
-y `contrast-ramp` vuelve a ser solo WCAG.
+Si en algún momento se prefiere retirarlo del todo: el bloque de `color-math.typ`, el
+import de `lc` en `derive.typ`, `verify.typ` y `lib.typ`, `LICENSE-apca`, las pruebas de
+`tests/modules/derivadores.typ` y `verificadores.typ`; y `contrast-ramp` vuelve a ser solo WCAG.
 
 ## Hecho el 26 nov 2026
 

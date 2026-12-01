@@ -38,3 +38,11 @@ ok
 #assert(lib.curvas.tipos == lib.topography.tipos and type(lib.palettes.tw4.get("blue", 500)) == color, message: "lib: curvas, palettes")
 #assert("suizo" in (lib.pairings.names)() and type((lib.pairings.resolve)("suizo")) == dictionary, message: "lib: pairings")
 #assert(type(lib.capitular) == function and type(lib.capitular-ornamentada) == function, message: "lib: capitular")
+#import "/src/modules/fleurones/fleurones.typ": orn
+#assert(type(orn[close]) == content and type(orn[flower]) == content, message: "fleurones: orn")
+#import "/src/modules/languages/languages.typ" as languages
+#assert(type(languages.interlinear) == function and type(languages.lat[x]) == content, message: "languages")
+#import "/src/resources/shapes/shapes.typ" as shapes
+#assert(type(shapes.bubble) == function and type(shapes.blob) == function, message: "shapes")
+#assert(type(shapes.bubble(side: "right")) == content and type(shapes.ribbon(notch: 10pt)) == content, message: "shapes: bubble y ribbon")
+#for n in ("cloud", "note", "leaf", "speech") { assert(type(shapes.blob(n)) == content, message: "shapes.blob " + n) }
