@@ -233,9 +233,13 @@ hueco que dejan márgenes, epígrafe y marca: el aire de arriba es 2/3 del de ab
 ### 2.1 Presets: falta 1 de 23
 
 - **`lamina`: hecho el 30 nov 2026.** No es un preset ni lleva nombre propio: `frame` ya
-  es la lámina (`#frame[…] #frame[…]` son dos). Lo que v1 hacía en `lamina` (barra
-  segmentada, `03 / 08`, el `next` que no sale en la última) es el **paginador** de
-  `frame`: `pager: false` por defecto, `pager: true` cuenta las láminas con paginador del
+  es la lámina (`#frame[…] #frame[…]` son dos). Lo que v1 hacía en `lamina` (`03 / 08`,
+  el `next` que no sale en la última y una barra segmentada) es el **paginador** de `frame`,
+  que por defecto es solo el contador `3 / 8` arriba a la derecha y el `next`. `style:` elige
+  cómo se ve (`fraction`, `padded`, `of`, `quiet`, `dot`, `line`, `bar`; catálogo en
+  `.labs/contadores/`) y un preset o una variante puede fijar el suyo con `default-pager:` del
+  scaffold, que el usuario sobrescribe. La barra segmentada ya no es lo normal porque decidía
+  el diseño de la pieza: `pager: false` por defecto, `pager: true` cuenta las láminas con paginador del
   documento, `pager: (reset: true)` abre una serie nueva (la cuenta vuelve a 1 y el total es
   el de esa serie) y `pager: (index:, total:)` es la cuenta manual. Global:
   `frame.with(pager: true)`; local: `pager: false`. (No se llama `counter` porque choca
@@ -549,7 +553,31 @@ v1 para medir píxeles).
 
 El paquete instalado `@local/instatypst:0.1.0` es un symlink a `src/` de este
 directorio, así que mientras `feat-v2` esté extraída esos proyectos leen V2 y no
-compilan. Se asumió que migrarlos era poco trabajo; no lo es (§2.3: la sintaxis cambia, no solo los nombres). Importan el
+compilan. Se asumió que migrarlos era poco trabajo; no lo es (§2.3: la sintaxis cambia, no solo los nombres).
+
+**Corrección (30 nov 2026):** en esta máquina `@local/instatypst:0.1.0` **no** apunta a este
+directorio: `src` y `typst.toml` son symlinks a `~/Documents/Instatypst` (rama
+`feature/sintaxis-presets`, v1). Los proyectos siguen compilando y esta rama no los rompe;
+migrarlos no corre prisa. Un grep de `Post` (75 `.typ`, casi todos versiones previas): la
+mayoría arma sus páginas a mano (`derecho-cristiano/comun.typ`), usa `carteles.*` en llamadas
+sueltas (`suizo`, `liso`, `epigrafe`, `demostracion`, `linea-tiempo`, todos con preset en V2)
+o recursos (`fleurones`, `capitular`, `curvas`, `pairings`, ya exportados); y unos pocos usan
+la API vieja de `social.typ` y `articulo.typ` (`quote-post`, `canvas`, `sizes`, `make-theme`),
+que V2 no tiene. Sin equivalente: `cuerpo-al-ancho` y `reticula` de `carteles`.
+
+**Prueba en `.labs/post/`** (local: `.labs/` se versiona como carpeta, no su contenido; la prueba y el catálogo de contadores de `.labs/contadores/` solo están en el disco de quien los hizo) (`comun.typ` y `epistemica/carrusel.typ`, la parte 3 de «¿Tenemos
+derecho a ser cristianos?»): `marco` pasa a `frame(preset: "plain", pager:, brand:)` y el
+«Desliza →» a `#next`; sale `01/11 … 11/11` con `reset` en la portada. Lo que enseñó:
+- el `next` y el `pager` del cuerpo se dibujaban dos veces (en el flujo y en la capa), y el
+  desborde creaba páginas de más: el scaffold ahora oculta lo que el paginador tomó
+  (`canvas(hide:)`), arreglado;
+- `read-parts` **no ve** un elemento dentro de contenido con `#set` (hay que escribirlo antes);
+- el paginador se superpone y no reserva su hueco: el port deja `v(116pt)` a mano (§2.1);
+- `plain` solo acepta un margen único; la marca cae a `24u` bajo la caja del margen, así que
+  con `margin: 0` queda fuera de la página;
+- la primera versión del port usó la barra segmentada y rompía el diseño de la serie (que
+  solo tenía un «n / total» discreto): la barra pasó a ser opcional. Queda una diferencia de
+  unos píxeles: el contador va al margen del paginador (70u), no al de la página. Importan el
 paquete: `Post` (18 archivos), `Kuyper` (7), `unotypst` (2), `presets` (2),
 `grammata` (2), `CoverBook` (2) y archivos sueltos en `~/Documents` (2). `WallTypst`
 (3) queda cubierto por su port (§6). Usan la API de v1: `fleurones`, `capitular`,
