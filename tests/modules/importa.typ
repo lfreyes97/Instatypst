@@ -8,20 +8,20 @@
 #let tm = resolve-theme((paper: "tw4-stone-50", ink: "tw4-stone-950"), (paper: white, ink: black, accent: red))
 #assert(color-roles.all(r => r in tm), message: "color: el tema resuelto trae los cinco roles")
 #assert(type(palettes.tw4.get("amber", "400")) == color, message: "color: catálogo tw4")
-#let fs = resolve-fonts("suizo", "suizo")
+#let fs = resolve-fonts("swiss", "swiss")
 #assert(type(fs) == dictionary, message: "typography: la pareja suizo se resuelve")
 #assert("display" in font-roles and "prose" in text-roles, message: "typography: roles")
 ok
 
 #import "/src/modules/topography/topography.typ" as topography
-#import "/src/modules/grid/grid.typ": reticula
-#assert("topo" in topography.tipos, message: "topography: la familia topo")
-#assert(type(reticula) == function, message: "grid: reticula")
+#import "/src/modules/grid/grid.typ": layout-grid
+#assert("topo" in topography.kinds, message: "topography: la familia topo")
+#assert(type(layout-grid) == function, message: "grid: layout-grid")
 #import "/src/modules/typography/typography.typ": glitcher
-#assert(type(glitcher.line) == function and type(glitcher.azar) == function, message: "typography: glitcher")
+#assert(type(glitcher.line) == function and type(glitcher.random) == function, message: "typography: glitcher")
 #import "/src/modules/helpers/helpers.typ" as helpers
-#assert(helpers.pick((apaisado: 1, vertical: 2), helpers.aspect(10, 20)) == 2, message: "helpers: aspect y pick")
-#assert(helpers.azar("k", 1) == glitcher.azar("k", 1) and helpers.rango("k", 1, 5) in range(1, 6), message: "helpers: azar")
+#assert(helpers.pick((landscape: 1, vertical: 2), helpers.aspect(10, 20)) == 2, message: "helpers: aspect y pick")
+#assert(helpers.random("k", 1) == glitcher.random("k", 1) and helpers.random-between("k", 1, 5) in range(1, 6), message: "helpers: random")
 #import "/src/modules/i18n/i18n.typ" as i18n
 #assert(i18n.month-name("es", 11) == "noviembre" and i18n.day-name("es", 7) == "domingo", message: "i18n: nombres")
 #assert(i18n.day-initials("es", monday-first: false).first() == "D" and helpers.days-in-month(2026, 2) == 28, message: "i18n: iniciales; helpers: days-in-month")
@@ -34,10 +34,10 @@ ok
 
 // la API pública de recursos sale de lib con los nombres de v1
 #import "/src/lib.typ" as lib
-#assert(type(lib.fleurones.vineta) == function and type(lib.superbg.superbg) == function, message: "lib: fleurones y superbg")
-#assert(lib.curvas.tipos == lib.topography.tipos and type(lib.palettes.tw4.get("blue", 500)) == color, message: "lib: curvas, palettes")
-#assert("suizo" in (lib.pairings.names)() and type((lib.pairings.resolve)("suizo")) == dictionary, message: "lib: pairings")
-#assert(type(lib.capitular) == function and type(lib.capitular-ornamentada) == function, message: "lib: capitular")
+#assert(type(lib.fleurones.ornament) == function and type(lib.superbg.superbg) == function, message: "lib: fleurones y superbg")
+#assert(lib.topography.kinds == lib.topography.kinds and type(lib.palettes.tw4.get("blue", 500)) == color, message: "lib: topography, palettes")
+#assert("swiss" in (lib.pairings.names)() and type((lib.pairings.resolve)("swiss")) == dictionary, message: "lib: pairings")
+#assert(type(lib.dropcap) == function and type(lib.ornate-dropcap) == function, message: "lib: dropcap")
 #import "/src/modules/fleurones/fleurones.typ": orn
 #assert(type(orn[close]) == content and type(orn[flower]) == content, message: "fleurones: orn")
 #import "/src/modules/languages/languages.typ" as languages

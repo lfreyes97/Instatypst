@@ -144,7 +144,7 @@
     set text(font: body-font, fill: ink, lang: "es", hyphenate: false)
 
     // retícula de cuaderno de cálculo, muy tenue (v1 `cuadricula: true`; recurso `grid` pendiente)
-    place(superbg.bg-patron(patron: "grid", color: light, paso: 54, grosor: 1, opacidad: 5%, size: formato))
+    place(superbg.bg-pattern(pattern: "grid", color: light, step: 54, thickness: 1, opacity: 5%, size: formato))
 
     // pie
     let foot = block(width: box-width, grid(

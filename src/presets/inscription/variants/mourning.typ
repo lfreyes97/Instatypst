@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/luto.typ — variant: "luto"
+//  presets/inscription/variants/mourning.typ — variant: "mourning"
 //
 //    luto      negro total, una cruz fina dorada y la cita en blanco
 //              (Bodoni Moda): la máxima solemnidad

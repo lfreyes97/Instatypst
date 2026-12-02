@@ -31,7 +31,7 @@
 //      `main.size`, pero folio no tiene `main`: el pasaje es `prose`.)
 //
 //  Opciones del preset: `header` (v1 `cabecera`): auto (la banda de molinetes,
-//  recortada a una franja), un nombre de `fleurones.guardas` ("lises",
+//  recortada a una franja), un nombre de `fleurones.bands` ("lises",
 //  "cresteria"…) o none. `fill` (v1 `relleno`): el glifo de FLOWERS 2 que
 //  completa la última línea, o none.
 //
@@ -59,7 +59,7 @@
 #import "/src/frame.typ": frame
 #import "/src/modules/superbg/lib.typ" as superbg
 #import "/src/modules/fleurones/fleurones.typ" as fl
-#import "/src/resources/dropcaps/dropcaps.typ": capitular-ornamentada
+#import "/src/resources/dropcaps/dropcaps.typ": ornate-dropcap
 
 #let _default-theme = (
   paper: rgb("#eee0bf"),
@@ -149,15 +149,15 @@
       (amb.centro, 0%), (amb.medio, 58%), (amb.borde, 100%),
       center: (46%, 44%), radius: 82%,
     )))
-    superbg.bg-malla(
+    superbg.bg-mesh(
       amb.malla,
-      puntos: ((60 * fx, 1010 * fy), (900 * fx, 120 * fy), (1040 * fx, 900 * fy)),
-      radios: (180, 260, 150),
-      semilla: 3,
+      points: ((60 * fx, 1010 * fy), (900 * fx, 120 * fy), (1040 * fx, 900 * fy)),
+      radii: (180, 260, 150),
+      seed: 3,
       size: formato,
     )
     place(rect(width: 100%, height: 100%, fill: paper.transparentize(45%)))
-    superbg.bg-patron(patron: "ruido", opacidad: 16%, size: formato)
+    superbg.bg-pattern(pattern: "noise", opacity: 16%, size: formato)
 
     // ── Pautado del copista ──
     for x in (x0, x1, x1 + 30pt, width - 68pt) {
@@ -172,7 +172,7 @@
       place(top + left, dx: x0, dy: 70pt, box(width: x1 - x0, height: 50pt, clip: true,
         text(font: fl.f2, size: 40pt, fill: accent, repeat(gap: 6pt)[m])))
     } else if header != none {
-      place(top + left, dx: x0, dy: 78pt, fl.guarda(header, x1 - x0, accent, alto: 38pt))
+      place(top + left, dx: x0, dy: 78pt, fl.band(header, x1 - x0, accent, height: 38pt))
     }
 
     // ── Texto con capitular; los florones rellenan la última línea ──
@@ -182,7 +182,7 @@
     let compose(s) = block(width: x1 - x0, {
       set text(size: s, hyphenate: false)
       set par(justify: true, leading: 0.62em, spacing: 0pt)
-      capitular-ornamentada([#passage#tail], alto: 3, hueco: 0.28em, estilo: "rubricada", desgaste: 0.35)
+      ornate-dropcap([#passage#tail], height: 3, gap: 0.28em, style: "rubricated", wear: 0.35)
     })
     place(top + left, dx: x0, dy: y0, box(width: x1 - x0, height: y1 - y0, align(horizon, if "size" in pprops {
       compose((ctx.len)(pprops.size))

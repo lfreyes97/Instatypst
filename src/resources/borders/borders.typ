@@ -25,11 +25,11 @@
 
 // Los roles de cada tema, con el nombre que entiende `theme:` del frame.
 #let themes = (
-  vino: (
+  wine: (
     paper: rgb("#5a1220"), ink: rgb("#f0d8d2"), quiet: rgb("#d4a9a2"),
     accent: rgb("#e2bdb5"), deep: rgb("#3e0a15"),
   ),
-  papel: (
+  paper: (
     paper: rgb("#f6efe4"), ink: rgb("#2b1916"), quiet: rgb("#6b4a44"),
     accent: rgb("#6b1d1d"), deep: rgb("#6b1d1d"),
   ),
@@ -37,8 +37,8 @@
 
 // Los colores internos de la orla (nombres de v1; pendiente nombrarlos).
 #let _inner-themes = (
-  vino: (malla: rgb("#661a28"), franja: rgb("#732232"), orn: rgb("#86303d"), fil: rgb("#a24c57")),
-  papel: (malla: rgb("#eee2d1"), franja: rgb("#e6d3bd"), orn: rgb("#8e3b3b"), fil: rgb("#8e3b3b")),
+  wine: (malla: rgb("#661a28"), franja: rgb("#732232"), orn: rgb("#86303d"), fil: rgb("#a24c57")),
+  paper: (malla: rgb("#eee2d1"), franja: rgb("#e6d3bd"), orn: rgb("#8e3b3b"), fil: rgb("#8e3b3b")),
 )
 
 #let _mix(a, b, p) = color.mix((a, 100% - p), (b, p))
@@ -50,8 +50,8 @@
 #let theme-arg(theme) = {
   if type(theme) == str and theme in themes { themes.at(theme) }
   else if type(theme) == dictionary {
-    let out = themes.vino + theme
-    if "deep" not in theme and "accent" in theme and type(theme.accent) == color and theme.accent != themes.vino.accent {
+    let out = themes.wine + theme
+    if "deep" not in theme and "accent" in theme and type(theme.accent) == color and theme.accent != themes.wine.accent {
       out.insert("deep", _mix(theme.accent, black, 35%))
     }
     out
@@ -61,7 +61,7 @@
 
 // El tema base contra el que se compara para derivar los colores internos:
 // el nombre dado, el del preset si no se dio tema, o «vino» (como v1).
-#let base-of(theme, default) = if theme == auto { default } else if type(theme) == str and theme in themes { theme } else { "vino" }
+#let base-of(theme, default) = if theme == auto { default } else if type(theme) == str and theme in themes { theme } else { "wine" }
 
 // Los colores internos del tema ya resuelto `tm`: los del tema base, o, si
 // `tm` cambió los roles de los que dependen, derivados de `tm` (como v1).
@@ -95,7 +95,7 @@
 
 // Pie común dentro del campo: roseta y, si hay, la firma.
 #let footer-block(fl, c, font-sc, brand) = align(center)[
-  #fl.roseta(46pt, c.orn)
+  #fl.rosette(46pt, c.orn)
   #if brand != none {
     v(16pt)
     text(font: font-sc, size: 24pt, tracking: 0.18em, fill: c.quiet)[#brand]
@@ -110,20 +110,20 @@
 //   border    qué lados llevan orla: "completa", "arriba", "abajo",
 //             "arriba-abajo", "izquierda", "derecha", "lateral", "columna",
 //             "ninguna"
-//   chain     un marco de `fleurones.cadenas`
+//   chain     un marco de `fleurones.chains`
 #let bordered-canvas(fl, ctx, inner, font, border, chain, body-fn) = {
   let (W, H) = (ctx.width, ctx.height)
   let tipo = format-kind(W / 1pt, H / 1pt)
   let c = ctx.tm + inner
   let M = 34pt
-  let T = fl.cadenas.at(chain).grosor
-  let G = fl.grosor-tira(chain)
+  let T = fl.chains.at(chain).thickness
+  let G = fl.strip-thickness(chain)
   let libre = 70pt // margen de los lados sin orla
-  let tira(largo) = fl.tira(largo, chain, c.orn, c.deep, c.fil)
+  let tira(largo) = fl.strip(largo, chain, c.orn, c.deep, c.fil)
   set text(font: font, fill: c.ink, lang: "es", hyphenate: false)
   set par(justify: false, first-line-indent: 0pt, spacing: 0pt)
-  if border == "completa" {
-    place(top + left, dx: M, dy: M, fl.orla(chain, W - 2 * M, H - 2 * M, c.orn))
+  if border == "full" {
+    place(top + left, dx: M, dy: M, fl.border(chain, W - 2 * M, H - 2 * M, c.orn))
     place(top + left, dx: M - 6pt, dy: M - 6pt,
       rect(width: W - 2 * M + 12pt, height: H - 2 * M + 12pt, stroke: 1.2pt + c.deep))
     place(top + left, dx: M + T + 7pt, dy: M + T + 7pt,
@@ -145,9 +145,9 @@
     place(top + left, dx: X, dy: X, box(width: W - 2 * X, height: H - 2 * X, body-fn(c, W - 2 * X, H - 2 * X, tipo)))
   } else {
     let lados = (
-      arriba: ("t",), abajo: ("b",), "arriba-abajo": ("t", "b"),
-      izquierda: ("l",), derecha: ("r",), lateral: ("l", "r"),
-      columna: ("col",), ninguna: (),
+      top: ("t",), bottom: ("b",), "top-bottom": ("t", "b"),
+      left: ("l",), right: ("r",), sides: ("l", "r"),
+      column: ("col",), "none": (),
     ).at(border)
     let col = if tipo == "cuadrado" { 210pt } else { 240pt }
     // márgenes del campo

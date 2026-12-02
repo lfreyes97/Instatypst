@@ -37,10 +37,10 @@
 #import "/src/modules/superbg/lib.typ": superbg
 #import "inscription.typ" as v2
 #import "/src/modules/typography/typography.typ": glitcher
-#import "/src/modules/grid/grid.typ": reticula
+#import "/src/modules/grid/grid.typ": layout-grid
 #import "/src/core/blocks.typ": verse-block, in-cell
 #import "/src/modules/helpers/helpers.typ": aspect, pick, anchors, legible
-#import "/src/resources/dropcaps/dropcaps.typ": capitular-ornamentada
+#import "/src/resources/dropcaps/dropcaps.typ": ornate-dropcap
 #import "/src/modules/fleurones/fleurones.typ" as fleurones
 
 #let _themes = (
@@ -111,25 +111,25 @@
   if variant == "night" {
     // la luna (dos círculos) solo si no hay verso
     if body == none {
-      let (cx, cy, r) = (pick((apaisado: 0.7, vertical: 0.6), asp) * width, 0.4 * height, 64 * k)
+      let (cx, cy, r) = (pick((landscape: 0.7, vertical: 0.6), asp) * width, 0.4 * height, 64 * k)
       place(top + left, dx: cx - r, dy: cy - r, circle(radius: r, fill: tm.accent.transparentize(15%)))
       place(top + left, dx: cx - 62 * k + 17 * k, dy: cy - 62 * k, circle(radius: 62 * k, fill: tm.paper))
     }
-    place(top + left, superbg(((tipo: "ruido", color: white, opacidad: 8%), (tipo: "vignette", color: black, intensidad: 45%)), size: size))
+    place(top + left, superbg(((kind: "noise", color: white, opacity: 8%), (kind: "vignette", color: black, intensity: 45%)), size: size))
     if body != none {
-      place(horizon + right, dx: -100 * k, verse-block(ctx, body, ref, k, width: pick((apaisado: 760, vertical: 840), asp),
-        height: pick((apaisado: 640, vertical: 900), asp), margin-x: 100, margin-y: 100, size: 78, min-size: 38, ratio: 1.5, leading: 0.36,
+      place(horizon + right, dx: -100 * k, verse-block(ctx, body, ref, k, width: pick((landscape: 760, vertical: 840), asp),
+        height: pick((landscape: 640, vertical: 900), asp), margin-x: 100, margin-y: 100, size: 78, min-size: 38, ratio: 1.5, leading: 0.36,
         font: "Cormorant Garamond", weight: 400, style: "italic", ref-font: "EB Garamond 12", ref-case: "smallcaps", ref-tracking: 0.1,
         ref-step: 2.8, ref-min: 22, ref-color: tm.accent, rule: true, rule-length: 56, rule-width: 1.4, gap: 30, align-to: left))
     }
   } else if variant == "dawn" {
-    let cell = reticula(width / 1pt, height / 1pt, ku, (
-      columns: pick((apaisado: 12, ultra: 16, vertical: 6), asp), rows: pick((apaisado: 10, vertical: 12), asp),
-      gutter: 24, margin: pick((apaisado: 80, vertical: 56), asp), safe: "escritorio"))
-    let col = pick((apaisado: 7, ultra: 9, vertical: 2), asp)
-    let row = pick((apaisado: 8, vertical: 9), asp)
-    let span = pick((apaisado: 6, ultra: 7, vertical: 5), asp)
-    place(top + left, superbg(((tipo: "ruido", color: black, opacidad: 4%),), size: size))
+    let cell = layout-grid(width / 1pt, height / 1pt, ku, (
+      columns: pick((landscape: 12, ultrawide: 16, vertical: 6), asp), rows: pick((landscape: 10, vertical: 12), asp),
+      gutter: 24, margin: pick((landscape: 80, vertical: 56), asp), safe: "desktop"))
+    let col = pick((landscape: 7, ultrawide: 9, vertical: 2), asp)
+    let row = pick((landscape: 8, vertical: 9), asp)
+    let span = pick((landscape: 6, ultrawide: 7, vertical: 5), asp)
+    place(top + left, superbg(((kind: "noise", color: black, opacity: 4%),), size: size))
     // el horizonte (una línea a sangre en x) y el sol (un disco en el cruce con su columna)
     let horizon-cell = cell((row: row, rows: 1, bleed: "x"))
     place(top + left, dx: horizon-cell.x * 1pt, dy: horizon-cell.y * 1pt, line(length: horizon-cell.w * 1pt,
@@ -137,7 +137,7 @@
     let sun-cell = cell((col: col, span: 1, row: row, rows: 1))
     place(top + left, dx: sun-cell.x * 1pt - 13 * k, dy: sun-cell.y * 1pt - 13 * k, circle(radius: 13 * k, fill: tm.accent))
     if body != none {
-      let rows-text = pick((apaisado: 7, vertical: 8), asp)
+      let rows-text = pick((landscape: 7, vertical: 8), asp)
       let c1 = cell((col: col, span: span, row: 1, rows: rows-text))
       in-cell(c1, "bottom-left", verse-block(ctx, body, none, k, width: c1.w / ku, height: c1.h / ku - 56, margin-x: 0, margin-y: 0, size: 60,
         min-size: 34, ratio: 1.5, leading: 0.4, weight: 500, tracking: -0.012em, font: "Instrument Sans", parts: "text", align-to: left),
@@ -148,26 +148,26 @@
         ref-min: 18, parts: "ref", align-to: left), inset: (top: 36), k: k)
     }
   } else if variant == "ruler" {
-    let cell = reticula(width / 1pt, height / 1pt, ku, (
-      columns: pick((apaisado: 12, ultra: 16, vertical: 6), asp), rows: pick((apaisado: 10, vertical: 14), asp),
-      gutter: 24, margin: pick((apaisado: 90, vertical: 60), asp), safe: "escritorio"))
-    let rc = cell(pick((apaisado: (row: 7, rows: 2), vertical: (row: 10, rows: 2)), asp))
+    let cell = layout-grid(width / 1pt, height / 1pt, ku, (
+      columns: pick((landscape: 12, ultrawide: 16, vertical: 6), asp), rows: pick((landscape: 10, vertical: 14), asp),
+      gutter: 24, margin: pick((landscape: 90, vertical: 60), asp), safe: "desktop"))
+    let rc = cell(pick((landscape: (row: 7, rows: 2), vertical: (row: 10, rows: 2)), asp))
     let rp = if part("ruler") == none { (:) } else { part("ruler").props }
     place(top + left, dx: rc.x * 1pt, dy: rc.y * 1pt, _ruler(ctx, rp, rc.w * 1pt, rc.h * 1pt, k))
     if body != none {
-      let c = cell(pick((apaisado: (col: 3, span: 8, row: 1, rows: 6), ultra: (col: 4, span: 10, row: 1, rows: 6), vertical: (col: 1, span: 6, row: 2, rows: 8)), asp))
+      let c = cell(pick((landscape: (col: 3, span: 8, row: 1, rows: 6), ultrawide: (col: 4, span: 10, row: 1, rows: 6), vertical: (col: 1, span: 6, row: 2, rows: 8)), asp))
       in-cell(c, "bottom", verse-block(ctx, body, ref, k, width: c.w / ku, height: c.h / ku - 40, margin-x: 0, margin-y: 0, size: 60, min-size: 30,
         leading: 0.3, font: "Fraunces", ref-font: "DM Mono", ref-case: "upper", ref-tracking: 0.14, ref-step: 3.2, ref-min: 18, ref-color: tm.accent,
         gap: 34, align-to: center), inset: (bottom: 40), k: k)
     }
   } else if variant == "psalm" {
     // marginalia: el número y el capítulo a un lado, el texto al centro y las referencias cruzadas al otro
-    place(top + left, superbg(((tipo: "ruido", color: rgb("#5a4a30"), opacidad: 4%),), size: size))
+    place(top + left, superbg(((kind: "noise", color: rgb("#5a4a30"), opacity: 4%),), size: size))
     if body != none {
       let vp = if part("verse") == none { (:) } else { part("verse").props }
-      let note-w = pick((apaisado: 160, vertical: 130), asp)
-      let note-gap = pick((apaisado: 40, vertical: 30), asp)
-      let full = calc.min(pick((apaisado: 1060, vertical: 900), asp), width / k - 2 * 80)
+      let note-w = pick((landscape: 160, vertical: 130), asp)
+      let note-gap = pick((landscape: 40, vertical: 30), asp)
+      let full = calc.min(pick((landscape: 1060, vertical: 900), asp), width / k - 2 * 80)
       let center-w = full - 2 * (note-w + note-gap)
       let rs = calc.max(20 * k, 60 * k / calc.pow(1.618, 2.6))
       let rp = if ref == none { none } else { _ref-parts(ref) }
@@ -180,14 +180,14 @@
           text(font: font-body, size: rs * 0.8, fill: tm.accent, tracking: 0.16em, upper(vp.at("xrefs-label", default: "Véase"))),
           ..xr.map(r => text(font: font-body, size: 26 * k, fill: legible(tm.accent, tm.paper, tm.ink, rs), r)))
       }
-      let center = verse-block(ctx, body, none, k, width: center-w, height: pick((apaisado: 600, vertical: 1100), asp), margin-x: 0, margin-y: 80, size: 60,
+      let center = verse-block(ctx, body, none, k, width: center-w, height: pick((landscape: 600, vertical: 1100), asp), margin-x: 0, margin-y: 80, size: 60,
         min-size: 30, leading: 0.42, font: "EB Garamond 12", justify: true, hyphenate: true, parts: "text", align-to: left)
       glitcher.at(width, height, 0.5, 0.5, "center", grid(columns: (note-w * k, center-w * k, note-w * k), column-gutter: note-gap * k,
         stack(dir: ttb, spacing: rs * 0.6, ..(num, cap).filter(x => x != none)), center, notes))
     }
   } else if variant == "parchment" {
-    place(top + left, superbg(((tipo: "papel", color: tm.paper, mancha: rgb("#9a7b4f"), manchas: 12%, fibras: 14%, grano: 22%, oxido: 0, bordes: 6%,
-      semilla: seed * 31 + 1),), size: size))
+    place(top + left, superbg(((kind: "paper", color: tm.paper, stain: rgb("#9a7b4f"), stains: 12%, fibers: 14%, grain: 22%, rust: 0, edges: 6%,
+      seed: seed * 31 + 1),), size: size))
     // el doble filete del copista
     let m = 44 * k
     let stroke = (paint: tm.ink.transparentize(15%), thickness: 3 * k)
@@ -195,13 +195,13 @@
     let d = m + 9 * k
     place(top + left, dx: d, dy: d, rect(width: width - 2 * d, height: height - 2 * d, stroke: (paint: stroke.paint, thickness: stroke.thickness * 0.4)))
     if body != none {
-      let cx = pick((apaisado: 0.68, ultra: 0.72, vertical: 0.5), asp)
+      let cx = pick((landscape: 0.68, ultrawide: 0.72, vertical: 0.5), asp)
       let dc = legible(tm.accent, tm.paper, tm.ink, 0pt)
-      let capital(s) = capitular-ornamentada(glitcher.plain(body), alto: 3, marco: false, tinta: dc, fill: dc)
-      let block = verse-block(ctx, capital, ref, k, width: pick((apaisado: 680, vertical: 760), asp), height: pick((apaisado: 640, vertical: 1000), asp),
+      let capital(s) = ornate-dropcap(glitcher.plain(body), height: 3, frame: false, ink: dc, fill: dc)
+      let block = verse-block(ctx, capital, ref, k, width: pick((landscape: 680, vertical: 760), asp), height: pick((landscape: 640, vertical: 1000), asp),
         size: 50, min-size: 28, ratio: 1.5, leading: 0.42, font: "EB Garamond 12", justify: true, hyphenate: true, ref-font: "EB Garamond 12",
         ref-case: "smallcaps", ref-tracking: 0.08, ref-step: 2.2, ref-min: 22, ref-color: tm.ink, ref-align: center, gap: 26, align-to: left,
-        ornament: fleurones.vineta("flor", 24 * k, tm.accent))
+        ornament: fleurones.ornament("flower", 24 * k, tm.accent))
       glitcher.at(width, height, cx, 0.5, "center", block)
     }
   }

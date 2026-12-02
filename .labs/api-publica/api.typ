@@ -6,10 +6,7 @@
 #import "/src/modules/color/palettes.typ": palettes
 #import "/src/modules/typography/fonts.typ": resolve-fonts
 #import "/src/modules/typography/font-pairings.typ": library as _pairings
-#import "/src/resources/dropcaps/dropcaps.typ": capitular, capitular-ornamentada, inicial-ornamentada
-
-// v1 llamaba `curvas` a lo que ahora es `topography`: el alias evita romper `curvas.campo`.
-#let curvas = topography
+#import "/src/resources/dropcaps/dropcaps.typ": dropcap, ornate-dropcap, ornate-initial
 
 // `pairings`: la biblioteca de parejas con la forma de v1 (`names`, `get`, `resolve`).
 #let pairings = (

@@ -6,7 +6,7 @@
 //  composición distinta, no un cambio de color:
 //
 //    pergamino  hoja manuscrita: pergamino tostado, filetes rojos del
-//               copista, capitular iluminada y la cita en cursiva
+//               copista, dropcap iluminada y la cita en cursiva
 //    portada    portada de libro del XVII: orla de filete doble, cabecera
 //               de florones, primera palabra en versalitas rojas, pie de
 //               imprenta con autor y obra
@@ -37,7 +37,7 @@
 #import "/src/presets/inscription/_legado/_temas.typ": temas-lamina, resolver-tema
 #import "/src/modules/superbg/lib.typ" as superbg
 #import "/src/modules/fleurones/fleurones.typ" as fl
-#import "/src/resources/dropcaps/dropcaps.typ": capitular-ornamentada, _dividir
+#import "/src/resources/dropcaps/dropcaps.typ": ornate-dropcap, _dividir
 
 // ── Temas propios de cada estilo (roles de lámina) ──
 #let temas-epigrafe-a = (

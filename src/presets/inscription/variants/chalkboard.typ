@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/pizarra.typ — variant: "pizarra"
+//  presets/inscription/variants/chalkboard.typ — variant: "chalkboard"
 //
 //    pizarra   pizarra verde con tiza: Caveat, marco de filetes trazado
 //              a mano, polvo de tiza encima de todo
@@ -66,7 +66,7 @@
     _halo(W * 0.30, H * 0.30, L * 0.42, L * 0.16, c.tinta, 7%)
     _halo(W * 0.74, H * 0.62, L * 0.46, L * 0.14, c.tinta, 6%)
     _halo(W * 0.40, H * 0.86, L * 0.36, L * 0.10, c.tinta, 5%)
-    superbg.bg-vignette(color: c.hondo, intensidad: 80%, size: formato)
+    superbg.bg-vignette(color: c.hondo, intensity: 80%, size: formato)
 
     // ── marco de filetes, a tiza ──
     let m = 54pt * k
@@ -107,7 +107,7 @@
     if marca != none { place(bottom + center, dy: -96pt * k, marca) }
 
     // ── polvo de tiza encima de todo: rompe el trazo de las letras ──
-    superbg.bg-patron(patron: "ruido", color: c.hondo, opacidad: 45%, size: formato)
+    superbg.bg-pattern(pattern: "noise", color: c.hondo, opacity: 45%, size: formato)
   })
 }
 

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/vitral.typ — variant: "vitral"
+//  presets/inscription/variants/stained-glass.typ — variant: "stained-glass"
 //
 //    vitral    fondo de celosía de fleurones, orla de damasco en oro y
 //              filete rojo; la cita en el óvalo central (IM FELL)
@@ -28,7 +28,7 @@
     // ── marco: orla de damasco en oro, filete rojo, filete de oro ──
     let m = 30pt * k
     let G = 34pt * k
-    place(top + left, dx: m, dy: m, fl.orla("damasco", W - 2 * m, H - 2 * m, c.acento, grosor: G))
+    place(top + left, dx: m, dy: m, fl.border("damask", W - 2 * m, H - 2 * m, c.acento, thickness: G))
     let r1 = m + G + 7pt * k
     place(top + left, dx: r1, dy: r1, rect(width: W - 2 * r1, height: H - 2 * r1, stroke: 9pt * k + rojo))
     let r2 = r1 + 9pt * k
@@ -45,7 +45,7 @@
     let e = 26pt * k
     for (al, dx, dy) in ((top + left, F + e, F + e), (top + right, -(F + e), F + e),
       (bottom + left, F + e, -(F + e)), (bottom + right, -(F + e), -(F + e))) {
-      place(al, dx: dx, dy: dy, box(fill: hondo, inset: 8pt * k, fl.roseta(lado, c.acento, tipo: "medallon")))
+      place(al, dx: dx, dy: dy, box(fill: hondo, inset: 8pt * k, fl.rosette(lado, c.acento, kind: "medallion")))
     }
 
     // ── el óvalo ──
@@ -63,11 +63,11 @@
     let mn = _minimo(W)
     place(center + horizon, context {
       let pie-s = calc.max(32pt * k, _minimo(W, px: 28))
-      let cabeza = fl.vineta("cruz", 40pt * k, c.acento)
+      let cabeza = fl.ornament("cross", 40pt * k, c.acento)
       let pie = {
         if autor != none or obra != none {
           v(40pt * k)
-          fl.separador(200pt * k, c.acento, vineta: "rosa", alto: 22pt * k, grosor: 1pt * k)
+          fl.separator(200pt * k, c.acento, ornament: "rose", height: 22pt * k, thickness: 1pt * k)
         }
         if autor != none {
           v(28pt * k)

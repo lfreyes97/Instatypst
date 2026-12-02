@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/epistola.typ — variant: "epistola"
+//  presets/inscription/variants/epistle.typ — variant: "epistle"
 //
 //    epistola   carta en papel verjurado: margen ancho con la obra como
 //               nota de archivo, cuerpo con sangría y firma con rúbrica

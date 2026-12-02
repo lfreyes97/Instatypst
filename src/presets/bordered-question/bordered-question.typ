@@ -15,7 +15,7 @@
 //    border  qué lados llevan orla (v1 `orla`), con los valores de v1.
 //            PENDIENTE: el recurso `border` no existe; opción del preset.
 //    chain   el marco de la orla (v1 `cadena`; por defecto "cartuchos"): una
-//            clave de `fleurones.cadenas`. Opción del preset mientras el recurso
+//            clave de `fleurones.chains`. Opción del preset mientras el recurso
 //            no exista (decisiones).
 //
 //  Escala: las medidas son las de v1, en px del lienzo. Fuentes: IM FELL
@@ -46,7 +46,7 @@
     box(width: w, height: field-height, inset: (x: 60pt, top: safe, bottom: safe), {
       stack(
         dir: ttb,
-        align(center, fl.friso(w - 120pt, c.orn, c.fil)),
+        align(center, fl.frieze(w - 120pt, c.orn, c.fil)),
         v(34pt),
         align(center, text(font: fellsc, size: 32pt, tracking: 0.22em, fill: c.accent, headline)),
         v(10pt),
@@ -64,7 +64,7 @@
           ]))
         } else { [] },
         v(1fr),
-        align(center, fl.banda(fl.f2, "U", w - 120pt, 16pt, c.orn)),
+        align(center, fl.glyph-band(fl.f2, "U", w - 120pt, 16pt, c.orn)),
         v(30pt),
         borders.footer-block(fl, c, fellsc, brand),
       )
@@ -79,8 +79,8 @@
   accent: auto,
   brand: none,
   fonts: auto,
-  border: "completa",
-  chain: "cartuchos",
+  border: "full",
+  chain: "cartouches",
   ..elements,
 ) = scaffold(
   body,
@@ -89,13 +89,13 @@
   accent: accent,
   brand: brand,
   fonts: fonts,
-  default-theme: borders.themes.papel,
+  default-theme: borders.themes.paper,
   default-fonts: none,
   extra-roles: ("deep",),
   known: ("main", "headline", "work", "hint", "brand"),
   fn: "bordered-question",
   elements: elements,
-  rules: ctx => _rules(ctx, borders.base-of(theme, "papel"), border, chain),
+  rules: ctx => _rules(ctx, borders.base-of(theme, "paper"), border, chain),
 )
 
 // El preset y su frame: una línea, sin firma propia. El formato

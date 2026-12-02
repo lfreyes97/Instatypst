@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/hojas.typ — variant: "hojas"
+//  presets/inscription/variants/leaves.typ — variant: "leaves"
 //
 //    hojas    la flor de cuatro hojas (_hojas-piezas.typ) como firma pequeña
 //             junto al autor; la cita, un bloque pesado de sans (Poppins 800)

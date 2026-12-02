@@ -4,7 +4,7 @@
 #import "../src/lib.typ": *
 #import "../src/presets/folio/folio.typ": make as folio-fn
 
-#let args = (artboard: "square", header: "lises", author: [Reina-Valera], work: [Salmo 51])
+#let args = (artboard: "square", header: "fleurs-de-lis", author: [Reina-Valera], work: [Salmo 51])
 #let cuerpo = [
   #prose[Crea en mí, oh Dios, un corazón limpio, y renueva un espíritu recto dentro de mí.]
 ]

@@ -60,7 +60,7 @@
 // `fonts` del usuario contra las del preset. `default-fonts`: una pareja de
 // typography o none (el preset no fija fuente: la de Typst).
 //   auto            la pareja del preset (o nada)
-//   "suizo"         una pareja
+//   "swiss"         una pareja
 //   "Inter"         una familia suelta (o una clave del registro): el rol body
 //   (body: …, …)    roles sueltos sobre la pareja del preset
 #let _fonts(fonts, default-fonts, fn) = {

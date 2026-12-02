@@ -115,7 +115,7 @@
     set par(leading: 0.42em)
 
     // ── Fondo: grano muy leve de papel
-    place(superbg.bg-patron(patron: "dots", color: ink, paso: 22, opacidad: 5%, size: formato))
+    place(superbg.bg-pattern(pattern: "dots", color: ink, step: 22, opacity: 5%, size: formato))
 
     // ── La línea: un solo trazo continuo + muescas de generaciones
     place(dx: axis - 2pt, dy: line-start, rect(width: 4pt, height: line-end - line-start, fill: ink))

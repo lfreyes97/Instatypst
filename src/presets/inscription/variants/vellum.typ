@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/pergamino.typ — variant: "pergamino"
+//  presets/inscription/variants/vellum.typ — variant: "vellum"
 //
 //    pergamino  hoja manuscrita: pergamino tostado, filetes rojos del
 //               copista, capitular iluminada y la cita en cursiva
@@ -43,13 +43,13 @@
       center: (48%, 42%), radius: 85%,
     )))
     let (fw, fh) = (formato.at(0), formato.at(1))
-    superbg.bg-malla(
+    superbg.bg-mesh(
       (c.hondo, c.fondo.lighten(30%), c.hondo),
-      puntos: ((fw * 0.07, fh * 0.92), (fw * 0.9, fh * 0.08), (fw * 0.98, fh * 0.7)),
-      radios: (200, 240, 160), semilla: 11, size: formato,
+      points: ((fw * 0.07, fh * 0.92), (fw * 0.9, fh * 0.08), (fw * 0.98, fh * 0.7)),
+      radii: (200, 240, 160), seed: 11, size: formato,
     )
     place(rect(width: 100%, height: 100%, fill: c.fondo.transparentize(52%)))
-    superbg.bg-patron(patron: "ruido", color: c.tinta, opacidad: 15%, size: formato)
+    superbg.bg-pattern(pattern: "noise", color: c.tinta, opacity: 15%, size: formato)
 
     // ── Filetes del copista: dos rojos a cada lado de la columna ──
     for x in (x0 - 24pt * k, x0 - 13pt * k, x1 + 13pt * k, x1 + 24pt * k) {
@@ -57,15 +57,15 @@
     }
 
     // ── Cabecera: una rama de acantos en rojo ──
-    place(top + center, dy: y-cab, fl.guarda("acantos", calc.min(460pt * k, ancho), c.acento, alto: 44pt * k))
+    place(top + center, dy: y-cab, fl.band("acanthus", calc.min(460pt * k, ancho), c.acento, height: 44pt * k))
 
     // ── La cita, en cursiva justificada, con capitular a dos tintas ──
     // la capitular baja tantas líneas como tiene la cita (2 o 3)
     let componer(s, alto-cap) = block(width: ancho, {
       set text(size: s, style: "italic", hyphenate: true)
       set par(justify: true, leading: 0.62em)
-      capitular-ornamentada(cita, alto: alto-cap, hueco: 0.3em, estilo: "rubricada",
-        desgaste: 0.3, tinta: c.tinta, fill: c.acento)
+      ornate-dropcap(cita, height: alto-cap, gap: 0.3em, style: "rubricated",
+        wear: 0.3, ink: c.tinta, fill: c.acento)
     })
     place(top + left, dx: x0, dy: y0, box(width: ancho, height: alto, align(horizon, context {
       let s = _cuerpo(quien, s => componer(s, 3), 84pt * k, alto, 36pt * k)

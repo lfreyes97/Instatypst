@@ -84,7 +84,7 @@
     set par(leading: 0.34em)
 
     // textura de papel (v1: `textura: true`, ruido muy tenue en la tinta)
-    place(superbg.bg-patron(patron: "ruido", color: ink, opacidad: 14%, size: formato))
+    place(superbg.bg-pattern(pattern: "noise", color: ink, opacity: 14%, size: formato))
 
     // barra azul al pie, con su remate rojo
     let bar = 20pt * k

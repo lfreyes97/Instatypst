@@ -24,40 +24,40 @@
 #import "/src/core/parts.typ": read-parts
 #import "/src/modules/color/color.typ": resolve-theme
 #import "/src/frame.typ": frame
-#import "variants/pergamino.typ" as _pergamino
-#import "variants/portada.typ" as _portada
-#import "variants/lapida.typ" as _lapida
-#import "variants/epistola.typ" as _epistola
-#import "variants/cartela.typ" as _cartela
-#import "variants/hojas.typ" as _hojas
+#import "variants/vellum.typ" as _vellum
+#import "variants/title-page.typ" as _title_page
+#import "variants/headstone.typ" as _headstone
+#import "variants/epistle.typ" as _epistle
+#import "variants/cartouche.typ" as _cartouche
+#import "variants/leaves.typ" as _leaves
 #import "variants/bauhaus.typ" as _bauhaus
-#import "variants/arcos.typ" as _arcos
-#import "variants/malla.typ" as _malla
-#import "variants/lineas.typ" as _lineas
+#import "variants/arches.typ" as _arches
+#import "variants/mesh.typ" as _mesh
+#import "variants/lines.typ" as _lines
 #import "variants/aura.typ" as _aura
-#import "variants/pizarra.typ" as _pizarra
-#import "variants/vitral.typ" as _vitral
-#import "variants/luto.typ" as _luto
-#import "variants/amanecer.typ" as _amanecer
+#import "variants/chalkboard.typ" as _chalkboard
+#import "variants/stained-glass.typ" as _stained_glass
+#import "variants/mourning.typ" as _mourning
+#import "variants/sunrise.typ" as _sunrise
 
 // Cada variante es un archivo de variants/ que exporta `variant`; el orden es el
 // de v1 (tandas A, B y C).
 #let estilos = (
-  pergamino: _pergamino.variant,
-  portada: _portada.variant,
-  lapida: _lapida.variant,
-  epistola: _epistola.variant,
-  cartela: _cartela.variant,
-  hojas: _hojas.variant,
+  "vellum": _vellum.variant,
+  "title-page": _title_page.variant,
+  "headstone": _headstone.variant,
+  "epistle": _epistle.variant,
+  "cartouche": _cartouche.variant,
+  "leaves": _leaves.variant,
   bauhaus: _bauhaus.variant,
-  arcos: _arcos.variant,
-  malla: _malla.variant,
-  lineas: _lineas.variant,
+  "arches": _arches.variant,
+  "mesh": _mesh.variant,
+  "lines": _lines.variant,
   aura: _aura.variant,
-  pizarra: _pizarra.variant,
-  vitral: _vitral.variant,
-  luto: _luto.variant,
-  amanecer: _amanecer.variant,
+  "chalkboard": _chalkboard.variant,
+  "stained-glass": _stained_glass.variant,
+  "mourning": _mourning.variant,
+  "sunrise": _sunrise.variant,
 )
 #let variants = estilos.keys()
 
@@ -83,10 +83,10 @@
   artboard: (1080, 1350),
   theme: auto,
   brand: none,
-  variant: "luto",
+  variant: "mourning",
   guides: false,
 ) = {
-  let estilo = if variant == auto { "luto" } else { variant }
+  let estilo = if variant == auto { "mourning" } else { variant }
   if estilo not in estilos {
     panic("inscription: variante desconocida " + repr(estilo) + " (hay: " + variants.join(", ") + ")")
   }

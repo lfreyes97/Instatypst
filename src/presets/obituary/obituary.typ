@@ -15,14 +15,14 @@
 //
 //  Opciones del preset (los nombres son los de los recursos de la tabla):
 //    border           "mourning" (banda negra gruesa, por defecto) · un marco de
-//                     `fleurones.cadenas` ("celosia", "ojivas"…) · none
+//                     `fleurones.chains` ("celosia", "ojivas"…) · none
 //                     [PENDIENTE: recurso `border`; hoy se dibuja por dentro]
 //    inner            lo que corre por dentro de la orla: "rule" (filete, por
-//                     defecto) · un marco de `fleurones.cadenas` ("crucetas"…) · none
+//                     defecto) · un marco de `fleurones.chains` ("crucetas"…) · none
 //    symbol           "cross" (latina, de dos barras) · contenido · none
 //                     [PENDIENTE: recurso `symbol`]
 //    vignette, footer-vignette   auto (el glifo de FLOWERS 2 de la lámina) · un
-//                     nombre de `fleurones.vinetas` · contenido · none
+//                     nombre de `fleurones.ornaments` · contenido · none
 //                     [PENDIENTE: recursos `vignette` y `footer-vignette`]
 //    texture          ruido y viñeteado sobre el papel (true por defecto)
 //                     [PENDIENTE: recurso `texture`; hoy se dibuja con superbg]
@@ -57,14 +57,14 @@
 )
 
 // Viñeta: auto = el glifo de FLOWERS 2 de la lámina, como texto (`g` de cuerpo,
-// con `bordes` ajustados o no); un nombre de `fleurones.vinetas`; o contenido.
+// con `bordes` ajustados o no); un nombre de `fleurones.ornaments`; o contenido.
 #let _vignette(v, c, size, color, bordes: false) = {
   if v == none { return none }
   if v == auto {
     let t = text(font: fl.f2, size: size, fill: color, c)
     return if bordes { text(top-edge: "bounds", bottom-edge: "bounds", t) } else { t }
   }
-  if type(v) == str { fl.vineta(v, size * 0.7, color) } else { v }
+  if type(v) == str { fl.ornament(v, size * 0.7, color) } else { v }
 }
 
 #let _vignetting(paper) = if paper == _paper { rgb("#5a4a32") } else {
@@ -99,10 +99,10 @@
     set par(spacing: 0pt)
 
     if texture {
-      superbg.superbg((capas: (
-        (tipo: "plano", color: paper),
-        (tipo: "ruido", color: ink, opacidad: 6%),
-        (tipo: "vignette", color: _vignetting(paper), intensidad: 18%),
+      superbg.superbg((layers: (
+        (kind: "solid", color: paper),
+        (kind: "noise", color: ink, opacity: 6%),
+        (kind: "vignette", color: _vignetting(paper), intensity: 18%),
       )), size: formato)
     }
 
@@ -112,9 +112,9 @@
         width: width - 80pt * k, height: height - 80pt * k, stroke: 30pt * k + ink,
       ))
     } else if border != none {
-      let g = fl.cadenas.at(border).grosor * k * 0.88
+      let g = fl.chains.at(border).thickness * k * 0.88
       let m = 26pt * k
-      place(top + left, dx: m, dy: m, fl.orla(border, width - 2 * m, height - 2 * m, ink, grosor: g))
+      place(top + left, dx: m, dy: m, fl.border(border, width - 2 * m, height - 2 * m, ink, thickness: g))
     }
     if inner == "rule" {
       place(top + left, dx: 80pt * k, dy: 80pt * k, rect(
@@ -122,7 +122,7 @@
       ))
     } else if inner != none {
       let m = 68pt * k
-      place(top + left, dx: m, dy: m, fl.orla(inner, width - 2 * m, height - 2 * m, ink, grosor: 18pt * k))
+      place(top + left, dx: m, dy: m, fl.border(inner, width - 2 * m, height - 2 * m, ink, thickness: 18pt * k))
     }
 
     let box-w = width - 240pt * k

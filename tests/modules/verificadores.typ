@@ -41,7 +41,7 @@
 #assert(v.check(v.gamut, oklch(70%, 0.35, 150deg), level: "all").pass == false, message: "gamut: fuera no pasa")
 
 // ── theme, failures, assert-ok ──
-#let suizo = resolve-theme("suizo", "suizo")
+#let suizo = resolve-theme("swiss", "swiss")
 #let rows = v.theme(suizo, medium: "screen")
 #assert(rows.len() > 0 and rows.all(r => "pair" in r and "name" in r and "value" in r), message: "theme da filas")
 #assert(rows.filter(r => r.pair == "ink/paper" and r.name == "wcag").first().pass == true, message: "suizo: tinta/papel pasa AA")

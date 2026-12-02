@@ -19,9 +19,9 @@
 //    accent     el color de acento de esta cita (v1 `color:`); por defecto el del tema
 //    size       el cuerpo: auto o una longitud. El resto de los tamaños (comilla, atribución,
 //               icono) se re-escalan en la misma proporción (k = size / base del estilo)
-//    theme      auto (el tema «lamina»), un nombre o un diccionario de roles
+//    theme      auto (el tema «sheet»), un nombre o un diccionario de roles
 //               (paper, ink, quiet, accent, guide), como en `frame`
-//    fonts      auto (pareja «sans-versatil»), una pareja o un diccionario (display, body)
+//    fonts      auto (pareja «versatile-sans»), una pareja o un diccionario (display, body)
 //
 //  Tema: `paper` es el fondo de la página, así que las tarjetas usan una tinta
 //  más clara (`surface`: el papel mezclado con blanco); `quiet` sustituye al
@@ -41,8 +41,8 @@
 
 // El contexto de una cita: tema y fuentes resueltos. `fn` da el nombre en los errores.
 #let _ctx(theme, fonts, fn) = {
-  let t = resolve-theme(theme, "lamina", fn: fn)
-  let f = resolve-fonts(fonts, "sans-versatil", fn: fn)
+  let t = resolve-theme(theme, "sheet", fn: fn)
+  let f = resolve-fonts(fonts, "versatile-sans", fn: fn)
   (t: t, f: f, surface: color.mix((t.paper, 50%), (white, 50%)))
 }
 

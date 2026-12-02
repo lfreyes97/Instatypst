@@ -35,15 +35,15 @@
 // canónico (size:, capas: (...)).
 #let _normalizar(spec, size) = {
   if type(spec) == str {
-    (size: size, capas: ((tipo: "preset", nombre: spec),))
+    (size: size, layers: ((kind: "preset", name: spec),))
   } else if type(spec) == array {
-    (size: size, capas: spec)
+    (size: size, layers: spec)
   } else if type(spec) == dictionary {
-    if "capas" in spec {
+    if "layers" in spec {
       let s = if "size" in spec { spec.size } else { size }
-      (size: s, capas: spec.capas)
-    } else if "tipo" in spec {
-      (size: size, capas: (spec,))
+      (size: s, layers: spec.layers)
+    } else if "kind" in spec {
+      (size: size, layers: (spec,))
     } else {
       panic("superbg: dict no reconocido — usa (tipo: ..., ...) o (capas: (...), size: ...) — recibido: " + repr(spec.keys()))
     }

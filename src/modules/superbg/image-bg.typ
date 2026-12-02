@@ -14,10 +14,10 @@
 // `overlay:` color del velo; `opacidad:` cuánto cubre (0% = foto pura).
 // `tinte:` alternativa rápida: tiñe la foto mezclando overlay + foto.
 // `fit:` pasa directo a image() ("cover" | "contain" | "stretch").
-#let bg-imagen(ruta, overlay: black, opacidad: 45%, tinte: none, fit: "cover") = {
-  let velo = if tinte != none { tinte } else { overlay }
+#let bg-image(path, overlay: black, opacity: 45%, tint: none, fit: "cover") = {
+  let velo = if tint != none { tint } else { overlay }
   place(block(width: 100%, height: 100%, clip: true)[
-    #image(ruta, width: 100%, height: 100%, fit: fit)
-    #place(rect(width: 100%, height: 100%, fill: velo.transparentize(100% - opacidad)))
+    #image(path, width: 100%, height: 100%, fit: fit)
+    #place(rect(width: 100%, height: 100%, fill: velo.transparentize(100% - opacity)))
   ])
 }

@@ -17,7 +17,7 @@
 //    #bg-topo(color: navy)                     // curvas de nivel
 //    #bg-patron(patron: "dots", color: navy, paso: 44)
 //    #bg-halftone(color: navy, direccion: "radial") // radio variable
-//    #bg-rayos(color: orange, n: 24)           // sunburst
+//    #bg-rays(color: orange, n: 24)           // sunburst
 //    #bg-memphis(semilla: 3, densidad: 26)     // confetti Memphis
 //    #bg-vignette(intensidad: 35%)
 //    #bg-papel(escaneo: true)                  // papel viejo / escaneado
@@ -46,30 +46,30 @@
 // ─────────────────────────────────────────────────────────────
 
 #import "_util.typ": sizes, _normalizar, _check-size
-#import "solid.typ": bg-plano
-#import "gradient.typ": bg-gradiente
+#import "solid.typ": bg-solid
+#import "gradient.typ": bg-gradient
 #import "spots.typ": bg-blob, bg-aura
-#import "pattern.typ": bg-patron, bg-vignette
-#import "image-bg.typ": bg-imagen
-#import "compose.typ": bg-frame, bg-vidrio, combinar
-#import "mesh.typ": bg-malla
-#import "waves.typ": bg-olas
+#import "pattern.typ": bg-pattern, bg-vignette
+#import "image-bg.typ": bg-image
+#import "compose.typ": bg-frame, bg-glass, combine
+#import "mesh.typ": bg-mesh
+#import "waves.typ": bg-waves
 #import "topo.typ": bg-topo
-#import "tramas.typ": bg-halftone, bg-rayos
+#import "tramas.typ": bg-halftone, bg-rays
 #import "memphis.typ": bg-memphis
-#import "papel.typ": bg-papel, bg-cafe, bg-mancha-cafe, mancha-cafe, manchas-cafe, tinta-gastada
-#import "color.typ": contraste, es-aa, texto-sobre
+#import "papel.typ": bg-paper, bg-coffee, bg-coffee-stain, coffee-stain, coffee-stains, worn-ink
+#import "color.typ": contrast, is-aa, text-on
 #import "core.typ": _motor, _capa
-#import "catalogo.typ": preset-capas, lista-presets, superbg-preset
+#import "catalogo.typ": preset-layers, preset-list, superbg-preset
 
 // Expande capas tipo preset dentro de un array de capas.
-#let _expandir(capas, theme, ruta, colores, centro) = {
+#let _expandir(layers, theme, path, colors, center) = {
   let fuera = ()
-  for c in capas {
-    if type(c) == dictionary and c.at("tipo", default: "") == "preset" {
-      let n = c.at("nombre", default: none)
+  for c in layers {
+    if type(c) == dictionary and c.at("kind", default: "") == "preset" {
+      let n = c.at("name", default: none)
       if n == none { panic("superbg: capa preset necesita `nombre` — p. ej. (tipo: \"preset\", nombre: \"noche\")") }
-      for pc in preset-capas(n, theme: theme, ruta: c.at("ruta", default: ruta), colores: c.at("colores", default: colores), centro: c.at("centro", default: centro)) {
+      for pc in preset-layers(n, theme: theme, path: c.at("path", default: path), colors: c.at("colors", default: colors), center: c.at("center", default: center)) {
         fuera.push(pc)
       }
     } else {
@@ -80,17 +80,17 @@
 }
 
 // MOTOR PÚBLICO — acepta string | content (N2 ya armado) | capa-dict | array-capas | dict-motor.
-#let superbg(spec, size: sizes.instagram, theme: none, ruta: none, colores: auto, centro: auto) = {
+#let superbg(spec, size: sizes.instagram, theme: none, path: none, colors: auto, center: auto) = {
   if type(spec) == content {
     // N2 ya compuesto con `+` (p. ej. bg-plano(..) + bg-patron(..)) — passthrough.
     spec
   } else if type(spec) == str {
-    _motor(preset-capas(spec, theme: theme, ruta: ruta, colores: colores, centro: centro), size, theme)
+    _motor(preset-layers(spec, theme: theme, path: path, colors: colors, center: center), size, theme)
   } else {
     let norm = _normalizar(spec, size)
-    let capas = _expandir(norm.capas, theme, ruta, colores, centro)
+    let layers = _expandir(norm.layers, theme, path, colors, center)
     // Si alguna capa sigue siendo preset-nombre suelto (string), resolver:
-    let capas2 = capas.map(c => if type(c) == str { preset-capas(c, theme: theme, ruta: ruta, colores: colores, centro: centro) } else { c })
+    let capas2 = layers.map(c => if type(c) == str { preset-layers(c, theme: theme, path: path, colors: colors, center: center) } else { c })
     // Aplanar por si un preset devolvió array anidado:
     let plano = ()
     for c in capas2 { if type(c) == array { for x in c { plano.push(x) } } else { plano.push(c) } }
@@ -98,16 +98,13 @@
   }
 }
 
-// Alias en español.
-#let fondo = superbg
-
 // Lienzo autónomo (sin Instatypst): página al tamaño dado con el fondo
 // y el cuerpo encima. Para usar DENTRO de Instatypst, en cambio, llama
 // a superbg() como primer hijo de canvas() — no uses esto.
-#let superbg-page(spec, body, size: sizes.instagram, theme: none, ruta: none, colores: auto, centro: auto) = {
+#let superbg-page(spec, body, size: sizes.instagram, theme: none, path: none, colors: auto, center: auto) = {
   let size = _check-size(size)
   page(width: size.at(0) * 1pt, height: size.at(1) * 1pt, margin: 0pt, fill: white, [
-    #superbg(spec, size: size, theme: theme, ruta: ruta, colores: colores, centro: centro)
+    #superbg(spec, size: size, theme: theme, path: path, colors: colors, center: center)
     #body
   ])
 }

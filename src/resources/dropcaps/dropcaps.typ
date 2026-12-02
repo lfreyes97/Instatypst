@@ -143,86 +143,86 @@
   if c.has("text") {
     let (text: texto, ..campos) = c.fields()
     let reconstruye(it) = if it != none { c.func()(..campos, it) }
-    let (letra, resto) = _inicial(texto)
-    return (letra, reconstruye(resto))
+    let (letter, resto) = _inicial(texto)
+    return (letter, reconstruye(resto))
   }
   if c.func() in _partibles {
     let (body: texto, ..campos) = c.fields()
     let reconstruye(it) = if it != none { c.func()(..campos, it) }
-    let (letra, resto) = _inicial(texto)
-    return (letra, reconstruye(resto))
+    let (letter, resto) = _inicial(texto)
+    return (letter, reconstruye(resto))
   }
   if c.has("child") {
     let (child: hijo, styles: estilos, ..campos) = c.fields()
     let reconstruye(it) = if it != none { c.func()(it, estilos) }
-    let (letra, resto) = _inicial(hijo)
-    return (letra, reconstruye(resto))
+    let (letter, resto) = _inicial(hijo)
+    return (letter, reconstruye(resto))
   }
   if c.has("children") {
     let pos = c.children.position(h => h.func() not in (_espacio, parbreak))
     if pos == none {
       return (none, c)
     }
-    let (letra, resto) = _inicial(c.children.at(pos))
+    let (letter, resto) = _inicial(c.children.at(pos))
     let cola = c.children.slice(pos + 1)
-    return (letra, _unir((resto,) + cola))
+    return (letter, _unir((resto,) + cola))
   }
   return (c, none)
 }
 
-#let _extraer(cuerpo) = {
-  let (letra, resto) = _inicial(cuerpo)
-  if letra == none {
-    return (none, cuerpo)
+#let _extraer(body) = {
+  let (letter, resto) = _inicial(body)
+  if letter == none {
+    return (none, body)
   }
-  let cadena = _a-texto(letra)
+  let cadena = _a-texto(letter)
   if cadena != "" {
     while _antes in cadena.last() {
       let (sig, nuevo-resto) = _inicial(resto)
       if sig == none { break }
-      letra += sig
+      letter += sig
       resto = nuevo-resto
       cadena = _a-texto(sig)
     }
     let (sig, nuevo-resto) = _inicial(resto)
     while _a-texto(sig) != "" and _despues in _a-texto(sig).first() {
-      letra += sig
+      letter += sig
       resto = nuevo-resto
       (sig, nuevo-resto) = _inicial(resto)
     }
   }
-  (letra, resto)
+  (letter, resto)
 }
 
 #let _en-linea(elem) = elem != none and measure(h(0.1pt) + elem).width > measure(elem).width
 
-#let _dimensionado(alto, letra, ..args) = context {
+#let _dimensionado(height, letter, ..args) = context {
   let nombrados = args.named()
   if "size" in nombrados {
-    text(..args, letra)
+    text(..args, letter)
   } else {
     let base = 10pt
-    let m = measure(text(..nombrados, size: base, letra)).height
-    let factor = if m > 0pt { alto / m } else { 1 }
-    text(..nombrados, size: base * factor, letra)
+    let m = measure(text(..nombrados, size: base, letter)).height
+    let factor = if m > 0pt { height / m } else { 1 }
+    text(..nombrados, size: base * factor, letter)
   }
 }
 
-#let _resolver-alto(alto) = if type(alto) == int { measure([x\ ] * alto).height } else { alto.to-absolute() }
+#let _resolver-alto(height) = if type(height) == int { measure([x\ ] * height).height } else { height.to-absolute() }
 
-#let capitular(
-  cuerpo,
-  letra: none,
-  alto: 2,
-  justificar: auto,
-  hueco: 0.08em,
-  sangria: 0pt,
-  profundidad: 0,
-  transformar: none,
+#let dropcap(
+  body,
+  letter: none,
+  height: 2,
+  justify: auto,
+  gap: 0.08em,
+  indent: 0pt,
+  depth: 0,
+  transform: none,
   ..args-texto,
 ) = layout(reg => {
   let args = args-texto
-  if alto != auto {
+  if height != auto {
     if "top-edge" not in args.named() {
       args = arguments(..args, top-edge: "bounds")
     }
@@ -231,31 +231,31 @@
     }
   }
 
-  let (inicial, resto) = if letra != none {
-    (letra, cuerpo)
+  let (inicial, resto) = if letter != none {
+    (letter, body)
   } else {
-    let (l, r) = _extraer(cuerpo)
-    assert(l != none, message: "el cuerpo no contiene ninguna letra inicial")
+    let (l, r) = _extraer(body)
+    assert(l != none, message: "el body no contiene ninguna letter inicial")
     (l, r)
   }
 
-  if transformar != none {
-    inicial = context transformar(inicial)
+  if transform != none {
+    inicial = context transform(inicial)
   }
 
-  let alto-letra = if alto == auto {
+  let alto-letra = if height == auto {
     measure(text(..args.named(), inicial)).height
   } else {
-    _resolver-alto(alto)
+    _resolver-alto(height)
   }
-  let prof = _resolver-alto(profundidad)
+  let prof = _resolver-alto(depth)
 
   let caja-letra = box(height: alto-letra + prof, _dimensionado(alto-letra, inicial, ..args))
   let ancho-letra = measure(caja-letra).width
 
-  let justificar = if justificar == auto { par.justify } else { justificar }
+  let justify = if justify == auto { par.justify } else { justify }
 
-  let acotado = box.with(width: reg.width - ancho-letra - hueco)
+  let acotado = box.with(width: reg.width - ancho-letra - gap)
 
   let i = 1
   let posicion-top = 0pt
@@ -263,7 +263,7 @@
   let (primera, segunda, sep) = while true {
     let (a, b, _) = _dividir(resto, i)
     let a = {
-      set par(hanging-indent: sangria, justify: justificar)
+      set par(hanging-indent: indent, justify: justify)
       a
     }
     let altura = measure(acotado(a)).height
@@ -287,7 +287,7 @@
     altura-previa = altura
   }
 
-  set par(justify: justificar)
+  set par(justify: justify)
 
   let hay-salto = type(sep) == content and sep.func() in (linebreak, parbreak)
   if not hay-salto {
@@ -305,14 +305,14 @@
   }
 
   envuelve(grid(
-    column-gutter: hueco,
+    column-gutter: gap,
     columns: (ancho-letra, 1fr),
     caja-letra,
     {
-      set par(hanging-indent: sangria)
+      set par(hanging-indent: indent)
       primera
       if not hay-salto and _en-linea(ultimo-de-primera) and _en-linea(primero-de-segunda) {
-        linebreak(justify: justificar)
+        linebreak(justify: justify)
       }
     },
   ))
@@ -354,32 +354,32 @@
 }
 
 // Estilos de grabado (imitan capitulares de imprenta de los ss. XVI–XVII):
-//   "una-tinta"  -> ornamento y letra en la misma tinta, sobre el papel
-//   "invertida"  -> bloque de tinta con ornamento y letra calados (criblé):
+//   "one-ink"  -> ornamento y letra en la misma tinta, sobre el papel
+//   "inverted"  -> bloque de tinta con ornamento y letra calados (criblé):
 //                   el calado es transparente, deja ver el papel de la página
-//   "rubricada"  -> ornamento en tinta, letra en rojo (impresión a dos tintas)
-//   "tema"       -> ornamento en theme.colors.accent, letra en .primary
+//   "rubricated"  -> ornamento en tinta, letra en rojo (impresión a dos tintas)
+//   "theme"       -> ornamento en theme.colors.accent, letra en .primary
 // `marco: true` agrega el doble filete del taco de madera. `desgaste:`
 // (0–1) simula la impresión: bordes irregulares y huecos donde no cubrió
 // la tinta; cada letra usa su propia semilla, así no se gastan igual.
 // Con desgaste > 0 Typst rasteriza el filtro (deja de ser vectorial).
-#let _estilos = ("una-tinta", "invertida", "rubricada", "tema")
+#let _estilos = ("one-ink", "inverted", "rubricated", "theme")
 #let _tinta = rgb("#1c1712")
 #let _rubrica = rgb("#a3271f")
 
 // Colores (ornamento, letra) ya resueltos según el estilo.
-#let _colores-inicial(estilo, tinta, fill, ornamento, theme) = {
-  assert(estilo in _estilos, message: "estilo desconocido \"" + estilo + "\" — disponibles: " + _estilos.join(", "))
-  let tinta = if tinta == none { _tinta } else { tinta }
-  let (orn, ltr) = if estilo == "tema" {
+#let _colores-inicial(style, ink, fill, ornament, theme) = {
+  assert(style in _estilos, message: "estilo desconocido \"" + style + "\" — disponibles: " + _estilos.join(", "))
+  let ink = if ink == none { _tinta } else { ink }
+  let (orn, ltr) = if style == "theme" {
     (theme.colors.accent, theme.colors.primary)
-  } else if estilo == "rubricada" {
-    (tinta, _rubrica)
+  } else if style == "rubricated" {
+    (ink, _rubrica)
   } else {
-    (tinta, tinta)
+    (ink, ink)
   }
   (
-    if ornamento == none { orn } else { ornamento },
+    if ornament == none { orn } else { ornament },
     if fill == none { ltr } else { fill },
   )
 }
@@ -405,26 +405,26 @@
 
 // Solo la letra iluminada, sin párrafo: útil para portadas o composiciones
 // a mano. Devuelve none si la letra no existe en el set.
-#let inicial-ornamentada(
+#let ornate-initial(
   c,
   size: 3em,
-  estilo: "una-tinta",
-  marco: true,
-  desgaste: 0,
-  tinta: none,
+  style: "one-ink",
+  frame: true,
+  wear: 0,
+  ink: none,
   fill: none,
-  ornamento: none,
+  ornament: none,
   theme: theme.base,
 ) = {
   let nombre = _archivo-inicial(c)
   if nombre == none { return none }
-  let (orn, ltr) = _colores-inicial(estilo, tinta, fill, ornamento, theme)
+  let (orn, ltr) = _colores-inicial(style, ink, fill, ornament, theme)
   let orn = orn.to-hex()
   let ltr = ltr.to-hex()
 
-  let cuerpo = if estilo == "invertida" {
+  let body = if style == "inverted" {
     // Bloque de tinta con el ornamento y la letra recortados por máscara.
-    let borde = if marco { -30 } else { 0 }
+    let borde = if frame { -30 } else { 0 }
     let lado = 1000 - 2 * borde
     // La región de la máscara tiene que coincidir exacto con el bloque: con
     // una región más grande, el renderizador de Typst desplaza el resultado
@@ -436,47 +436,47 @@
   } else {
     _paths("F1", nombre, orn) + _paths("F2", nombre, ltr)
   }
-  if marco {
-    cuerpo += "<rect x='-30' y='-30' width='1060' height='1060' fill='none' stroke='" + orn + "' stroke-width='14'/>"
-    cuerpo += "<rect x='-55' y='-55' width='1110' height='1110' fill='none' stroke='" + orn + "' stroke-width='5'/>"
+  if frame {
+    body += "<rect x='-30' y='-30' width='1060' height='1060' fill='none' stroke='" + orn + "' stroke-width='14'/>"
+    body += "<rect x='-55' y='-55' width='1110' height='1110' fill='none' stroke='" + orn + "' stroke-width='5'/>"
   }
-  let vb = if marco { "-70 -70 1140 1140" } else { "0 0 1000 1000" }
-  let filtro = if desgaste > 0 { _filtro-desgaste(desgaste, c.to-unicode()) } else { "" }
-  let g = if desgaste > 0 { "<g filter='url(#desgaste)'>" } else { "<g>" }
-  let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='" + vb + "'>" + filtro + g + cuerpo + "</g></svg>"
+  let vb = if frame { "-70 -70 1140 1140" } else { "0 0 1000 1000" }
+  let filtro = if wear > 0 { _filtro-desgaste(wear, c.to-unicode()) } else { "" }
+  let g = if wear > 0 { "<g filter='url(#desgaste)'>" } else { "<g>" }
+  let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='" + vb + "'>" + filtro + g + body + "</g></svg>"
   image(bytes(svg), format: "svg", width: size, height: size)
 }
 
-#let capitular-ornamentada(
-  cuerpo,
-  alto: 3,
-  hueco: 0.3em,
-  estilo: "una-tinta",
-  marco: true,
-  desgaste: 0,
-  tinta: none,
+#let ornate-dropcap(
+  body,
+  height: 3,
+  gap: 0.3em,
+  style: "one-ink",
+  frame: true,
+  wear: 0,
+  ink: none,
   fill: none,
-  ornamento: none,
+  ornament: none,
   theme: theme.base,
   ..args,
 ) = context {
   // Color de la letra resuelto: lo usan también la puntuación colgada y
   // el fallback a capitular() (acentuadas), para que no desentonen.
-  let (_, color-letra) = _colores-inicial(estilo, tinta, fill, ornamento, theme)
-  let (l, resto) = _extraer(cuerpo)
+  let (_, color-letra) = _colores-inicial(style, ink, fill, ornament, theme)
+  let (l, resto) = _extraer(body)
   let cs = _a-texto(l).clusters()
   let i = cs.position(c => c.match(regex("\\p{L}")) != none)
   // Solo se separa el caso "puntuación + una letra" («T, ¿A, "E…);
   // cualquier otra forma rara cae a capitular() tal cual.
   if i == none or i != cs.len() - 1 {
-    return capitular(cuerpo, alto: alto, hueco: hueco, fill: color-letra, ..args)
+    return dropcap(body, height: height, gap: gap, fill: color-letra, ..args)
   }
-  let letra = cs.at(i)
-  let ilum = inicial-ornamentada(
-    letra, size: _resolver-alto(alto), estilo: estilo, marco: marco, desgaste: desgaste,
-    tinta: tinta, fill: fill, ornamento: ornamento, theme: theme,
+  let letter = cs.at(i)
+  let ilum = ornate-initial(
+    letter, size: _resolver-alto(height), style: style, frame: frame, wear: wear,
+    ink: ink, fill: fill, ornament: ornament, theme: theme,
   )
-  let inicial = if ilum == none { letra } else { ilum }
+  let inicial = if ilum == none { letter } else { ilum }
   // Puntuación inicial colgada en el margen, a tamaño de texto: no
   // crece con la capitular (un « gigante al lado de la letra se ve mal).
   if i > 0 {
@@ -486,5 +486,5 @@
       inicial
     })
   }
-  capitular(resto, letra: inicial, alto: alto, hueco: hueco, fill: color-letra, ..args)
+  dropcap(resto, letter: inicial, height: height, gap: gap, fill: color-letra, ..args)
 }

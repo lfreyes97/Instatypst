@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/amanecer.typ — variant: "amanecer"
+//  presets/inscription/variants/sunrise.typ — variant: "sunrise"
 //
 //    amanecer  banda horizontal de luz cálida sobre azul noche; la cita
 //              en el horizonte (Fraunces), contrapunto de `luto`
@@ -23,7 +23,7 @@
   // La cita va sobre la luz: con un tema de tinta clara (los oscuros del
   // registro), se compone con el color de la noche, el que más contrasta
   // con el borde de la banda.
-  let tinta = (c.tinta, c.fondo, hondo).sorted(key: x => -superbg.contraste(x, c.acento)).first()
+  let tinta = (c.tinta, c.fondo, hondo).sorted(key: x => -superbg.contrast(x, c.acento)).first()
 
   pliego(width: W, height: H, margin: 0pt, fill: c.fondo, context {
     set text(font: fuente, fill: tinta, lang: "es", hyphenate: false)

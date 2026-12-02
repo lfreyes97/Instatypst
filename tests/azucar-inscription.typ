@@ -6,13 +6,13 @@
 
 #let cita = [«Cuando un pueblo ha de perecer en sus pecados, \ en la Iglesia comienza la lepra del alma.»]
 
-#frame(preset: "inscription", variant: "luto")[
+#frame(preset: "inscription", variant: "mourning")[
   #epigraph[#cita]
   #author[Willem Bilderdijk]
   #work[_Oprakeling_]
 ]
 
-#inscription(variant: "luto")[
+#inscription(variant: "mourning")[
   #epigraph[#cita]
   #author[Willem Bilderdijk]
   #work[_Oprakeling_]

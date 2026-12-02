@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/lineas.typ — variant: "lineas"
+//  presets/inscription/variants/lines.typ — variant: "lines"
 //
 //    lineas   fondo liso, un solo filete grueso que sangra por la izquierda y
 //             la cita en un cuerpo enorme de Bodoni, apoyada abajo.

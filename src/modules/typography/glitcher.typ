@@ -15,7 +15,7 @@
 //  Las que no lleven `color` usan el de `base`.
 //
 //  API:
-//    azar(key, seed), rango(key, a, b, seed:)   azar determinista (el de WallTypst)
+//    random(key, seed), random-between(key, a, b, seed:)   azar determinista (el de WallTypst)
 //    key-words(text, i, n)                      la i-ésima de las n palabras más largas
 //    plain(content)                             el texto plano de un contenido
 //    line(text, w, h, passes, …)                una línea ajustada al ancho w (y al alto h); `turn` (±90°) y `scale`
@@ -31,7 +31,7 @@
 // ─────────────────────────────────────────────────────────────
 
 
-#import "/src/modules/helpers/helpers.typ": fit-width, legible, hash, azar, rango, choose
+#import "/src/modules/helpers/helpers.typ": fit-width, legible, hash, random, random-between, choose
 
 // el texto plano de un contenido (cuerpo de un elemento)
 #let plain(c) = {
@@ -85,7 +85,7 @@
   for name in ("dx", "dy") {
     let v = p.at(name, default: none)
     if type(v) == dictionary and "range" in v {
-      out.insert(name, rango(key + "." + str(i) + "." + name, v.range.at(0), v.range.at(1), seed: seed))
+      out.insert(name, random-between(key + "." + str(i) + "." + name, v.range.at(0), v.range.at(1), seed: seed))
     }
   }
   out

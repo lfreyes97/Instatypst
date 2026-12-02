@@ -13,13 +13,13 @@
 ]
 
 // 2 — cabecera de lises; texto más largo (el cuerpo se ajusta solo)
-#folio(header: "lises", author: [Reina-Valera])[
+#folio(header: "fleurs-de-lis", author: [Reina-Valera])[
   #prose[Crea en mí, oh Dios, un corazón limpio, y renueva un espíritu recto dentro de mí. No me eches de delante de ti, y no quites de mí tu santo Espíritu. Vuélveme el gozo de tu salvación.]
   #gloss[Salmo #parbreak() 51]
 ]
 
 // 3 — retrato, cabecera de crestería
-#folio(artboard: (1080, 1350), header: "cresteria", fill: "c", author: [Reina-Valera])[
+#folio(artboard: (1080, 1350), header: "cresting", fill: "c", author: [Reina-Valera])[
   #prose[Lávame más y más de mi maldad, y límpiame de mi pecado. Porque yo reconozco mis rebeliones, y mi pecado está siempre delante de mí.]
   #gloss[Salmo #parbreak() 51]
 ]

@@ -12,13 +12,13 @@
 // ─────────────────────────────────────────────────────────────
 
 #let library = (
-  "suizo": (display: "bebas-neue", body: "hanken-grotesk", mono: "dm-mono", annotation: "inter"),
-  "editorial-clasico": (display: "cormorant", body: "eb-garamond", mono: "dm-mono"),
-  "editorial-expresivo": (display: "fraunces", body: "bricolage-grotesque", mono: "iosevka-nf"),
-  "geometrico-moderno": (display: "outfit", body: "inter", mono: "googlesanscode-nf"),
-  "brutalista": (display: "bebas-neue", body: "hanken-grotesk", mono: "zedmono-nf"),
-  "manuscrito-calido": (display: "dm-serif-display", body: "libre-baskerville", hand: "caveat"),
+  "swiss": (display: "bebas-neue", body: "hanken-grotesk", mono: "dm-mono", annotation: "inter"),
+  "editorial-classic": (display: "cormorant", body: "eb-garamond", mono: "dm-mono"),
+  "editorial-expressive": (display: "fraunces", body: "bricolage-grotesque", mono: "iosevka-nf"),
+  "modern-geometric": (display: "outfit", body: "inter", mono: "googlesanscode-nf"),
+  "brutalist": (display: "bebas-neue", body: "hanken-grotesk", mono: "zedmono-nf"),
+  "warm-script": (display: "dm-serif-display", body: "libre-baskerville", hand: "caveat"),
   "revival-vintage": (display: "im-fell-english", body: "cormorant-garamond", mono: "adwaitamono-nerd"),
-  "sans-versatil": (display: "syne", body: "urbanist", mono: "dm-mono"),
-  "lectura-editorial": (display: "bodoni-moda", body: "literata", mono: "googlesanscode-nf"),
+  "versatile-sans": (display: "syne", body: "urbanist", mono: "dm-mono"),
+  "editorial-reading": (display: "bodoni-moda", body: "literata", mono: "googlesanscode-nf"),
 )

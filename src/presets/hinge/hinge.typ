@@ -239,10 +239,10 @@
     show <hinge-callout>: it => text(font: family, weight: 700, fill: accent, it)
 
     // Papel de plano: cuadrícula tenue + grano (pendiente: recurso).
-    superbg.superbg((capas: (
-      (tipo: "plano", color: paper),
-      (tipo: "patron", patron: "grid", color: ink, paso: 40, grosor: 1, opacidad: 6%),
-      (tipo: "ruido", color: ink, opacidad: 4%),
+    superbg.superbg((layers: (
+      (kind: "solid", color: paper),
+      (kind: "pattern", pattern: "grid", color: ink, step: 40, thickness: 1, opacity: 6%),
+      (kind: "noise", color: ink, opacity: 4%),
     )), size: formato)
 
     let make-quote(s) = text(font: quote-family, size: s, par(leading: 0.66em, quote-body))

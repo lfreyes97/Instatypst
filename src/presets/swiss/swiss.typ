@@ -6,7 +6,7 @@
 //  author, dates, brand; cada uno también como argumento (`author: […]`).
 //  El resto viaja en las propiedades
 //  de los elementos (main.size, tag.font, conclusion.font), en el tema y en
-//  `fonts` (por defecto la pareja `suizo`: body Hanken Grotesk para la frase,
+//  `fonts` (por defecto la pareja `swiss`: body Hanken Grotesk para la frase,
 //  annotation Inter para los rótulos, display Bebas Neue para el remate).
 //
 //  Reglas de colocación, heredadas de v1:
@@ -172,7 +172,7 @@
   brand: brand,
   fonts: fonts,
   default-theme: _default-theme,
-  default-fonts: "suizo",
+  default-fonts: "swiss",
   known: ("tag", "subhead", "main", "conclusion", "author", "dates", "brand"),
   elements: elements,
   fn: "swiss",

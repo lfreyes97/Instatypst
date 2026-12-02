@@ -10,7 +10,7 @@
 
 // 1 — cuadrado, con titular, marca, pie e ilustración
 #frame(preset: "bands", artboard: "square", ..comun, headline: [El autoengaño del incrédulo],
-  image: superbg("atardecer-malla", size: (1080, 1080)))[#quote(cita)]
+  image: superbg("dusk-mesh", size: (1080, 1080)))[#quote(cita)]
 
 // 2 — otro fondo
 #frame(preset: "bands", artboard: "square", ..comun, headline: [La roca de los siglos],
@@ -20,7 +20,7 @@
 
 // 3 — sin titular no hay regla; en 4:5
 #frame(preset: "bands", artboard: "portrait", ..comun,
-  image: superbg("amanecer", size: (1080, 1350)))[
+  image: superbg("sunrise", size: (1080, 1350)))[
   #quote[El temor de Jehová es el principio de la sabiduría.]
 ]
 

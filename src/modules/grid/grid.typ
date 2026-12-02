@@ -1,13 +1,13 @@
 // ─────────────────────────────────────────────────────────────
 //  modules/grid — la retícula de WallTypst (columnas × filas + zona segura)
 //
-//  EXTRACCIÓN de `templates/wall.typ` (WallTypst, líneas 331–393: `safe-nombrados`,
+//  EXTRACCIÓN de `templates/wall.typ` (WallTypst, líneas 331–393: `named-safe`,
 //  `lay`, `contenedor`, `celda`), no copia literal: en wall.typ viven dentro del
 //  monolito y leen `p`, `W`, `H` y `u` globales; aquí son parámetros. La lógica
 //  no cambia. Ahora es el módulo `grid`: no importa nada. Falta unirlo con la
 //  mecánica de columnas de `swiss` (hoy `_columns` privado, sin filas ni sangrado) o con `put`.
 //
-//    reticula(width, height, u, layout) → celda(g) → (x:, y:, w:, h:)
+//    layout-grid(width, height, u, layout) → celda(g) → (x:, y:, w:, h:)
 //
 //  width, height   el artboard en px, números (sin `pt`)
 //  u               la unidad de WallTypst: lado corto / 1000 (número)
@@ -19,18 +19,18 @@
 //  Todo en números (px); quien dibuja multiplica por 1pt.
 // ─────────────────────────────────────────────────────────────
 
-#let safe-nombrados = (
-  ninguna: (:),
-  escritorio: (left: 150, top: 56, bottom: 80),
+#let named-safe = (
+  "none": (:),
+  desktop: (left: 150, top: 56, bottom: 80),
   gnome: (top: 48),
   windows: (left: 150, bottom: 76),
   macos: (left: 0, top: 40, bottom: 90),
 )
 
-#let reticula(W, H, u, layout) = {
+#let layout-grid(W, H, u, layout) = {
   let l = layout
-  let sf = l.at("safe", default: "ninguna")
-  let sf = if type(sf) == str { safe-nombrados.at(sf) } else { sf }
+  let sf = l.at("safe", default: "none")
+  let sf = if type(sf) == str { named-safe.at(sf) } else { sf }
   let mg = l.at("margin", default: 80)
   let (mx, my) = if type(mg) == array { mg } else { (mg, mg) }
   let mw = l.at("max-width", default: 1)

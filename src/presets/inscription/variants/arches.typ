@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/arcos.typ — variant: "arcos"
+//  presets/inscription/variants/arches.typ — variant: "arches"
 //
 //    arcos    los arcos paralelos de mosaico (_arcos.typ) como un sol naciente
 //             en una banda del 40 % de arriba; la cita, centrada en serif

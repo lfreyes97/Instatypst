@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/lapida.typ — variant: "lapida"
+//  presets/inscription/variants/headstone.typ — variant: "headstone"
 //
 //    lapida     inscripción en piedra: mayúsculas romanas espaciadas,
 //               letra incisa (sombra y luz), el autor como «fecit»
@@ -41,13 +41,13 @@
     set par(spacing: 0pt)
 
     // ── Piedra: vetas, grano y canto oscurecido ──
-    superbg.bg-malla(
+    superbg.bg-mesh(
       (c.fondo.darken(14%), c.fondo.lighten(14%), c.fondo.darken(9%), c.fondo.lighten(10%), c.fondo.darken(12%)),
-      semilla: 23, size: formato,
+      seed: 23, size: formato,
     )
     place(rect(width: 100%, height: 100%, fill: c.fondo.transparentize(45%)))
-    superbg.bg-patron(patron: "ruido", color: c.tinta, opacidad: 34%, size: formato)
-    superbg.bg-vignette(color: c.tinta, intensidad: 26%, size: formato)
+    superbg.bg-pattern(pattern: "noise", color: c.tinta, opacity: 34%, size: formato)
+    superbg.bg-vignette(color: c.tinta, intensity: 26%, size: formato)
 
     // ── Moldura tallada: surcos con sombra y luz ──
     let marco(d, grosor, sombra, luz) = {

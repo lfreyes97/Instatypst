@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/malla.typ — variant: "malla"
+//  presets/inscription/variants/mesh.typ — variant: "mesh"
 //
 //    malla    retícula suiza de módulos casi cuadrados con una sola celda de
 //             color que lleva el autor; la cita grande en bandera izquierda

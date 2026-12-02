@@ -43,33 +43,33 @@
 //   n        cuántas tazas
 //   gotas    gotas por taza
 //   radio    auto = de taza (≈ 9–15 % del lado menor) · número en px
-#let _cafe(w, h, n, gotas, color, intensidad, semilla, radio: auto) = {
-  let k = calc.clamp(intensidad, 0, 1.5)
-  let oscuro = color.darken(35%).to-hex()
-  let claro = color.to-hex()
+#let _cafe(w, h, n, drops, color, intensity, seed, radius: auto) = {
+  let k = calc.clamp(intensity, 0, 1.5)
+  let dark = color.darken(35%).to-hex()
+  let light = color.to-hex()
   let defs = (
     "<radialGradient id='cafe-g'>",
-    "<stop offset='0' stop-color='" + claro + "' stop-opacity='" + str(0.07 * k) + "'/>",
-    "<stop offset='0.72' stop-color='" + claro + "' stop-opacity='" + str(0.1 * k) + "'/>",
-    "<stop offset='0.9' stop-color='" + claro + "' stop-opacity='" + str(0.22 * k) + "'/>",
-    "<stop offset='0.975' stop-color='" + oscuro + "' stop-opacity='" + str(0.6 * k) + "'/>",
-    "<stop offset='1' stop-color='" + oscuro + "' stop-opacity='" + str(0.75 * k) + "'/></radialGradient>",
+    "<stop offset='0' stop-color='" + light + "' stop-opacity='" + str(0.07 * k) + "'/>",
+    "<stop offset='0.72' stop-color='" + light + "' stop-opacity='" + str(0.1 * k) + "'/>",
+    "<stop offset='0.9' stop-color='" + light + "' stop-opacity='" + str(0.22 * k) + "'/>",
+    "<stop offset='0.975' stop-color='" + dark + "' stop-opacity='" + str(0.6 * k) + "'/>",
+    "<stop offset='1' stop-color='" + dark + "' stop-opacity='" + str(0.75 * k) + "'/></radialGradient>",
   )
   let cuerpo = ()
-  let lado = calc.min(w, h)
-  let r = _secuencia(n * 10 + n * gotas * 3, semilla * 13 + 5)
+  let side = calc.min(w, h)
+  let r = _secuencia(n * 10 + n * drops * 3, seed * 13 + 5)
   let at(i) = r.at(i)
   for i in range(n) {
     let b = i * 10
     let cx = (0.08 + 0.84 * at(b)) * w
     let cy = (0.08 + 0.84 * at(b + 1)) * h
-    let R = if radio == auto { lado * (0.09 + 0.06 * at(b + 2)) } else { radio * (0.85 + 0.3 * at(b + 2)) }
+    let R = if radius == auto { side * (0.09 + 0.06 * at(b + 2)) } else { radius * (0.85 + 0.3 * at(b + 2)) }
     let ang = 360 * at(b + 3)
     let id = str(i)
     let caja(m) = "x='" + str(cx - m) + "' y='" + str(cy - m) + "' width='" + str(2 * m) + "' height='" + str(2 * m) + "'"
     // borde irregular: el aro se deforma con ruido
     defs.push("<filter id='cafe-d" + id + "' filterUnits='userSpaceOnUse' " + caja(R * 1.9) + ">")
-    defs.push("<feTurbulence type='fractalNoise' baseFrequency='" + str(1.1 / R) + "' numOctaves='4' seed='" + str(semilla + 31 * i) + "'/>")
+    defs.push("<feTurbulence type='fractalNoise' baseFrequency='" + str(1.1 / R) + "' numOctaves='4' seed='" + str(seed + 31 * i) + "'/>")
     defs.push("<feDisplacementMap in='SourceGraphic' scale='" + str(R * 0.07) + "' xChannelSelector='R' yChannelSelector='G'/>")
     defs.push("<feGaussianBlur stdDeviation='0.7'/></filter>")
     // un lado más cargado: máscara con degradé en un ángulo al azar
@@ -88,17 +88,17 @@
       defs.push("<linearGradient id='cafe-p" + id + "' gradientTransform='rotate(" + str(360 * at(b + 7)) + " 0.5 0.5)'>")
       defs.push("<stop offset='0' stop-color='#fff' stop-opacity='1'/><stop offset='0.4' stop-color='#fff' stop-opacity='0.7'/><stop offset='0.62' stop-color='#fff' stop-opacity='0'/></linearGradient>")
       defs.push("<mask id='cafe-pm" + id + "' maskUnits='userSpaceOnUse' " + caja2(R * 1.4) + "><rect " + caja2(R * 1.4) + " fill='url(#cafe-p" + id + ")'/></mask>")
-      cuerpo.push("<g mask='url(#cafe-pm" + id + ")'><g filter='url(#cafe-d" + id + ")'><rect " + caja2(R * 1.4) + " fill='none'/><circle cx='" + str(x2) + "' cy='" + str(y2) + "' r='" + str(R * 0.98) + "' fill='none' stroke='" + oscuro + "' stroke-opacity='" + str(0.45 * k) + "' stroke-width='" + str(calc.max(1.5, R * 0.018)) + "'/></g></g>")
+      cuerpo.push("<g mask='url(#cafe-pm" + id + ")'><g filter='url(#cafe-d" + id + ")'><rect " + caja2(R * 1.4) + " fill='none'/><circle cx='" + str(x2) + "' cy='" + str(y2) + "' r='" + str(R * 0.98) + "' fill='none' stroke='" + dark + "' stroke-opacity='" + str(0.45 * k) + "' stroke-width='" + str(calc.max(1.5, R * 0.018)) + "'/></g></g>")
     }
 
     // gotas: chicas, cerca del aro, del mismo café
-    for j in range(gotas) {
-      let g = n * 10 + (i * gotas + j) * 3
+    for j in range(drops) {
+      let g = n * 10 + (i * drops + j) * 3
       let a = 2 * calc.pi * at(g)
       let d = R * (1.08 + 0.7 * at(g + 1))
       let rg = calc.max(4, R * (0.04 + 0.1 * calc.pow(at(g + 2), 2)))
       let (gx, gy) = (cx + d * calc.cos(a * 1rad), cy + d * calc.sin(a * 1rad))
-      defs.push("<filter id='cafe-gd" + id + "-" + str(j) + "' x='-50%' y='-50%' width='200%' height='200%'><feTurbulence type='fractalNoise' baseFrequency='" + str(1.2 / rg) + "' numOctaves='2' seed='" + str(semilla + 7 * j + 101 * i) + "'/><feDisplacementMap in='SourceGraphic' scale='" + str(rg * 0.5) + "' xChannelSelector='R' yChannelSelector='G'/></filter>")
+      defs.push("<filter id='cafe-gd" + id + "-" + str(j) + "' x='-50%' y='-50%' width='200%' height='200%'><feTurbulence type='fractalNoise' baseFrequency='" + str(1.2 / rg) + "' numOctaves='2' seed='" + str(seed + 7 * j + 101 * i) + "'/><feDisplacementMap in='SourceGraphic' scale='" + str(rg * 0.5) + "' xChannelSelector='R' yChannelSelector='G'/></filter>")
       cuerpo.push("<g filter='url(#cafe-gd" + id + "-" + str(j) + ")'><rect x='" + str(gx - 2 * rg) + "' y='" + str(gy - 2 * rg) + "' width='" + str(4 * rg) + "' height='" + str(4 * rg) + "' fill='none'/><circle cx='" + str(gx) + "' cy='" + str(gy) + "' r='" + str(rg) + "' fill='url(#cafe-g)'/></g>")
     }
   }
@@ -107,10 +107,10 @@
 
 // Manchas de café sueltas, como capa: van sobre cualquier fondo (o encima
 // del texto, si la taza se apoyó después de imprimir).
-#let bg-cafe(tazas: 2, gotas: 3, color: rgb("#8a5a2b"), intensidad: 1, radio: auto, semilla: 3, size: sizes.instagram) = {
+#let bg-coffee(cups: 2, drops: 3, color: rgb("#8a5a2b"), intensity: 1, radius: auto, seed: 3, size: sizes.instagram) = {
   let size = _check-size(size)
   let (w, h) = (size.at(0), size.at(1))
-  let (defs, cuerpo) = _cafe(w, h, tazas, gotas, color, intensidad, semilla, radio: radio)
+  let (defs, cuerpo) = _cafe(w, h, cups, drops, color, intensity, seed, radius: radius)
   let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + str(w) + " " + str(h) + "'><defs>" + defs + "</defs>" + cuerpo + "</svg>"
   place(image(bytes(svg.replace("−", "-")), format: "svg", width: 100%, height: 100%))
 }
@@ -122,15 +122,15 @@
 //   "C" dos salpicaduras claras          · "D" salpicadura doble
 // Cada capa lleva su opacidad, como en el paquete LaTeX: donde se
 // enciman, el café se oscurece.
-#let manchas-cafe = ("A", "B", "C", "D")
+#let coffee-stains = ("A", "B", "C", "D")
 
 // Recolorea por luminancia: lo claro de la mancha va hacia
 // tinte.lighten, lo oscuro hacia tinte.darken. Así D (naranja y rojo en
 // el original) queda en la misma familia que las demás.
-#let _tenir(hexa, tinte) = {
+#let _tenir(hexa, tint) = {
   let (r, g, b) = rgb(hexa).components().slice(0, 3).map(v => v / 100%)
   let x = (0.2126 * r + 0.7152 * g + 0.0722 * b - 0.45) * 2
-  (if x > 0 { tinte.lighten(calc.min(x, 1) * 50%) } else { tinte.darken(calc.min(-x, 1) * 75%) }).to-hex()
+  (if x > 0 { tint.lighten(calc.min(x, 1) * 50%) } else { tint.darken(calc.min(-x, 1) * 75%) }).to-hex()
 }
 
 // La mancha como contenido, para ponerla donde sea (place, box…).
@@ -139,48 +139,48 @@
 //   tinte     auto = café (#8a5a2b) · un color · none = colores originales
 //   opacidad  de cada capa (el paquete LaTeX usa 50 %)
 //   giro      ángulo; espejar: true la da vuelta (otra mancha "nueva")
-#let mancha-cafe(cual: "A", ancho: 400pt, tinte: auto, opacidad: 50%, giro: 0deg, espejar: false) = {
-  assert(cual in manchas-cafe, message: "mancha-cafe: `cual` debe ser uno de " + manchas-cafe.join(", ") + ", no " + repr(cual))
-  let svg = read("assets/cafe/" + cual + ".svg")
-  if tinte != none {
-    let t = if tinte == auto { rgb("#8a5a2b") } else { tinte }
+#let coffee-stain(which: "A", width: 400pt, tint: auto, opacity: 50%, rotation: 0deg, mirror: false) = {
+  assert(which in coffee-stains, message: "mancha-cafe: `cual` debe ser uno de " + coffee-stains.join(", ") + ", no " + repr(which))
+  let svg = read("assets/cafe/" + which + ".svg")
+  if tint != none {
+    let t = if tint == auto { rgb("#8a5a2b") } else { tint }
     svg = svg.replace(regex("fill='(#[0-9a-f]{6})'"), m => "fill='" + _tenir(m.captures.at(0), t) + "'")
   }
-  svg = svg.replace("<path ", "<path fill-opacity='" + str(opacidad / 100%) + "' ")
-  let img = image(bytes(svg), format: "svg", width: ancho)
-  let img = if espejar { scale(x: -100%, img) } else { img }
-  if giro == 0deg { img } else { rotate(giro, reflow: false, img) }
+  svg = svg.replace("<path ", "<path fill-opacity='" + str(opacity / 100%) + "' ")
+  let img = image(bytes(svg), format: "svg", width: width)
+  let img = if mirror { scale(x: -100%, img) } else { img }
+  if rotation == 0deg { img } else { rotate(rotation, reflow: false, img) }
 }
 
 // Capa: la mancha puesta en la página. x, y = dónde cae su centro, como
 // fracción del formato (0–1; fuera de ese rango se sale por el borde);
 // ancho, fracción del ancho del formato.
-#let bg-mancha-cafe(cual: "A", x: 0.7, y: 0.25, ancho: 0.45, tinte: auto, opacidad: 50%, giro: 0deg, espejar: false, size: sizes.instagram) = {
+#let bg-coffee-stain(which: "A", x: 0.7, y: 0.25, width: 0.45, tint: auto, opacity: 50%, rotation: 0deg, mirror: false, size: sizes.instagram) = {
   let size = _check-size(size)
   let (w, h) = (size.at(0) * 1pt, size.at(1) * 1pt)
   place(center + horizon, dx: (x - 0.5) * w, dy: (y - 0.5) * h,
-    mancha-cafe(cual: cual, ancho: ancho * w, tinte: tinte, opacidad: opacidad, giro: giro, espejar: espejar))
+    coffee-stain(which: which, width: width * w, tint: tint, opacity: opacity, rotation: rotation, mirror: mirror))
 }
 
-#let bg-papel(
+#let bg-paper(
   color: rgb("#efe4c8"),
-  mancha: rgb("#8a6a3a"),
-  manchas: 55%,
-  fibras: 30%,
-  grano: 35%,
-  oxido: 9,
-  bordes: 40%,
-  escaneo: false,
-  lomo: "izquierda",
-  cafe: 0,
-  color-cafe: rgb("#8a5a2b"),
-  semilla: 11,
+  stain: rgb("#8a6a3a"),
+  stains: 55%,
+  fibers: 30%,
+  grain: 35%,
+  rust: 9,
+  edges: 40%,
+  scan: false,
+  spine: "izquierda",
+  coffee: 0,
+  coffee-color: rgb("#8a5a2b"),
+  seed: 11,
   size: sizes.instagram,
 ) = {
   let size = _check-size(size)
   let (w, h) = (size.at(0), size.at(1))
-  let s = str(semilla)
-  let (cafe-defs, cafe-cuerpo) = if cafe > 0 { _cafe(w, h, cafe, 3, color-cafe, 1, semilla) } else { ("", "") }
+  let s = str(seed)
+  let (cafe-defs, cafe-cuerpo) = if coffee > 0 { _cafe(w, h, coffee, 3, coffee-color, 1, seed) } else { ("", "") }
   let rect-todo(extra) = "<rect x='0' y='0' width='" + str(w) + "' height='" + str(h) + "' " + extra + "/>"
   let caja-filtro = "x='0' y='0' width='" + str(w) + "' height='" + str(h) + "' filterUnits='userSpaceOnUse'"
 
@@ -188,23 +188,23 @@
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + str(w) + " " + str(h) + "'><defs>",
     // manchas de humedad: nubes grandes y lavadas
     "<filter id='manchas' " + caja-filtro + "><feTurbulence type='fractalNoise' baseFrequency='0.0035' numOctaves='4' seed='" + s + "'/>",
-    "<feColorMatrix type='matrix' values='" + _matriz-alfa(mancha, 2.6, -1.05) + "'/></filter>",
+    "<feColorMatrix type='matrix' values='" + _matriz-alfa(stain, 2.6, -1.05) + "'/></filter>",
     // fibras: ruido estirado en horizontal
     // (cortas y apenas inclinadas: con baseFrequency muy dispar salen
     //  rayas parejas de metal cepillado)
-    "<filter id='fibras' " + caja-filtro + "><feTurbulence type='fractalNoise' baseFrequency='0.035 0.16' numOctaves='3' seed='" + str(semilla + 3) + "'/>",
-    "<feColorMatrix type='matrix' values='" + _matriz-alfa(mancha, 3.4, -1.75) + "'/></filter>",
+    "<filter id='fibras' " + caja-filtro + "><feTurbulence type='fractalNoise' baseFrequency='0.035 0.16' numOctaves='3' seed='" + str(seed + 3) + "'/>",
+    "<feColorMatrix type='matrix' values='" + _matriz-alfa(stain, 3.4, -1.75) + "'/></filter>",
     // grano fino
-    "<filter id='grano' " + caja-filtro + "><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='" + str(semilla + 5) + "'/>",
-    "<feColorMatrix type='matrix' values='" + _matriz-alfa(mancha.darken(25%), 5, -2.2) + "'/></filter>",
+    "<filter id='grano' " + caja-filtro + "><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='" + str(seed + 5) + "'/>",
+    "<feColorMatrix type='matrix' values='" + _matriz-alfa(stain.darken(25%), 5, -2.2) + "'/></filter>",
     "<filter id='difuso'><feGaussianBlur stdDeviation='3'/></filter>",
     // bordes tostados
     "<radialGradient id='borde' cx='50%' cy='48%' r='72%'>",
-    "<stop offset='60%' stop-color='" + mancha.to-hex() + "' stop-opacity='0'/>",
-    "<stop offset='100%' stop-color='" + mancha.to-hex() + "' stop-opacity='1'/></radialGradient>",
+    "<stop offset='60%' stop-color='" + stain.to-hex() + "' stop-opacity='0'/>",
+    "<stop offset='100%' stop-color='" + stain.to-hex() + "' stop-opacity='1'/></radialGradient>",
   )
-  if escaneo {
-    let (x1, y1, x2, y2) = if lomo == "izquierda" { (0, 0, 1, 0) } else if lomo == "derecha" { (1, 0, 0, 0) } else if lomo == "arriba" { (0, 0, 0, 1) } else { (0, 1, 0, 0) }
+  if scan {
+    let (x1, y1, x2, y2) = if spine == "izquierda" { (0, 0, 1, 0) } else if spine == "derecha" { (1, 0, 0, 0) } else if spine == "arriba" { (0, 0, 0, 1) } else { (0, 1, 0, 0) }
     partes.push("<linearGradient id='lomo' x1='" + str(x1) + "' y1='" + str(y1) + "' x2='" + str(x2) + "' y2='" + str(y2) + "'>")
     partes.push("<stop offset='0' stop-color='#000' stop-opacity='0.55'/><stop offset='0.035' stop-color='#000' stop-opacity='0.22'/>")
     partes.push("<stop offset='0.11' stop-color='#000' stop-opacity='0.05'/><stop offset='0.2' stop-color='#000' stop-opacity='0'/></linearGradient>")
@@ -213,25 +213,25 @@
   partes.push("</defs>")
 
   partes.push(rect-todo("fill='" + color.to-hex() + "'"))
-  partes.push(rect-todo("filter='url(#manchas)' opacity='" + str(manchas / 100%) + "'"))
-  partes.push(rect-todo("filter='url(#fibras)' opacity='" + str(fibras / 100%) + "'"))
-  partes.push(rect-todo("filter='url(#grano)' opacity='" + str(grano / 100%) + "'"))
+  partes.push(rect-todo("filter='url(#manchas)' opacity='" + str(stains / 100%) + "'"))
+  partes.push(rect-todo("filter='url(#fibras)' opacity='" + str(fibers / 100%) + "'"))
+  partes.push(rect-todo("filter='url(#grano)' opacity='" + str(grain / 100%) + "'"))
 
   // óxido: puntos chicos de color tabaco, más densos hacia los bordes
-  let r = _secuencia(oxido * 3, semilla * 7 + 1)
-  for i in range(oxido) {
+  let r = _secuencia(rust * 3, seed * 7 + 1)
+  for i in range(rust) {
     let (u, v, t) = (r.at(3 * i), r.at(3 * i + 1), r.at(3 * i + 2))
     // empuja los puntos hacia afuera: u -> u³ simétrico
     let afuera(x) = 0.5 + calc.pow(2 * x - 1, 3) / 2 * 0.9 + (2 * x - 1) * 0.05
     let (cx, cy) = (afuera(u) * w, afuera(v) * h)
     let rr = 2.5 + 9 * t
-    partes.push("<circle cx='" + str(cx) + "' cy='" + str(cy) + "' r='" + str(rr) + "' fill='" + mancha.to-hex() + "' opacity='" + str(0.18 + 0.25 * t) + "' filter='url(#difuso)'/>")
-    partes.push("<ellipse cx='" + str(cx + rr * 0.3) + "' cy='" + str(cy - rr * 0.15) + "' rx='" + str(rr * 0.45) + "' ry='" + str(rr * 0.3) + "' fill='" + mancha.darken(20%).to-hex() + "' opacity='" + str(0.2 + 0.2 * t) + "'/>")
+    partes.push("<circle cx='" + str(cx) + "' cy='" + str(cy) + "' r='" + str(rr) + "' fill='" + stain.to-hex() + "' opacity='" + str(0.18 + 0.25 * t) + "' filter='url(#difuso)'/>")
+    partes.push("<ellipse cx='" + str(cx + rr * 0.3) + "' cy='" + str(cy - rr * 0.15) + "' rx='" + str(rr * 0.45) + "' ry='" + str(rr * 0.3) + "' fill='" + stain.darken(20%).to-hex() + "' opacity='" + str(0.2 + 0.2 * t) + "'/>")
   }
 
   partes.push(cafe-cuerpo)
-  partes.push(rect-todo("fill='url(#borde)' opacity='" + str(bordes / 100%) + "'"))
-  if escaneo {
+  partes.push(rect-todo("fill='url(#borde)' opacity='" + str(edges / 100%) + "'"))
+  if scan {
     // el escáner aplana y agrisa un poco; la sombra del lomo, en un borde
     partes.push(rect-todo("fill='#6b6b6b' opacity='0.06'"))
     partes.push(rect-todo("fill='url(#lomo)'"))
@@ -246,24 +246,24 @@
 // puntitos sueltos. `intensidad` 0–1, como `desgaste:` de las
 // capitulares; `escala` agranda los huecos (1 = pensado para texto de
 // 80–200pt). El mosaico es "stitch", así que no se ven las costuras.
-#let tinta-gastada(tinta, intensidad: 0.5, escala: 1, semilla: 23, lado: 480) = {
-  let k = calc.clamp(intensidad, 0, 1)
-  let t = str(lado)
+#let worn-ink(tinta, intensity: 0.5, scale: 1, seed: 23, side: 480) = {
+  let k = calc.clamp(intensity, 0, 1)
+  let t = str(side)
   let (r, g, b) = _rgb01(tinta)
   let umbral(ganancia, a) = "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  " + str(-ganancia) + " 0 0 0 " + str(a)
   let svg = (
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + t + " " + t + "'>",
     "<filter id='g' filterUnits='userSpaceOnUse' x='0' y='0' width='" + t + "' height='" + t + "'>",
     // manchones (umbral más alto con menos intensidad = menos huecos)
-    "<feTurbulence type='fractalNoise' baseFrequency='" + str(0.09 / escala) + "' numOctaves='3' seed='" + str(semilla) + "' stitchTiles='stitch' result='n1'/>",
+    "<feTurbulence type='fractalNoise' baseFrequency='" + str(0.09 / scale) + "' numOctaves='3' seed='" + str(seed) + "' stitchTiles='stitch' result='n1'/>",
     "<feColorMatrix in='n1' type='matrix' values='" + umbral(14, 9.3 + (1 - k) * 4.3) + "' result='m1'/>",
     // puntitos
-    "<feTurbulence type='fractalNoise' baseFrequency='" + str(0.55 / escala) + "' numOctaves='1' seed='" + str(semilla + 9) + "' stitchTiles='stitch' result='n2'/>",
+    "<feTurbulence type='fractalNoise' baseFrequency='" + str(0.55 / scale) + "' numOctaves='1' seed='" + str(seed + 9) + "' stitchTiles='stitch' result='n2'/>",
     "<feColorMatrix in='n2' type='matrix' values='" + umbral(18, 12.4 + (1 - k) * 4) + "' result='m2'/>",
     "<feComposite in='m1' in2='m2' operator='in' result='m'/>",
     "<feFlood flood-color='" + tinta.to-hex() + "'/>",
     "<feComposite in2='m' operator='in'/></filter>",
     "<rect x='0' y='0' width='" + t + "' height='" + t + "' filter='url(#g)'/></svg>",
   ).join("").replace("−", "-")
-  tiling(size: (lado * 1pt, lado * 1pt), image(bytes(svg), format: "svg", width: lado * 1pt, height: lado * 1pt))
+  tiling(size: (side * 1pt, side * 1pt), image(bytes(svg), format: "svg", width: side * 1pt, height: side * 1pt))
 }

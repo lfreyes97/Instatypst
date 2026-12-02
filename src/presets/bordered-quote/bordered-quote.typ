@@ -17,7 +17,7 @@
 //            "arriba-abajo" · "izquierda" · "derecha" · "lateral" · "columna" ·
 //            "ninguna". PENDIENTE: el recurso `border` no existe; es una opción
 //            del preset con los valores de v1.
-//    chain   el marco de la orla (v1 `cadena`): una clave de `fleurones.cadenas`.
+//    chain   el marco de la orla (v1 `cadena`): una clave de `fleurones.chains`.
 //            Opción del preset mientras el recurso no exista (decisiones).
 //
 //  Escala: las medidas son las de v1, en px del lienzo (no k ni u).
@@ -61,7 +61,7 @@
           align(center)[
             #text(font: fellsc, size: 30pt, tracking: 0.3em, fill: c.accent)[#headline]
             #v(18pt)
-            #fl.divisor(w * 0.42, 22pt, c.orn, c.fil)
+            #fl.divider(w * 0.42, 22pt, c.orn, c.fil)
           ]
         } else { [] },
         v(1fr),
@@ -90,8 +90,8 @@
   brand: none,
   fonts: auto,
   size: auto,
-  border: "completa",
-  chain: "ojivas",
+  border: "full",
+  chain: "ogees",
   ..elements,
 ) = scaffold(
   body,
@@ -100,13 +100,13 @@
   accent: accent,
   brand: brand,
   fonts: fonts,
-  default-theme: borders.themes.vino,
+  default-theme: borders.themes.wine,
   default-fonts: none,
   extra-roles: ("deep",),
   known: ("quote", "headline", "author", "work", "brand"),
   fn: "bordered-quote",
   elements: elements,
-  rules: ctx => _rules(ctx, borders.base-of(theme, "vino"), size, border, chain),
+  rules: ctx => _rules(ctx, borders.base-of(theme, "wine"), size, border, chain),
 )
 
 // El preset y su frame: una línea, sin firma propia. El formato

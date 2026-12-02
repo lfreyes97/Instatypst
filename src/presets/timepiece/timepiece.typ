@@ -69,8 +69,8 @@
 #import "/src/core/parts.typ": read-parts
 #import "/src/modules/color/palettes/contrast.typ": contrast
 #import "/src/modules/superbg/lib.typ": superbg
-#import "/src/modules/topography/topography.typ" as curvas
-#import "/src/modules/grid/grid.typ": reticula
+#import "/src/modules/topography/topography.typ" as topography
+#import "/src/modules/grid/grid.typ": layout-grid
 #import "/src/modules/typography/typography.typ": glitcher
 #import "/src/modules/i18n/i18n.typ" as i18n
 #import "/src/modules/clock/clock.typ" as clock-lib
@@ -143,15 +143,15 @@
 
   if variant == "month" {
     // el grano de papel: recurso que aún no existe, se dibuja siempre
-    place(top + left, superbg(((tipo: "ruido", color: rgb("#5a4a30"), opacidad: 5%),), size: size))
+    place(top + left, superbg(((kind: "noise", color: rgb("#5a4a30"), opacity: 5%),), size: size))
     let block = _calendar(ctx, props-of("calendar"), k, year-scale: 0.4)
     place(if landscape { right + horizon } else { center + horizon }, dx: if landscape { -L(margin) } else { 0pt }, block)
   } else if variant == "month-verse" {
     // curvas de nivel y viñeta; semilla de WallTypst: seed·7 + índice de capa (1) = 8
-    let field = (curvas.campo)("topo", diapositivas: 1, formato: size, semilla: 8, color: rgb("#a7b89c"),
-      grosor: L(1), opacidad: 12%, sep: 26 * k / 1pt, cumbres: 3)
-    place(top + left, (curvas.ventana)(field, 0))
-    place(top + left, superbg(((tipo: "vignette", color: black, intensidad: 45%),), size: size))
+    let field = (topography.field)("topo", slides: 1, artboard: size, seed: 8, color: rgb("#a7b89c"),
+      thickness: L(1), opacity: 12%, spacing: 26 * k / 1pt, peaks: 3)
+    place(top + left, (topography.window)(field, 0))
+    place(top + left, superbg(((kind: "vignette", color: black, intensity: 45%),), size: size))
 
     let col = if ultra { 0.74 } else if landscape { 0.69 } else { 0.14 }
     let dy = if landscape { 100 } else { 160 }
@@ -173,13 +173,13 @@
     }
   } else if variant == "digital" {
     place(top + left, superbg((
-      (tipo: "gradiente", estilo: "linear", from: rgb("#1a1d22"), to: rgb("#0d0e10"), angulo: 90deg),
-      (tipo: "ruido", color: white, opacidad: 5%),
+      (kind: "gradient", style: "linear", from: rgb("#1a1d22"), to: rgb("#0d0e10"), angle: 90deg),
+      (kind: "noise", color: white, opacity: 5%),
     ), size: size))
     let block = _clock(ctx, props-of("clock"), k, "digital")
     place(bottom + right, dx: -L(100), dy: -L(110), block)
   } else if variant == "analog" {
-    place(top + left, superbg(((tipo: "ruido", color: black, opacidad: 4%),), size: size))
+    place(top + left, superbg(((kind: "noise", color: black, opacity: 4%),), size: size))
     let block = _clock(ctx, props-of("clock"), k, "analog", size: 540, date-step: 5, date-min: 20, date-weight: 500,
       date-tracking: 0.2, date-color: ctx.tm.quiet, gap: 40, font: "Instrument Sans", date-font: "Instrument Sans", align-to: center)
     let fx = if ultra { 0.76 } else if landscape { 0.72 } else { 0.5 }
@@ -192,13 +192,13 @@
     let ku = k / 1pt
     let asp = aspect(width, height)
     let sky = _sky(props-of("clock"))
-    let cell = reticula(width / 1pt, height / 1pt, ku, (
-      columns: pick((apaisado: 12, ultra: 16, vertical: 6), asp), rows: pick((apaisado: 10, vertical: 14), asp),
-      gutter: 24, margin: pick((apaisado: 90, vertical: 60), asp), safe: "escritorio"))
+    let cell = layout-grid(width / 1pt, height / 1pt, ku, (
+      columns: pick((landscape: 12, ultrawide: 16, vertical: 6), asp), rows: pick((landscape: 10, vertical: 14), asp),
+      gutter: 24, margin: pick((landscape: 90, vertical: 60), asp), safe: "desktop"))
     // cielo: gradiente alto → bajo, astro, el suelo (velo del 35 %) y el horizonte (filete al 40 %)
-    place(top + left, superbg(((tipo: "gradiente", from: ctx.tm.paper, to: ctx.tm.low, angulo: 90deg),), size: size))
+    place(top + left, superbg(((kind: "gradient", from: ctx.tm.paper, to: ctx.tm.low, angle: 90deg),), size: size))
     let r = L(70)
-    place(top + left, dx: pick((apaisado: 0.9, ultra: 0.88, vertical: 0.8), asp) * width - r, dy: sky.height * height - r,
+    place(top + left, dx: pick((landscape: 0.9, ultrawide: 0.88, vertical: 0.8), asp) * width - r, dy: sky.height * height - r,
       circle(radius: r, fill: ctx.tm.sun))
     place(top + left, dy: 0.78 * height, rect(width: L(9999), height: L(9999), fill: ctx.tm.paper.transparentize(65%)))
     place(top + left, line(start: (0pt, 0.78 * height), end: (width, 0.78 * height),
@@ -207,22 +207,22 @@
     let v = part("verse")
     if v != none {
       let work = part("work")
-      let c = cell(pick((apaisado: (col: 3, span: 7, row: 1, rows: 5), ultra: (col: 5, span: 8, row: 1, rows: 5),
+      let c = cell(pick((landscape: (col: 3, span: 7, row: 1, rows: 5), ultrawide: (col: 5, span: 8, row: 1, rows: 5),
         vertical: (col: 1, span: 6, row: 3, rows: 6)), asp))
       in-cell(c, "center", verse-block(ctx, v.body, if work == none { none } else { work.body }, k, width: c.w / ku, height: c.h / ku,
         margin-x: 0, margin-y: 0, size: 62, min-size: 32, weight: 500, style: "italic", leading: 0.3, font: "Cormorant Garamond",
         ref-font: "Hanken Grotesk", ref-tracking: 0.16, ref-step: 3.6, ref-min: 18, ref-color: ctx.tm.ink, gap: 34, align-to: center))
     }
-    let c = cell(pick((apaisado: (col: 5, span: 4, row: 9, rows: 1), ultra: (col: 7, span: 4, row: 9, rows: 1),
+    let c = cell(pick((landscape: (col: 5, span: 4, row: 9, rows: 1), ultrawide: (col: 7, span: 4, row: 9, rows: 1),
       vertical: (col: 2, span: 4, row: 12, rows: 1)), asp))
     in-cell(c, "top", _clock(ctx, props-of("clock"), k, "digital", size: 40, weight: 300, tracking: 0.1, date-step: 1.6, date-min: 16,
       date-weight: 400, date-tracking: 0.2, date-color: ctx.tm.ink, gap: 8, font: "Hanken Grotesk", date-font: "Hanken Grotesk", align-to: center))
   } else if variant == "lords-day" {
     let ku = k / 1pt
     let asp = aspect(width, height)
-    let cell = reticula(width / 1pt, height / 1pt, ku, (
-      columns: pick((apaisado: 12, ultra: 16, vertical: 6), asp), rows: pick((apaisado: 10, vertical: 14), asp),
-      gutter: 24, margin: pick((apaisado: 80, vertical: 56), asp), safe: "escritorio"))
+    let cell = layout-grid(width / 1pt, height / 1pt, ku, (
+      columns: pick((landscape: 12, ultrawide: 16, vertical: 6), asp), rows: pick((landscape: 10, vertical: 14), asp),
+      gutter: 24, margin: pick((landscape: 80, vertical: 56), asp), safe: "desktop"))
     let props = props-of("clock")
     let sunday = _is-sunday(props)
 
@@ -234,7 +234,7 @@
       place(top + left, dx: L(24), dy: c.h * 1pt / 2 - measure(t).height / 2, t)
     }))
 
-    let c = cell(pick((apaisado: (col: 3, span: 10, row: 5, rows: 1), ultra: (col: 5, span: 12, row: 5, rows: 1),
+    let c = cell(pick((landscape: (col: 3, span: 10, row: 5, rows: 1), ultrawide: (col: 5, span: 12, row: 5, rows: 1),
       vertical: (col: 1, span: 6, row: 5, rows: 1)), asp))
     in-cell(c, "top-left", _clock(ctx, props, k, "digital", show-time: false, size: 200, date-font: "Hanken Grotesk", date-weight: 600,
       date-step: 4.2, date-min: 20, date-tracking: 0.22, date-color: ctx.tm.accent, gap: 24, align-to: left))
@@ -242,7 +242,7 @@
     let v = part("verse")
     if v != none {
       let work = part("work")
-      let c = cell(pick((apaisado: (col: 3, span: 8, row: 6, rows: 5), ultra: (col: 5, span: 9, row: 6, rows: 5),
+      let c = cell(pick((landscape: (col: 3, span: 8, row: 6, rows: 5), ultrawide: (col: 5, span: 9, row: 6, rows: 5),
         vertical: (col: 1, span: 6, row: 6, rows: 8)), asp))
       in-cell(c, "top-left", verse-block(ctx, v.body, if work == none { none } else { work.body }, k, width: c.w / ku, height: c.h / ku,
         margin-x: 0, margin-y: 0, size: 58, min-size: 30, leading: 0.28, font: "DM Serif Display", ref-font: "Hanken Grotesk",
@@ -258,21 +258,21 @@
         top-edge: "bounds", bottom-edge: "bounds", time)
       context {
         let s0 = L(900)
-        let target = pick((apaisado: 1.0, ultra: 0.8, vertical: 1.04), asp) * width
+        let target = pick((landscape: 1.0, ultrawide: 0.8, vertical: 1.04), asp) * width
         let sz = calc.min(s0 * (target / measure(g(s0)).width), L(1500))
         let b = g(sz)
         let m = measure(b)
         place(top + left, dx: 0.5 * width - m.width / 2, dy: height - m.height + L(110), b)
       }
     }
-    place(top + left, superbg(((tipo: "ruido", color: white, opacidad: 4%),), size: size))
+    place(top + left, superbg(((kind: "noise", color: white, opacity: 4%),), size: size))
     place(top + right, dx: -L(90), dy: L(90), _clock(ctx, props, k, "digital", show-time: false, size: 200, date-font: "Hanken Grotesk",
       date-weight: 600, date-step: 4.4, date-min: 20, date-tracking: 0.2, date-color: ctx.tm.accent, gap: 24, align-to: right))
     let v = part("verse")
     if v != none {
       let work = part("work")
       place(top + right, dx: -L(90), dy: L(150), verse-block(ctx, v.body, if work == none { none } else { work.body }, k,
-        width: pick((apaisado: 760, vertical: 880), asp), height: pick((apaisado: 300, vertical: 560), asp), margin-x: 90, margin-y: 150,
+        width: pick((landscape: 760, vertical: 880), asp), height: pick((landscape: 300, vertical: 560), asp), margin-x: 90, margin-y: 150,
         size: 52, min-size: 28, leading: 0.26, font: "DM Serif Display", ref-font: "Hanken Grotesk", ref-weight: 600,
         ref-tracking: 0.16, ref-step: 3, ref-min: 18, ref-color: ctx.tm.accent, gap: 18, align-to: right))
     }

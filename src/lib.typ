@@ -18,8 +18,8 @@
 //  ya puesto.
 //  Elementos: los 26 de elements.typ (`quote` y `list` son los de Typst). `vs` y `ch`
 //  (versículo en superíndice, capítulo grande) son del preset `passage`.
-//  Recursos públicos (nombres de v1): `fleurones`, `superbg`, `curvas` (= `topography`),
-//  `palettes`, `pairings`, `capitular`, `capitular-ornamentada`, `inicial-ornamentada`.
+//  Recursos públicos (nombres de v1): `fleurones`, `superbg`, `topography`,
+//  `palettes`, `pairings`, `dropcap`, `ornate-dropcap`, `ornate-initial`.
 //
 //  lib es el único que conoce todos los presets: aquí está la tabla de nombres.
 //  Ningún archivo del paquete importa lib.
@@ -34,9 +34,7 @@
 #import "/src/modules/topography/topography.typ" as topography
 #import "/src/modules/color/palettes.typ": palettes
 #import "/src/modules/typography/typography.typ": pairings
-#import "/src/resources/dropcaps/dropcaps.typ": capitular, capitular-ornamentada, inicial-ornamentada
-// v1 llamaba `curvas` a lo que ahora es `topography`; el alias no rompe `curvas.campo`.
-#let curvas = topography
+#import "/src/resources/dropcaps/dropcaps.typ": dropcap, ornate-dropcap, ornate-initial
 #import "/src/plain/plain.typ": plain, preset as _plain
 #import "/src/presets/swiss/swiss.typ": swiss, preset as _swiss
 #import "/src/presets/inscription/extended.typ": inscription, preset as _inscription

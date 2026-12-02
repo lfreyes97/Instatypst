@@ -6,14 +6,14 @@
 //  única implementación del contraste: superbg declara esa dependencia.
 // ─────────────────────────────────────────────────────────────
 
-#import "/src/modules/color/palettes/contrast.typ": contrast
+#import "/src/modules/color/palettes/contrast.typ": contrast as _contrast
 
-#let contraste(a, b) = contrast(a, b)
+#let contrast(a, b) = _contrast(a, b)
 
-#let es-aa(a, b, nivel: "normal") = {
-  contraste(a, b) >= if nivel == "grande" { 3 } else { 4.5 }
+#let is-aa(a, b, level: "normal") = {
+  contrast(a, b) >= if level == "large" { 3 } else { 4.5 }
 }
 
-#let texto-sobre(fondo, claro: white, oscuro: rgb("#1c1917")) = {
-  if contraste(fondo, claro) >= contraste(fondo, oscuro) { claro } else { oscuro }
+#let text-on(background, light: white, dark: rgb("#1c1917")) = {
+  if contrast(background, light) >= contrast(background, dark) { light } else { dark }
 }

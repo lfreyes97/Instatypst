@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/portada.typ — variant: "portada"
+//  presets/inscription/variants/title-page.typ — variant: "title-page"
 //
 //    portada    portada de libro del XVII: orla de filete doble, cabecera
 //               de florones, primera palabra en versalitas rojas, pie de
@@ -45,7 +45,7 @@
       rect(width: W - 2 * m - 26pt * k, height: H - 2 * m - 26pt * k, stroke: 1.6pt * k + c.hondo))
 
     // ── Cabecera de florones entre filetes ──
-    place(top + left, dx: x0, dy: y-cab, fl.cabecera(ancho, c.acento, guarda: "palmetas", linea: c.tinta, alto: 34pt * k))
+    place(top + left, dx: x0, dy: y-cab, fl.headpiece(ancho, c.acento, band: "palmettes", rule: c.tinta, height: 34pt * k))
 
     // ── La cita: primera palabra en mayúsculas rojas; el resto, centrado;
     // debajo, filete — cruz — filete ──
@@ -54,7 +54,7 @@
       if resto != none {
         block(above: 0.5 * s, text(size: s, par(leading: 0.5em, resto)))
       }
-      block(above: 0.9 * s, fl.separador(5.5 * s, c.tinta, vineta: "cruz", alto: 0.5 * s, grosor: 1pt * k))
+      block(above: 0.9 * s, fl.separator(5.5 * s, c.tinta, ornament: "cross", height: 0.5 * s, thickness: 1pt * k))
     }))
     place(top + left, dx: x0, dy: y0, box(width: ancho, height: y1 - y0, align(horizon, context {
       componer(_cuerpo(quien, componer, 66pt * k, y1 - y0, 36pt * k))

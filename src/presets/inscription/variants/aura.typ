@@ -28,7 +28,7 @@
     _halo(W * 0.18, H * 0.16, L * 0.62, L * 0.52, c.hondo, 85%)
     _halo(W * 0.88, H * 0.86, L * 0.66, L * 0.56, c.bruma, 80%)
     _halo(W * 0.62, H * 0.56, L * 0.34, L * 0.26, c.acento, 16%)
-    superbg.bg-vignette(color: c.fondo, intensidad: 70%, size: formato)
+    superbg.bg-vignette(color: c.fondo, intensity: 70%, size: formato)
 
     // ── la cita, el filete y el pie ──
     let ancho = W - 2 * 150pt * k

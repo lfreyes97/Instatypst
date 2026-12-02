@@ -93,20 +93,20 @@
 #let color-roles = ("paper", "ink", "quiet", "accent", "guide")
 
 #let themes = (
-  suizo: (
+  swiss: (
     paper: rgb("#f3f0e9"),
     ink: rgb("#141414"),
     quiet: rgb("#5c5850"),
     accent: rgb("#c8102e"),
     guide: rgb("#d9d3c7"),
   ),
-  lamina: (
+  sheet: (
     paper: rgb("#f7f7f3"),
     ink: rgb("#14213d"),
     quiet: rgb("#454f63"),
     accent: rgb("#0f766e"),
   ),
-  noche: (
+  night: (
     paper: color-tokens.at("stone-850"),
     ink: color-tokens.at("amber-50"),
     accent: color-tokens.at("mandarina"),

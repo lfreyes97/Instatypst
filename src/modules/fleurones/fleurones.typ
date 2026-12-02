@@ -22,7 +22,7 @@
 // ─────────────────────────────────────────────────────────────
 
 // La nota que pide la licencia, tal cual.
-#let credito = "The Fell Types are digitally reproduced by Igino Marini. www.iginomarini.com"
+#let credit = "The Fell Types are digitally reproduced by Igino Marini. www.iginomarini.com"
 
 // Las dos familias de flores salen del registro de tipografía, no de un texto
 // fijo: así la dependencia de fleurones con typography es una arista del grafo.
@@ -30,8 +30,8 @@
 #let f1 = _font-tokens.at("im-fell-flowers-1").family
 #let f2 = _font-tokens.at("im-fell-flowers-2").family
 
-#let medidas = json("assets/fleurones.json")
-#let _met(f, c) = medidas.at(f).at(c)
+#let metrics = json("assets/fleurones.json")
+#let _met(f, c) = metrics.at(f).at(c)
 
 // Avance total y alto de tinta (ymin, ymax) de una secuencia de glifos.
 #let _medir(f, cs) = {
@@ -47,7 +47,7 @@
 #let gl(f, c, s, color) = text(font: f, size: s, fill: color, top-edge: "bounds", bottom-edge: "bounds")[#c]
 
 // Glifo (o secuencia) forzado a una caja exacta w × h.
-#let caja(f, cs, w, h, color) = {
+#let glyph-box(f, cs, w, h, color) = {
   let (adv, lo, hi) = _medir(f, cs)
   let s = h / ((hi - lo) / 1000)
   let wnat = s * adv / 1000
@@ -59,45 +59,45 @@
 
 // Banda continua: repite `cs` hasta cubrir exactamente `largo`. Con
 // `hueco`, deja ese aire entre motivo y motivo (y el largo sigue exacto).
-#let banda(f, cs, largo, alto, color, hueco: 0pt) = {
+#let glyph-band(f, cs, length, height, color, gap: 0pt) = {
   let (adv, lo, hi) = _medir(f, cs)
-  let u = alto * adv / (hi - lo)
-  let n = calc.max(1, int(calc.round((largo + hueco) / (u + hueco))))
-  let w = (largo - (n - 1) * hueco) / n
-  box(width: largo, height: alto, stack(dir: ltr, spacing: hueco, ..range(n).map(_ => caja(f, cs, w, alto, color))))
+  let u = height * adv / (hi - lo)
+  let n = calc.max(1, int(calc.round((length + gap) / (u + gap))))
+  let w = (length - (n - 1) * gap) / n
+  box(width: length, height: height, stack(dir: ltr, spacing: gap, ..range(n).map(_ => glyph-box(f, cs, w, height, color))))
 }
 
 // Malla a toda superficie (rejilla de módulos).
-#let diaper(f, cs, ancho, alto, modulo, color) = {
-  let filas = calc.max(1, int(calc.round(alto / modulo)))
-  let h = alto / filas
-  box(width: ancho, height: alto, clip: true, stack(dir: ttb, ..range(filas).map(_ => banda(f, cs, ancho, h, color))))
+#let diaper(f, cs, width, height, modulo, color) = {
+  let rows = calc.max(1, int(calc.round(height / modulo)))
+  let h = height / rows
+  box(width: width, height: height, clip: true, stack(dir: ttb, ..range(rows).map(_ => glyph-band(f, cs, width, h, color))))
 }
 
 // Marco de orla: bandas en los 4 lados + esquinas cuadradas.
-#let marco(ancho, alto, grosor, f, cs, fe, ce, color, hueco: 0pt) = box(width: ancho, height: alto, {
-  let lh = ancho - 2 * grosor
-  let lv = alto - 2 * grosor
-  let b(largo) = banda(f, cs, largo, grosor, color, hueco: hueco)
-  place(top + left, dx: grosor, b(lh))
-  place(bottom + left, dx: grosor, rotate(180deg, b(lh)))
-  place(top + left, dy: grosor, box(width: grosor, height: lv, place(center + horizon,
+#let glyph-frame(width, height, thickness, f, cs, fe, ce, color, gap: 0pt) = box(width: width, height: height, {
+  let lh = width - 2 * thickness
+  let lv = height - 2 * thickness
+  let b(length) = glyph-band(f, cs, length, thickness, color, gap: gap)
+  place(top + left, dx: thickness, b(lh))
+  place(bottom + left, dx: thickness, rotate(180deg, b(lh)))
+  place(top + left, dy: thickness, box(width: thickness, height: lv, place(center + horizon,
     rotate(-90deg, reflow: true, b(lv)))))
-  place(top + right, dy: grosor, box(width: grosor, height: lv, place(center + horizon,
+  place(top + right, dy: thickness, box(width: thickness, height: lv, place(center + horizon,
     rotate(90deg, reflow: true, b(lv)))))
   for (al, g) in ((top + left, 0deg), (top + right, 90deg), (bottom + right, 180deg), (bottom + left, 270deg)) {
-    place(al, rotate(g, caja(fe, ce, grosor, grosor, color)))
+    place(al, rotate(g, glyph-box(fe, ce, thickness, thickness, color)))
   }
 })
 
 // Rectángulo de filete doble (hierro en seco): `oscuro` afuera, `claro` adentro.
-#let filetes(w, h, oscuro, claro, sep: 2.2pt) = box(width: w, height: h, {
-  place(rect(width: w, height: h, stroke: 0.9pt + oscuro))
-  place(dx: sep, dy: sep, rect(width: w - 2 * sep, height: h - 2 * sep, stroke: 0.45pt + claro))
+#let rules(w, h, dark, light, sep: 2.2pt) = box(width: w, height: h, {
+  place(rect(width: w, height: h, stroke: 0.9pt + dark))
+  place(dx: sep, dy: sep, rect(width: w - 2 * sep, height: h - 2 * sep, stroke: 0.45pt + light))
 })
 
 // Ancho natural de `cs` a un alto de tinta `h` (sin estirar la caja).
-#let ancho-natural(f, cs, h) = {
+#let natural-width(f, cs, h) = {
   let (adv, lo, hi) = _medir(f, cs)
   h * adv / (hi - lo)
 }
@@ -106,30 +106,30 @@
 // asimétrico arma la guarda de ida y vuelta de las orlas de imprenta.
 // (En FLOWERS 2 cada minúscula ya es su mayúscula girada: "Aa" en una
 // banda común da lo mismo.)
-#let alternar(f, c, largo, alto, color, hueco: 0pt) = {
-  let u = ancho-natural(f, c, alto)
-  let n = calc.max(1, int(calc.round((largo + hueco) / (u + hueco))))
-  let w = (largo - (n - 1) * hueco) / n
-  box(width: largo, height: alto, stack(dir: ltr, spacing: hueco, ..range(n).map(i => {
-    let g = caja(f, c, w, alto, color)
+#let alternate(f, c, length, height, color, gap: 0pt) = {
+  let u = natural-width(f, c, height)
+  let n = calc.max(1, int(calc.round((length + gap) / (u + gap))))
+  let w = (length - (n - 1) * gap) / n
+  box(width: length, height: height, stack(dir: ltr, spacing: gap, ..range(n).map(i => {
+    let g = glyph-box(f, c, w, height, color)
     if calc.odd(i) { rotate(180deg, g) } else { g }
   })))
 }
 
 // Roseta en espejo: el glifo en un cuadrante, reflejado en los otros
 // tres (los ejes de reflexión se cruzan en el centro).
-#let espejo4(f, c, lado, color) = {
-  let q = caja(f, c, lado / 2, lado / 2, color)
+#let espejo4(f, c, side, color) = {
+  let q = glyph-box(f, c, side / 2, side / 2, color)
   let fx(b) = scale(x: -100%, b)
   let fy(b) = scale(y: -100%, b)
-  box(width: lado, height: lado, grid(columns: 2, rows: 2, fy(q), fy(fx(q)), q, fx(q)))
+  box(width: side, height: side, grid(columns: 2, rows: 2, fy(q), fy(fx(q)), q, fx(q)))
 }
 
 // Roseta por giro: el glifo cuatro veces, girando 90° alrededor del
 // centro (molinete).
-#let giro4(f, c, lado, color) = {
-  let q = caja(f, c, lado / 2, lado / 2, color)
-  box(width: lado, height: lado, grid(
+#let giro4(f, c, side, color) = {
+  let q = glyph-box(f, c, side / 2, side / 2, color)
+  box(width: side, height: side, grid(
     columns: 2, rows: 2,
     q, rotate(90deg, q),
     rotate(270deg, q), rotate(180deg, q),
@@ -150,198 +150,198 @@
 // ── Marcos: cadenas que aguantan los cuatro lados ──
 // motivo y esquina son (fuente, glifos); `hueco` es el aire entre
 // motivos para los sueltos (crucetas, margaritas).
-#let cadenas = (
+#let chains = (
   // las cinco de Magnalia
-  ojivas: (motivo: (f1, "RS"), esquina: (f1, "U"), grosor: 50pt),
-  cartuchos: (motivo: (f1, "IJ"), esquina: (f1, "U"), grosor: 46pt),
-  follaje: (motivo: (f2, "N"), esquina: (f1, "U"), grosor: 42pt),
-  flores: (motivo: (f2, "D"), esquina: (f1, "b"), grosor: 32pt),
-  eslabones: (motivo: (f2, "U"), esquina: (f1, "b"), grosor: 22pt),
+  ogees: (motif: (f1, "RS"), corner: (f1, "U"), thickness: 50pt),
+  cartouches: (motif: (f1, "IJ"), corner: (f1, "U"), thickness: 46pt),
+  foliage: (motif: (f2, "N"), corner: (f1, "U"), thickness: 42pt),
+  flowers: (motif: (f2, "D"), corner: (f1, "b"), thickness: 32pt),
+  links: (motif: (f2, "U"), corner: (f1, "b"), thickness: 22pt),
   // densas, de imprenta (FLOWERS 1)
-  celosia: (motivo: (f1, "C"), esquina: (f1, "U"), grosor: 40pt),
-  trenza: (motivo: (f1, "B"), esquina: (f1, "b"), grosor: 40pt),
-  damasco: (motivo: (f1, "L"), esquina: (f1, "W"), grosor: 36pt),
-  bordado: (motivo: (f1, "E"), esquina: (f1, "G"), grosor: 36pt),
-  anillas: (motivo: (f1, "P"), esquina: (f1, "P"), grosor: 36pt),
+  lattice: (motif: (f1, "C"), corner: (f1, "U"), thickness: 40pt),
+  braid: (motif: (f1, "B"), corner: (f1, "b"), thickness: 40pt),
+  damask: (motif: (f1, "L"), corner: (f1, "W"), thickness: 36pt),
+  embroidery: (motif: (f1, "E"), corner: (f1, "G"), thickness: 36pt),
+  rings: (motif: (f1, "P"), corner: (f1, "P"), thickness: 36pt),
   // aireadas (FLOWERS 1)
-  lises: (motivo: (f1, "AD"), esquina: (f1, "U"), grosor: 46pt),
-  zarcillos: (motivo: (f1, "KM"), esquina: (f1, "U"), grosor: 38pt),
-  encaje: (motivo: (f1, "OQ"), esquina: (f1, "U"), grosor: 36pt),
+  fleurs-de-lis: (motif: (f1, "AD"), corner: (f1, "U"), thickness: 46pt),
+  tendrils: (motif: (f1, "KM"), corner: (f1, "U"), thickness: 38pt),
+  lace: (motif: (f1, "OQ"), corner: (f1, "U"), thickness: 36pt),
   // de trazo grueso (FLOWERS 2)
-  corazones: (motivo: (f2, "S"), esquina: (f2, "C"), grosor: 30pt),
-  ondas: (motivo: (f2, "V"), esquina: (f1, "b"), grosor: 28pt),
-  espirales: (motivo: (f2, "B"), esquina: (f2, "O"), grosor: 30pt),
-  cadeneta: (motivo: (f2, "I"), esquina: (f2, "O"), grosor: 34pt),
+  hearts: (motif: (f2, "S"), corner: (f2, "C"), thickness: 30pt),
+  waves: (motif: (f2, "V"), corner: (f1, "b"), thickness: 28pt),
+  spirals: (motif: (f2, "B"), corner: (f2, "O"), thickness: 30pt),
+  chain-stitch: (motif: (f2, "I"), corner: (f2, "O"), thickness: 34pt),
   // sueltas
-  crucetas: (motivo: (f2, "C"), esquina: (f2, "C"), grosor: 22pt, hueco: 10pt),
-  margaritas: (motivo: (f2, "O"), esquina: (f2, "O"), grosor: 26pt, hueco: 10pt),
-  rosetones: (motivo: (f2, "P"), esquina: (f2, "C"), grosor: 24pt, hueco: 8pt),
+  crosslets: (motif: (f2, "C"), corner: (f2, "C"), thickness: 22pt, gap: 10pt),
+  daisies: (motif: (f2, "O"), corner: (f2, "O"), thickness: 26pt, gap: 10pt),
+  rosettes: (motif: (f2, "P"), corner: (f2, "C"), thickness: 24pt, gap: 8pt),
 )
 
 // Marco con una cadena de la tabla. Con otro `grosor`, el aire entre
 // motivos se escala en proporción.
-#let orla(nombre, ancho, alto, color, grosor: auto) = {
-  let c = cadenas.at(nombre)
-  let g = if grosor == auto { c.grosor } else { grosor }
-  let hueco = c.at("hueco", default: 0pt) * (g / c.grosor)
-  let ((f, cs), (fe, ce)) = (c.motivo, c.esquina)
-  marco(ancho, alto, g, f, cs, fe, ce, color, hueco: hueco)
+#let border(name, width, height, color, thickness: auto) = {
+  let c = chains.at(name)
+  let g = if thickness == auto { c.thickness } else { thickness }
+  let gap = c.at("gap", default: 0pt) * (g / c.thickness)
+  let ((f, cs), (fe, ce)) = (c.motif, c.corner)
+  glyph-frame(width, height, g, f, cs, fe, ce, color, gap: gap)
 }
 
 // ── Guardas: bandas con arriba y abajo, solo en horizontal ──
 // Para cabeceras, pies y separadores; de costado se ven caídas.
-#let guardas = (
-  guirnalda: (motivo: (f2, "D"), alto: 30pt),
-  volutas: (motivo: (f2, "G"), alto: 30pt, hueco: 12pt),
-  hojas: (motivo: (f2, "A"), alto: 30pt, hueco: 5pt),
-  hojarasca: (motivo: (f2, "Aa"), alto: 46pt, hueco: 6pt),
-  cresteria: (motivo: (f2, "W"), alto: 26pt),
-  lises: (motivo: (f2, "Q"), alto: 26pt, hueco: 10pt),
-  copas: (motivo: (f2, "R"), alto: 26pt, hueco: 8pt),
-  palmetas: (motivo: (f2, "Y"), alto: 30pt),
-  follaje: (motivo: (f2, "N"), alto: 34pt),
-  acantos: (motivo: (f2, "E"), alto: 34pt),
-  ovalos: (motivo: (f2, "Z"), alto: 20pt),
-  vaiven: (motivo: (f2, "Dd"), alto: 44pt),
-  zarcillos: (motivo: (f1, "KM"), alto: 24pt),
-  encaje: (motivo: (f1, "OQ"), alto: 22pt),
+#let bands = (
+  garland: (motif: (f2, "D"), height: 30pt),
+  scrolls: (motif: (f2, "G"), height: 30pt, gap: 12pt),
+  leaves: (motif: (f2, "A"), height: 30pt, gap: 5pt),
+  leaf-litter: (motif: (f2, "Aa"), height: 46pt, gap: 6pt),
+  cresting: (motif: (f2, "W"), height: 26pt),
+  fleurs-de-lis: (motif: (f2, "Q"), height: 26pt, gap: 10pt),
+  cups: (motif: (f2, "R"), height: 26pt, gap: 8pt),
+  palmettes: (motif: (f2, "Y"), height: 30pt),
+  foliage: (motif: (f2, "N"), height: 34pt),
+  acanthus: (motif: (f2, "E"), height: 34pt),
+  ovals: (motif: (f2, "Z"), height: 20pt),
+  sway: (motif: (f2, "Dd"), height: 44pt),
+  tendrils: (motif: (f1, "KM"), height: 24pt),
+  lace: (motif: (f1, "OQ"), height: 22pt),
 )
 
-#let guarda(nombre, largo, color, alto: auto) = {
-  let g = guardas.at(nombre)
-  let a = if alto == auto { g.alto } else { alto }
-  let (f, cs) = g.motivo
-  banda(f, cs, largo, a, color, hueco: g.at("hueco", default: 0pt) * (a / g.alto))
+#let band(name, length, color, height: auto) = {
+  let g = bands.at(name)
+  let a = if height == auto { g.height } else { height }
+  let (f, cs) = g.motif
+  glyph-band(f, cs, length, a, color, gap: g.at("gap", default: 0pt) * (a / g.height))
 }
-#let _guarda = guarda
+#let _band = band
 
 // ── Viñetas: glifos sueltos ──
 // Las primeras son de un golpe (marcan, separan, cierran); las
 // apaisadas sirven solas como cabecera o pie de un bloque.
-#let vinetas = (
-  cruz: (f2, "C"),
-  flor: (f2, "O"),
-  rosa: (f2, "P"),
-  lis: (f2, "Q"),
-  copa: (f2, "R"),
-  ramo: (f2, "X"),
-  palmeta: (f2, "Y"),
-  hoja: (f2, "A"),
-  molinete: (f2, "J"),
-  mano: (f2, "1"),
-  mano-izq: (f2, "2"),
+#let ornaments = (
+  cross: (f2, "C"),
+  flower: (f2, "O"),
+  rose: (f2, "P"),
+  fleur-de-lis: (f2, "Q"),
+  cup: (f2, "R"),
+  sprig: (f2, "X"),
+  palmette: (f2, "Y"),
+  leaf: (f2, "A"),
+  pinwheel: (f2, "J"),
+  hand: (f2, "1"),
+  hand-left: (f2, "2"),
   // apaisadas
-  acanto: (f2, "E"),
-  candelabro: (f2, "H"),
-  broche: (f2, "I"),
-  trebol: (f2, "G"),
-  guirnalda: (f2, "D"),
-  follaje: (f2, "N"),
-  cresta: (f2, "W"),
+  acanthus: (f2, "E"),
+  candelabrum: (f2, "H"),
+  clasp: (f2, "I"),
+  trefoil: (f2, "G"),
+  garland: (f2, "D"),
+  foliage: (f2, "N"),
+  crest: (f2, "W"),
 )
 
 // Viñeta a su proporción natural, de alto `alto`.
-#let vineta(nombre, alto, color) = {
-  let (f, c) = vinetas.at(nombre)
-  caja(f, c, ancho-natural(f, c, alto), alto, color)
+#let ornament(name, height, color) = {
+  let (f, c) = ornaments.at(name)
+  glyph-box(f, c, natural-width(f, c, height), height, color)
 }
-#let _vineta = vineta // las composiciones reciben `vineta:` como parámetro
+#let _ornament = ornament // las composiciones reciben `vineta:` como parámetro
 
 // ── Rosetas: un glifo multiplicado alrededor de un centro ──
-#let _rosetas = (
-  medallon: ("espejo", f1, "Q"),
-  lises: ("espejo", f1, "A"),
-  ojival: ("giro", f1, "R"),
-  estrella: ("giro", f1, "K"),
-  hojas: ("giro", f2, "A"),
-  corazones: ("espejo", f2, "S"),
-  aspas: ("giro", f2, "J"),
-  lirios: ("espejo", f2, "Q"),
+#let _rosettes = (
+  medallion: ("espejo", f1, "Q"),
+  fleurs-de-lis: ("espejo", f1, "A"),
+  ogival: ("giro", f1, "R"),
+  star: ("giro", f1, "K"),
+  leaves: ("giro", f2, "A"),
+  hearts: ("espejo", f2, "S"),
+  vanes: ("giro", f2, "J"),
+  lilies: ("espejo", f2, "Q"),
 )
-#let rosetas = ("molinete",) + _rosetas.keys()
+#let rosettes = ("pinwheel",) + _rosettes.keys()
 
 // Roseta. «molinete» son los cuatro molinetes de F2 en cruz.
-#let roseta(lado, color, tipo: "molinete") = {
-  if tipo == "molinete" {
-    return box(width: lado, height: lado, grid(
+#let rosette(side, color, kind: "pinwheel") = {
+  if kind == "pinwheel" {
+    return box(width: side, height: side, grid(
       columns: 2,
-      caja(f2, "J", lado / 2, lado / 2, color), caja(f2, "K", lado / 2, lado / 2, color),
-      caja(f2, "L", lado / 2, lado / 2, color), caja(f2, "M", lado / 2, lado / 2, color),
+      glyph-box(f2, "J", side / 2, side / 2, color), glyph-box(f2, "K", side / 2, side / 2, color),
+      glyph-box(f2, "L", side / 2, side / 2, color), glyph-box(f2, "M", side / 2, side / 2, color),
     ))
   }
-  let (modo, f, c) = _rosetas.at(tipo)
-  if modo == "espejo" { espejo4(f, c, lado, color) } else { giro4(f, c, lado, color) }
+  let (modo, f, c) = _rosettes.at(kind)
+  if modo == "espejo" { espejo4(f, c, side, color) } else { giro4(f, c, side, color) }
 }
 
 // Medallón: F1 «Q» espejado en cuatro cuadrantes.
-#let medallon(lado, color) = roseta(lado, color, tipo: "medallon")
+#let medallion(side, color) = rosette(side, color, kind: "medallion")
 
 // ── Composiciones ──
 
 // Separador: filete — viñeta — filete. `linea` es el color del filete.
-#let separador(ancho, color, vineta: "cruz", linea: auto, alto: 18pt, grosor: 1pt) = box(width: ancho, grid(
-  columns: (1fr, auto, 1fr), align: horizon, column-gutter: alto * 0.6,
-  line(length: 100%, stroke: grosor + if linea == auto { color } else { linea }),
-  _vineta(vineta, alto, color),
-  line(length: 100%, stroke: grosor + if linea == auto { color } else { linea }),
+#let separator(width, color, ornament: "cruz", rule: auto, height: 18pt, thickness: 1pt) = box(width: width, grid(
+  columns: (1fr, auto, 1fr), align: horizon, column-gutter: height * 0.6,
+  line(length: 100%, stroke: thickness + if rule == auto { color } else { rule }),
+  _ornament(ornament, height, color),
+  line(length: 100%, stroke: thickness + if rule == auto { color } else { rule }),
 ))
 
 // Asterismo: tres viñetas en triángulo (⁂), el corte de sección clásico.
-#let asterismo(alto, color, vineta: "cruz") = {
-  let v = _vineta(vineta, alto / 2, color)
-  box(stack(dir: ttb, spacing: alto * 0.06, align(center, v), stack(dir: ltr, spacing: alto * 0.12, v, v)))
+#let asterism(height, color, ornament: "cruz") = {
+  let v = _ornament(ornament, height / 2, color)
+  box(stack(dir: ttb, spacing: height * 0.06, align(center, v), stack(dir: ltr, spacing: height * 0.12, v, v)))
 }
 
 // Remate (cul-de-lampe): viñetas en triángulo invertido que cierran un
 // texto. `filas` cuenta las viñetas de cada fila, de arriba abajo.
-#let remate(alto, color, vineta: "cruz", filas: (3, 2, 1)) = {
-  let h = alto / filas.len()
-  let v = _vineta(vineta, h * 0.8, color)
-  box(stack(dir: ttb, spacing: h * 0.2, ..filas.map(n => align(center, stack(dir: ltr, spacing: h * 0.25, ..(v,) * n)))))
+#let tailpiece(height, color, ornament: "cruz", rows: (3, 2, 1)) = {
+  let h = height / rows.len()
+  let v = _ornament(ornament, h * 0.8, color)
+  box(stack(dir: ttb, spacing: h * 0.2, ..rows.map(n => align(center, stack(dir: ltr, spacing: h * 0.25, ..(v,) * n)))))
 }
 
 // Cabecera: una guarda entre dos filetes, a todo el ancho.
-#let cabecera(ancho, color, guarda: "guirnalda", linea: auto, alto: auto) = {
-  let l = if linea == auto { color } else { linea }
+#let headpiece(width, color, band: "guirnalda", rule: auto, height: auto) = {
+  let l = if rule == auto { color } else { rule }
   stack(
     dir: ttb, spacing: 5pt,
-    line(length: ancho, stroke: 1.3pt + l),
-    _guarda(guarda, ancho, color, alto: alto),
-    line(length: ancho, stroke: 0.6pt + l),
+    line(length: width, stroke: 1.3pt + l),
+    _band(band, width, color, height: height),
+    line(length: width, stroke: 0.6pt + l),
   )
 }
 // Tira: una cadena entre filetes, pensada para UN borde. El lado
 // «exterior» (hacia el borde de la imagen) es el de arriba.
-#let tira(largo, cadena, color, oscuro, claro) = {
-  let c = cadenas.at(cadena)
-  let ((fa, ga), T) = (c.motivo, c.grosor)
+#let strip(length, chain, color, dark, light) = {
+  let c = chains.at(chain)
+  let ((fa, ga), T) = (c.motif, c.thickness)
   stack(
     dir: ttb,
-    line(length: largo, stroke: 1.2pt + oscuro),
+    line(length: length, stroke: 1.2pt + dark),
     v(7pt),
-    banda(fa, ga, largo, T, color, hueco: c.at("hueco", default: 0pt)),
+    glyph-band(fa, ga, length, T, color, gap: c.at("gap", default: 0pt)),
     v(7pt),
-    line(length: largo, stroke: 2pt + oscuro),
+    line(length: length, stroke: 2pt + dark),
     v(4pt),
-    line(length: largo, stroke: 0.9pt + claro),
+    line(length: length, stroke: 0.9pt + light),
   )
 }
-#let grosor-tira(cadena) = cadenas.at(cadena).grosor + 7pt + 7pt + 4pt + 4.1pt
+#let strip-thickness(chain) = chains.at(chain).thickness + 7pt + 7pt + 4pt + 4.1pt
 
 // Divisor: filete — florón — filete.
-#let divisor(ancho, alto, color, linea) = box(width: ancho, grid(
+#let divider(width, height, color, rule) = box(width: width, grid(
   columns: (1fr, auto, 1fr), align: horizon, column-gutter: 10pt,
-  line(length: 100%, stroke: 1.4pt + linea),
-  caja(f2, "B", alto * 962 / 490, alto, color),
-  line(length: 100%, stroke: 1.4pt + linea),
+  line(length: 100%, stroke: 1.4pt + rule),
+  glyph-box(f2, "B", height * 962 / 490, height, color),
+  line(length: 100%, stroke: 1.4pt + rule),
 ))
 
 // Friso: banda de cartuchos entre dos filetes.
-#let friso(ancho, color, linea, alto: 40pt) = stack(
+#let frieze(width, color, rule, height: 40pt) = stack(
   dir: ttb, spacing: 5pt,
-  line(length: ancho, stroke: 1.3pt + linea),
-  banda(f1, "IJ", ancho, alto, color),
-  line(length: ancho, stroke: 1.3pt + linea),
+  line(length: width, stroke: 1.3pt + rule),
+  glyph-band(f1, "IJ", width, height, color),
+  line(length: width, stroke: 1.3pt + rule),
 )
 
 // ─────────────────────────────────────────────────────────────

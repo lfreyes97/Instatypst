@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  presets/inscription/variants/cartela.typ — variant: "cartela"
+//  presets/inscription/variants/cartouche.typ — variant: "cartouche"
 //
 //    cartela    cartela de museo: pared blanca, bloque pequeño de sans
 //               fina abajo a la izquierda, mucho aire

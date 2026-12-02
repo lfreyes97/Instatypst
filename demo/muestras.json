@@ -58,38 +58,38 @@
   "modulo": false,
   "muestras": [
    {
-    "nombre": "inscription · pergamino",
-    "codigo": "#inscription(variant: \"pergamino\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · vellum",
+    "codigo": "#inscription(variant: \"vellum\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · portada",
-    "codigo": "#inscription(variant: \"portada\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · title-page",
+    "codigo": "#inscription(variant: \"title-page\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · lapida",
-    "codigo": "#inscription(variant: \"lapida\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · headstone",
+    "codigo": "#inscription(variant: \"headstone\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · epistola",
-    "codigo": "#inscription(variant: \"epistola\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · epistle",
+    "codigo": "#inscription(variant: \"epistle\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · cartela",
-    "codigo": "#inscription(variant: \"cartela\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · cartouche",
+    "codigo": "#inscription(variant: \"cartouche\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · hojas",
-    "codigo": "#inscription(variant: \"hojas\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · leaves",
+    "codigo": "#inscription(variant: \"leaves\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
@@ -100,20 +100,20 @@
     "h": 1080
    },
    {
-    "nombre": "inscription · arcos",
-    "codigo": "#inscription(variant: \"arcos\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · arches",
+    "codigo": "#inscription(variant: \"arches\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · malla",
-    "codigo": "#inscription(variant: \"malla\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · mesh",
+    "codigo": "#inscription(variant: \"mesh\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · lineas",
-    "codigo": "#inscription(variant: \"lineas\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · lines",
+    "codigo": "#inscription(variant: \"lines\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
@@ -124,26 +124,26 @@
     "h": 1080
    },
    {
-    "nombre": "inscription · pizarra",
-    "codigo": "#inscription(variant: \"pizarra\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · chalkboard",
+    "codigo": "#inscription(variant: \"chalkboard\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · vitral",
-    "codigo": "#inscription(variant: \"vitral\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · stained-glass",
+    "codigo": "#inscription(variant: \"stained-glass\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · luto",
-    "codigo": "#inscription(variant: \"luto\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · mourning",
+    "codigo": "#inscription(variant: \"mourning\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · amanecer",
-    "codigo": "#inscription(variant: \"amanecer\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "inscription · sunrise",
+    "codigo": "#inscription(variant: \"sunrise\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
@@ -317,7 +317,7 @@
   "muestras": [
    {
     "nombre": "folio",
-    "codigo": "#folio(artboard: \"square\", header: \"lises\", author: [Reina-Valera], work: [Salmo 51])[\n  #prose[Crea en mí, oh Dios, un corazón limpio, y renueva un espíritu recto dentro de mí.]\n]",
+    "codigo": "#folio(artboard: \"square\", header: \"fleurs-de-lis\", author: [Reina-Valera], work: [Salmo 51])[\n  #prose[Crea en mí, oh Dios, un corazón limpio, y renueva un espíritu recto dentro de mí.]\n]",
     "w": 1080,
     "h": 1080
    }
@@ -347,7 +347,7 @@
   "muestras": [
    {
     "nombre": "bordered-quote",
-    "codigo": "#bordered-quote(artboard: \"portrait\", headline: [Magnalia Dei], author: [Herman Bavinck], border: \"lateral\", chain: \"lises\")[\n  #quote[El hombre es un enigma que solo halla su solución en Dios.]\n]",
+    "codigo": "#bordered-quote(artboard: \"portrait\", headline: [Magnalia Dei], author: [Herman Bavinck], border: \"sides\", chain: \"fleurs-de-lis\")[\n  #quote[El hombre es un enigma que solo halla su solución en Dios.]\n]",
     "w": 1080,
     "h": 1350
    }
@@ -362,7 +362,7 @@
   "muestras": [
    {
     "nombre": "bordered-chapter",
-    "codigo": "#bordered-chapter(artboard: \"portrait\", work: [Magnalia Dei], author: [H. Bavinck], border: \"izquierda\", chain: \"trenza\")[\n  #numeral[3] #headline[La gracia común] #subhead[Dios sostiene el mundo]\n]",
+    "codigo": "#bordered-chapter(artboard: \"portrait\", work: [Magnalia Dei], author: [H. Bavinck], border: \"left\", chain: \"braid\")[\n  #numeral[3] #headline[La gracia común] #subhead[Dios sostiene el mundo]\n]",
     "w": 1080,
     "h": 1350
    }
@@ -377,7 +377,7 @@
   "muestras": [
    {
     "nombre": "bordered-question",
-    "codigo": "#bordered-question(artboard: \"portrait\", work: [Magnalia Dei, cap. I], hint: [Piense en la razón.], border: \"columna\", chain: \"celosia\")[\n  #main[¿Qué distingue a los humanos de otras criaturas?]\n]",
+    "codigo": "#bordered-question(artboard: \"portrait\", work: [Magnalia Dei, cap. I], hint: [Piense en la razón.], border: \"column\", chain: \"lattice\")[\n  #main[¿Qué distingue a los humanos de otras criaturas?]\n]",
     "w": 1080,
     "h": 1350
    }
@@ -542,7 +542,7 @@
    },
    {
     "nombre": "passage · noche",
-    "codigo": "#passage(theme: \"noche\", artboard: \"square\", drop: none)[\n  #headline[Génesis]\n  #verse[#ch[1] En el principio creó Dios los cielos y la tierra. #vs[2] Y la tierra estaba desordenada y vacía.]\n]",
+    "codigo": "#passage(theme: \"night\", artboard: \"square\", drop: none)[\n  #headline[Génesis]\n  #verse[#ch[1] En el principio creó Dios los cielos y la tierra. #vs[2] Y la tierra estaba desordenada y vacía.]\n]",
     "w": 1080,
     "h": 1080
    }

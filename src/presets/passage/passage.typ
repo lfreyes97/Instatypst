@@ -26,7 +26,7 @@
 
 #import "/src/plain/scaffold.typ": scaffold
 #import "/src/frame.typ": frame
-#import "/src/resources/dropcaps/dropcaps.typ": capitular
+#import "/src/resources/dropcaps/dropcaps.typ": dropcap
 #import "/src/core/parts.typ": _flatten, _is-part
 
 // Número de versículo en superíndice; hereda color y fuente del pasaje.
@@ -96,7 +96,7 @@
       set text(font: body-font, fill: tm.ink, size: s)
       set par(justify: true, leading: 0.85em, hanging-indent: 1em)
       show strong: set text(font: numbers)
-      if drop == none { verse } else { capitular(verse, font: display, fill: tm.accent, alto: drop) }
+      if drop == none { verse } else { dropcap(verse, font: display, fill: tm.accent, height: drop) }
     })
     let s = if size == auto { (ctx.fit-down)(make, 44pt, room, min: 20pt, paso: 2pt) } else { (ctx.len)(size) }
     place(dx: margin, dy: margin, block(

@@ -12,7 +12,7 @@
 //    #verify.check(verify.wcag, ink, paper, level: "body")   → (name, value, min, pass, unit, note)
 //    #verify.for-medium("print")                              → los verificadores que valen en ese medio
 //    #verify.theme(colors, medium: "screen")                  → filas para los pares de un tema
-//    #verify.failures(rows)    #verify.assert-ok(rows, "suizo")    #verify.format(row)
+//    #verify.failures(rows)    #verify.assert-ok(rows, "swiss")    #verify.format(row)
 //
 //  Informan, no deciden: `pass` es none si el verificador no tiene umbral para ese nivel.
 //  Los umbrales por defecto vienen de fuentes concretas (ver cada `note`); cámbialos con

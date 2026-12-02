@@ -7,9 +7,9 @@
 //  en un espacio de N diapositivas de ancho (el panorama) y cada
 //  diapositiva dibuja solo su ventana de ese espacio:
 //
-//    #let c = curvas.campo("topo", diapositivas: 5, formato: (1080, 1080))
-//    #curvas.ventana(c, 2)    // fondo de la 3.ª, continuo con la 2.ª y la 4.ª
-//    #curvas.panorama(c)      // el campo entero, de una (banner, verificación)
+//    #let c = topography.field("topo", slides: 5, artboard: (1080, 1080))
+//    #topography.window(c, 2)    // fondo de la 3.ª, continuo con la 2.ª y la 4.ª
+//    #topography.panorama(c)      // el campo entero, de una (banner, verificación)
 //
 //  Cada curva es una función determinista de las coordenadas globales
 //  (con `semilla`), y cada ventana genera los MISMOS puntos que el
@@ -148,9 +148,9 @@
 #let _topo-cumbres(c) = {
   let s = c.semilla
   let o = c.op
-  let n = o.at("cumbres", default: auto)
+  let n = o.at("peaks", default: auto)
   let n = if n == auto { c.n + 1 } else { n }
-  let sep = o.at("sep", default: 38)
+  let sep = o.at("spacing", default: 38)
   range(n).map(j => (
     x: (j + 0.5 + (_r(s, j) - 0.5) * 0.7) * c.P / n,
     y: c.H * (0.22 + 0.56 * _r(s, j + 100)),
@@ -162,8 +162,8 @@
 
 #let _topo(c, x0, x1, m) = {
   let o = c.op
-  let sep = o.at("sep", default: 38)
-  let maestra = o.at("maestra", default: 5)
+  let sep = o.at("spacing", default: 38)
+  let maestra = o.at("master", default: 5)
   let cs = _topo-cumbres(c)
   // ondulación (factor de radio) de la cumbre q a ángulo a y radio r
   let ond(q, a, r) = {
@@ -341,10 +341,10 @@
 #let _ondas(c, x0, x1, m) = {
   let o = c.op
   let s = c.semilla
-  let n = o.at("lineas", default: 13)
-  let A = c.H * o.at("amplitud", default: 0.11)
-  let lam = c.W * o.at("largo", default: 1.5)
-  let rell = o.at("relleno", default: false)
+  let n = o.at("lines", default: 13)
+  let A = c.H * o.at("amplitude", default: 0.11)
+  let lam = c.W * o.at("length", default: 1.5)
+  let rell = o.at("fill", default: false)
   let f1 = _r(s, 1) * _tau
   let f2 = _r(s, 2) * _tau
   let xs = _grilla(x0 - m, x1 + m, 8)
@@ -381,9 +381,9 @@
 #let _flujo(c, x0, x1, m) = {
   let o = c.op
   let s = c.semilla
-  let sepa = o.at("separacion", default: 92)
-  let pasos = o.at("pasos", default: 34)
-  let esc = o.at("escala", default: 520)
+  let sepa = o.at("gap", default: 92)
+  let pasos = o.at("steps", default: 34)
+  let esc = o.at("scale", default: 520)
   let h = 7
   let L = pasos * h
   let fr = range(4).map(i => (
@@ -435,9 +435,9 @@
 #let _paralelas(c, x0, x1, m) = {
   let o = c.op
   let s = c.semilla
-  let n = o.at("lineas", default: 24)
-  let A = c.H * o.at("amplitud", default: 0.2)
-  let lam = c.W * o.at("largo", default: 1.8)
+  let n = o.at("lines", default: 24)
+  let A = c.H * o.at("amplitude", default: 0.2)
+  let lam = c.W * o.at("length", default: 1.8)
   let (f1, f2, f3) = (_r(s, 1) * _tau, _r(s, 2) * _tau, _r(s, 3) * _tau)
   let xs = _grilla(x0 - m, x1 + m, 8)
   let trazo = (paint: c.color.transparentize(100% - c.opacidad), thickness: c.grosor, join: "round")
@@ -472,10 +472,10 @@
 #let _cinta(c, x0, x1, m) = {
   let o = c.op
   let s = c.semilla
-  let ancho = c.H * o.at("ancho", default: 0.035)
-  let bucles = o.at("bucles", default: false)
-  let hueco = o.at("hueco", default: none)
-  let lam = c.W * o.at("largo", default: 1.6)
+  let ancho = c.H * o.at("width", default: 0.035)
+  let bucles = o.at("loops", default: false)
+  let hueco = o.at("gap", default: none)
+  let lam = c.W * o.at("length", default: 1.6)
   let (f1, f2) = (_r(s, 1) * _tau, _r(s, 2) * _tau)
   let rizo = if bucles { lam / _tau * 1.7 } else { 0 }
   let ts = _grilla(-c.W * 0.5, c.P + c.W * 0.5, 5)
@@ -505,10 +505,10 @@
 #let _orbitas(c, x0, x1, m) = {
   let o = c.op
   let s = c.semilla
-  let nc = o.at("centros", default: auto)
+  let nc = o.at("centers", default: auto)
   let nc = if nc == auto { c.n } else { nc }
-  let na = o.at("anillos", default: 11)
-  let astros = o.at("astros", default: true)
+  let na = o.at("rings", default: 11)
+  let astros = o.at("stars", default: true)
   let trazo = (paint: c.color.transparentize(100% - c.opacidad), thickness: c.grosor, join: "round")
   let out = ()
   for j in range(nc) {
@@ -539,11 +539,11 @@
 
 #let _familias = (
   topo: (dibujo: _topo, grosor: 1.1, opacidad: 32%),
-  ondas: (dibujo: _ondas, grosor: 1.3, opacidad: 34%),
-  flujo: (dibujo: _flujo, grosor: 1, opacidad: 34%),
-  paralelas: (dibujo: _paralelas, grosor: 1.1, opacidad: 34%),
-  cinta: (dibujo: _cinta, grosor: 2, opacidad: 100%),
-  orbitas: (dibujo: _orbitas, grosor: 1.2, opacidad: 34%),
+  waves: (dibujo: _ondas, grosor: 1.3, opacidad: 34%),
+  flow: (dibujo: _flujo, grosor: 1, opacidad: 34%),
+  parallels: (dibujo: _paralelas, grosor: 1.1, opacidad: 34%),
+  ribbon: (dibujo: _cinta, grosor: 2, opacidad: 100%),
+  orbits: (dibujo: _orbitas, grosor: 1.2, opacidad: 34%),
 )
 
 // ── API ─────────────────────────────────────────────────────
@@ -551,30 +551,30 @@
 // Especificación de un campo (no dibuja nada). `formato` es el de UNA
 // diapositiva, en px como `sizes`. Las opciones propias de cada familia
 // van por nombre (cumbres:, sep:, lineas:, bucles:…).
-#let campo(
-  tipo,
-  diapositivas: 5,
-  formato: (1080, 1080),
-  semilla: 1,
+#let field(
+  kind,
+  slides: 5,
+  artboard: (1080, 1080),
+  seed: 1,
   color: rgb("#3d4b57"),
-  grosor: auto,
-  opacidad: auto,
-  ..opciones,
+  thickness: auto,
+  opacity: auto,
+  ..options,
 ) = {
-  assert(tipo in _familias, message: "curvas.campo: tipo desconocido " + repr(tipo) + "; hay " + _familias.keys().join(", "))
-  let fam = _familias.at(tipo)
-  let (W, H) = (formato.at(0), formato.at(1))
+  assert(kind in _familias, message: "topography.field: kind desconocido " + repr(kind) + "; hay " + _familias.keys().join(", "))
+  let fam = _familias.at(kind)
+  let (W, H) = (artboard.at(0), artboard.at(1))
   (
-    tipo: tipo,
-    n: diapositivas,
+    tipo: kind,
+    n: slides,
     W: W,
     H: H,
-    P: W * diapositivas,
-    semilla: semilla,
+    P: W * slides,
+    semilla: seed,
     color: color,
-    grosor: if grosor == auto { fam.grosor * 1pt } else { grosor },
-    opacidad: if opacidad == auto { fam.opacidad } else { opacidad },
-    op: opciones.named(),
+    grosor: if thickness == auto { fam.grosor * 1pt } else { thickness },
+    opacidad: if opacity == auto { fam.opacidad } else { opacity },
+    op: options.named(),
   )
 }
 
@@ -583,7 +583,7 @@
 #let _margen = 120
 
 // Fondo de la diapositiva `i` (desde 0), a lienzo completo y recortado.
-#let ventana(c, i) = {
+#let window(c, i) = {
   let x0 = i * c.W
   let dibujo = _familias.at(c.tipo).dibujo
   place(top + left, box(width: c.W * 1pt, height: c.H * 1pt, clip: true,
@@ -596,4 +596,4 @@
   box(width: c.P * 1pt, height: c.H * 1pt, clip: true, dibujo(c, 0, c.P, _margen))
 }
 
-#let tipos = _familias.keys()
+#let kinds = _familias.keys()

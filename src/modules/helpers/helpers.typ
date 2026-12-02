@@ -26,19 +26,19 @@
 #let hash(k) = k.clusters().enumerate().fold(0, (a, (i, c)) =>
   calc.rem(a * 31 + c.codepoints().map(str.to-unicode).sum() + i, 1000003))
 
-#let azar(k, seed) = calc.fract(calc.abs(
+#let random(k, seed) = calc.fract(calc.abs(
   calc.sin(seed * 12.9898 + hash(k) * 0.0078233 + 1.37) * 43758.5453))
 
-#let rango(key, a, b, seed: 1) = {
-  let x = a + (b - a) * azar(key, seed)
+#let random-between(key, a, b, seed: 1) = {
+  let x = a + (b - a) * random(key, seed)
   if type(a) == int and type(b) == int { int(calc.round(x)) } else { x }
 }
 
-#let choose(list, key, seed) = list.at(calc.min(list.len() - 1, int(azar(key, seed) * list.len())))
+#let choose(list, key, seed) = list.at(calc.min(list.len() - 1, int(random(key, seed) * list.len())))
 
-#let aspect(width, height) = if width < height { "vertical" } else if width / height > 2 { "ultra" } else { "apaisado" }
-#let pick(v, asp) = if type(v) == dictionary and ("apaisado" in v or "vertical" in v or "ultra" in v) {
-  if asp in v { v.at(asp) } else if asp == "ultra" and "apaisado" in v { v.apaisado } else { v.at("apaisado", default: v.at("vertical", default: none)) }
+#let aspect(width, height) = if width < height { "vertical" } else if width / height > 2 { "ultrawide" } else { "landscape" }
+#let pick(v, asp) = if type(v) == dictionary and ("landscape" in v or "vertical" in v or "ultrawide" in v) {
+  if asp in v { v.at(asp) } else if asp == "ultrawide" and "landscape" in v { v.landscape } else { v.at("landscape", default: v.at("vertical", default: none)) }
 } else { v }
 
 #let anchors = ("top-left": top + left, "top": top + center, "top-right": top + right, "left": horizon + left,

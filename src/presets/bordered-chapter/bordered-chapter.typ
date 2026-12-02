@@ -21,7 +21,7 @@
 //    border  qué lados llevan orla (v1 `orla`), con los valores de v1.
 //            PENDIENTE: el recurso `border` no existe; opción del preset.
 //    chain   el marco de la orla (v1 `cadena`; por defecto "ojivas"): una clave
-//            de `fleurones.cadenas`. Opción del preset mientras el recurso no
+//            de `fleurones.chains`. Opción del preset mientras el recurso no
 //            exista (decisiones).
 //
 //  Escala: las medidas son las de v1, en px del lienzo, con su factor `k` por
@@ -68,7 +68,7 @@
           #align(center + horizon)[
             #text(font: fellsc, size: 30pt * k, tracking: 0.3em, fill: c.accent)[#call]
             #v(20pt * k)
-            #fl.divisor(w * 0.42, 22pt, c.orn, c.fil)
+            #fl.divider(w * 0.42, 22pt, c.orn, c.fil)
             #v(46pt * k)
             #text(font: fellsc, size: 32pt * k, tracking: 0.32em, fill: c.quiet)[#tag]
             #v(34pt * k)
@@ -87,7 +87,7 @@
         block(width: 100%, fill: c.paper, stroke: 1.6pt + c.deep, inset: (x: 20pt, y: 24pt))[
           #align(center)[
             #if work != none { text(font: fellsc, size: 34pt, tracking: 0.14em, work) }
-            #if work != none and author != none [#h(16pt) #box(baseline: -4pt, fl.caja(fl.f2, "C", 18pt, 18pt, c.orn)) #h(16pt)]
+            #if work != none and author != none [#h(16pt) #box(baseline: -4pt, fl.glyph-box(fl.f2, "C", 18pt, 18pt, c.orn)) #h(16pt)]
             #if author != none { text(font: fellsc, size: 28pt, tracking: 0.14em, fill: c.accent, author) }
             #if brand != none {
               v(12pt)
@@ -107,8 +107,8 @@
   accent: auto,
   brand: none,
   fonts: auto,
-  border: "completa",
-  chain: "ojivas",
+  border: "full",
+  chain: "ogees",
   ..elements,
 ) = scaffold(
   body,
@@ -117,13 +117,13 @@
   accent: accent,
   brand: brand,
   fonts: fonts,
-  default-theme: borders.themes.vino,
+  default-theme: borders.themes.wine,
   default-fonts: none,
   extra-roles: ("deep",),
   known: ("numeral", "headline", "subhead", "call", "tag", "work", "author", "brand"),
   fn: "bordered-chapter",
   elements: elements,
-  rules: ctx => _rules(ctx, borders.base-of(theme, "vino"), border, chain),
+  rules: ctx => _rules(ctx, borders.base-of(theme, "wine"), border, chain),
 )
 
 // El preset y su frame: una línea, sin firma propia. El formato
