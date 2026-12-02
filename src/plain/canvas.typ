@@ -10,6 +10,7 @@
 
 #import "/src/core/parts.typ": show-parts
 #import "/src/core/artboard.typ": dimensions
+#import "/src/core/pliego.typ": pliego
 
 // El lienzo: la página del artboard con el papel del tema. Es la base de todo
 // preset; los elementos que nadie consumió se dibujan como su cuerpo.
@@ -17,7 +18,7 @@
 // `hide`: los elementos que otra capa ya dibujó (el `next` del paginador) y no deben salir también en el cuerpo.
 #let canvas(artboard, tm, margin: 0pt, foreground: none, hide: (), content) = {
   let (width, height) = dimensions(artboard)
-  page(width: width, height: height, margin: margin, fill: tm.paper, foreground: foreground, {
+  pliego(width: width, height: height, margin: margin, fill: tm.paper, foreground: foreground, {
     show metadata: it => if type(it.value) == dictionary and it.value.at("kind", default: none) in hide { none } else { show-parts(it) }
     content
   })

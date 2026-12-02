@@ -28,10 +28,18 @@
   if c < 200% {
     page(..n, cuerpo)
   } else {
+    // dentro de `en-caja`: el mismo `page`, como bloque. El margen es el `inset` y el
+    // `foreground` (el paginador) se coloca sobre la página entera, fuera del margen.
     let k = (c - 200%) / 100%
+    let margen = n.at("margin", default: 0pt)
+    if margen == auto { margen = 0pt }
+    let encima = n.at("foreground", default: none)
     scale(
       x: k * 100%, y: k * 100%, reflow: true,
-      block(width: n.width, height: n.height, fill: n.at("fill", default: none), clip: true, cuerpo),
+      block(width: n.width, height: n.height, fill: n.at("fill", default: none), clip: true, {
+        block(width: 100%, height: 100%, inset: margen, cuerpo)
+        if encima != none { place(top + left, block(width: 100%, height: 100%, encima)) }
+      }),
     )
   }
 }
