@@ -17,6 +17,7 @@ podría publicarse como paquete aparte. Las dependencias entre módulos las comp
 | `typography/glitcher.typ` | `color` | pasadas de tinta y ajuste de texto (`azar`, `line`, `stacked`, `paragraph`, `glyph`, `bands`…), de `.labs/Walltypst-Framed/src/engines/`; `typography` lo expone como `glitcher` |
 | `i18n/` | — | nombres de meses y días por idioma (hoy `es`); salieron de `timepiece`. `helpers` suma `days-in-month` |
 | `languages/` | `typography` | texto en latín, griego y hebreo, transliteración e interlineal (`lat`, `gr`, `he`, `translit`, `interlinear`); salió de `idiomas.typ` de v1. No es `i18n` |
+| `blockquotes/` | `color`, `typography`, `languages` | citas como bloques para meter en cualquier página (`editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`, `poetry`, `callout`, `timeline`, `parallel`, `grid` y las piezas `mark`, `rule`, `attribution`, `frame`); salió de `blockquotes.typ` de v1 |
 | `clock/` | `helpers`, `i18n` | la esfera (`dial`), el cielo por hora (`sky`), `parse-date` y el reloj `readout`; salió de `timepiece` y recibe colores y fuentes como argumentos |
 | `calendar/` | `helpers`, `i18n` | un mes en cuadrícula (`month`); salió de `timepiece`, mismos argumentos que `clock` |
 | `topography/` | — | v1 `src/curvas.typ` 0.1.0, sin cambios de código (`campo`, `ventana`, `panorama`: topo, ondas, flujo, paralelas, cinta, órbitas). Salió de `.labs/Walltypst-Framed/src/vendor/` |

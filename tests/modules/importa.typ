@@ -46,3 +46,5 @@ ok
 #assert(type(shapes.bubble) == function and type(shapes.blob) == function, message: "shapes")
 #assert(type(shapes.bubble(side: "right")) == content and type(shapes.ribbon(notch: 10pt)) == content, message: "shapes: bubble y ribbon")
 #for n in ("cloud", "note", "leaf", "speech") { assert(type(shapes.blob(n)) == content, message: "shapes.blob " + n) }
+#import "/src/modules/blockquotes/blockquotes.typ" as blockquotes
+#assert(type(blockquotes.editorial) == function and type(blockquotes.parallel) == function, message: "blockquotes")

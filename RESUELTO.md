@@ -3,6 +3,19 @@
 Lo que fue deuda y ya se cerró, con el porqué. Hermano de `DEUDA.md`, que solo guarda lo que falta.
 Cuando algo de `DEUDA.md` se resuelve, se pasa aquí; la historia fina está en git.
 
+## `social.typ` y `blockquotes.typ` (2 dic 2026)
+
+Se fundieron donde corresponde y se borraron. `canvas` es `frame`; `quote-post`, `cita-canvas` y
+`testimonial-post` son variantes de `social-quote`; `tip-card` es `tip`, `event-post` es `event`,
+`versus-post` y `vs-badge` son `contrast`; el carrusel es `frame(pager:)`; `badge`, `headline`, `subhead` y
+`footer` son los elementos `tag`, `headline`, `subhead` y `brand`; `blob` y `aura-bg` son de `superbg` y
+`blob` de `resources/shapes`. Las citas en bloque (editorial, bar, card, hero, pull, lateral, avatar, hand,
+poetry, callout, timeline, parallel y las piezas `mark`, `rule`, `attribution`, `frame`) son el módulo
+`modules/blockquotes`, con `author`/`work`/`accent` y los roles del tema; `blockquote-definition` es
+`showcase/definicion.typ`. Deprecados sin sustituto: `announce-post`, `stat-card` (con `stat` y `progress`) y
+`poll-story` (una encuesta de story que, como imagen, no se puede votar).
+El contenedor `hard` de `blockquotes.frame` se arregló: v1 lo colapsaba con `height: 100%`.
+
 ## `carrusel` (2 dic 2026)
 
 Lo absorbió `frame`: el topbar y el contador son `pager:`, «Desliza →» es `next`, el numeral de fondo es el
