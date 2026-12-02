@@ -1,5 +1,5 @@
-// Spec, casos 1 y 2 para folio: la forma explícita, el azúcar de lib y un
-// preset pasado como función (caso 1) dan la misma página. Tres páginas idénticas.
+// para folio: la forma explícita, el azúcar de lib y un
+// preset pasado como función dan la misma página. Tres páginas idénticas.
 // Incluye `work` (v1 `referencia`) como argumento y como elemento del cuerpo.
 #import "../src/lib.typ": *
 #import "../src/presets/folio/folio.typ": make as folio-fn

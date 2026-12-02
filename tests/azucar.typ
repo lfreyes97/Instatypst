@@ -1,4 +1,4 @@
-// Spec, caso 2 — el azúcar es exactamente la forma explícita: tres páginas idénticas.
+// el azúcar es exactamente la forma explícita: tres páginas idénticas.
 #import "../src/lib.typ": *
 
 #let plain-az = frame.with(preset: "plain")

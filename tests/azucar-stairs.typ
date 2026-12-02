@@ -1,5 +1,5 @@
-// Spec, casos 1 y 2 para stairs: la forma explícita, el azúcar de lib y un
-// preset pasado como función (caso 1) dan la misma página. Tres páginas idénticas.
+// para stairs: la forma explícita, el azúcar de lib y un
+// preset pasado como función dan la misma página. Tres páginas idénticas.
 // El primero y el segundo no dan artboard: el descriptor declara "story" (el
 // formato de escalera en v1).
 #import "../src/lib.typ": *

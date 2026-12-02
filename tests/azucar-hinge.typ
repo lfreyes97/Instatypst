@@ -1,5 +1,5 @@
-// Spec, casos 1 y 2 para hinge: la forma explícita, el azúcar de lib y un preset
-// pasado como función (caso 1) dan la misma página. Tres páginas idénticas.
+// para hinge: la forma explícita, el azúcar de lib y un preset
+// pasado como función dan la misma página. Tres páginas idénticas.
 #import "../src/lib.typ": *
 #import "../src/presets/hinge/hinge.typ": make as hinge-fn
 

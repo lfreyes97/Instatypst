@@ -7,7 +7,7 @@
 #let largo = [El que tiene entendimiento, calcule el número de la bestia. No pide cómputo, pide sabiduría: ver con claridad lo que el mundo llama prudencia.]
 #let oscuro = (paper: rgb("#141414"), ink: white)
 
-// 1 — el caso mínimo (Spec, caso 4)
+// 1 — el caso mínimo
 #frame[Hola Lola]
 
 // 2 — lo que en v1 era liso por defecto: fondo oscuro, texto ajustado, autor y marca

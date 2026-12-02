@@ -13,7 +13,7 @@ Salida: examples/salidas/exhaustivo-v2/   (ignorada por git)
 
 Por ahora solo `social-quote`. Agregar otro preset es una entrada en ESPACIOS:
 sus ejes, qué ejes definen el control, cómo se escribe la llamada y qué fracción
-del lienzo usa. Cuando exista el catálogo evaluable (DEUDA.md §2.4), los ejes
+del lienzo usa. Cuando exista el catálogo evaluable (DEUDA.md), los ejes
 saldrán de ahí en vez de escribirse a mano.
 
 Su par de la v1 es scripts/exhaustivo-v1.py (carteles.cita-social).

@@ -1,5 +1,5 @@
-// Spec, casos 1 y 2 para event: la forma explícita, el azúcar de lib y un
-// preset pasado como función (caso 1) dan la misma página. Tres páginas idénticas.
+// para event: la forma explícita, el azúcar de lib y un
+// preset pasado como función dan la misma página. Tres páginas idénticas.
 // Incluye elementos como argumentos (`tag:`, `call:`).
 #import "../src/lib.typ": *
 #import "../src/presets/event/event.typ": make as event-fn

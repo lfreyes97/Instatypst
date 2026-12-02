@@ -2,7 +2,7 @@
 //  modules/i18n — nombres de meses y días por idioma
 //
 //  Hoy solo `es`. Un idioma es un diccionario en `languages`; agregar otro es
-//  agregar una entrada (DEUDA.md §5.3: el español es una capa, no un segundo conjunto
+//  agregar una entrada (DEUDA.md: el español es una capa, no un segundo conjunto
 //  de nombres). No importa nada.
 //
 //    month-name(lang, month)            "enero" … "diciembre" (month: 1–12)

@@ -5,8 +5,8 @@ Decididas el 26 de noviembre de 2026. Completan `Instatypst-rework/schema/traduc
 equivoca, **manda este documento**. Un agente que traduce un preset lee la tabla y
 después esto.
 
-Criterios: los de `DEUDA.md` §1.2 (nombra la función, se entiende sin traducir, un
-nombre una cosa, neutro respecto de la voz, no choca con Typst). Y una regla más:
+Criterios: nombra la función, se entiende sin traducir, un nombre una cosa, neutro
+respecto de la voz, no choca con Typst. Y una regla más:
 **no crear un nombre si uno existente ya dice lo mismo**.
 
 ## Elementos nuevos (están en `src/elements.typ`)
@@ -43,7 +43,7 @@ nombre una cosa, neutro respecto de la voz, no choca con Typst). Y una regla má
 | `plano` | `maestra` | `preset:master-grid?` | `preset:major-every` | Cada cuántas celdas va la línea maestra (un número). |
 | `cita-orlada`, `capitulo-orlado`, `pregunta-orlada` | `cadena` | `recurso:chain?` | `preset:chain` | El nombre de un marco de `fleurones.cadenas`, opción del preset mientras el recurso `border` no exista. |
 | `contraste` | `afirma`, `niega` | `elemento:affirms?`, `elemento:denies?` | `tema:affirm`, `tema:deny` (roles propios) | En v1 son los colores de cada panel (`tm.afirma`, `tm.niega`), no contenido. Los roles de cada ítem (`rol: "afirma"`…) siguen en la lista. |
-| `contraste` | `cuerpo-titular` | `propiedad:headline.size?` | `propiedad:headline.size` | Se confirma: el patrón `cuerpo-X` → `X.size` de `DEUDA.md` §1.6. |
+| `contraste` | `cuerpo-titular` | `propiedad:headline.size?` | `propiedad:headline.size` | Se confirma: el patrón `cuerpo-X` → `X.size`. |
 
 ## Reglas que salieron de traducir (tandas 1 y 2)
 
@@ -74,7 +74,7 @@ nombre una cosa, neutro respecto de la voz, no choca con Typst). Y una regla má
 
 ## Lo que sigue sin decidir
 
-- **`lamina`**: el nombre del preset (`slide` o `series`) y `repeat` (`DEUDA.md` §2.1). No se traduce todavía.
+- **`lamina`**: el nombre del preset (`slide` o `series`) y `repeat` (`DEUDA.md`). No se traduce todavía.
 - **Los recursos** (`texture`, `border`, `curves`, `veil`, `shadow`…): sin tabla de
   nombres ni implementación. Mientras tanto, cada preset dibuja lo que v1 dibujaba
   por defecto, por dentro, y lo anota como pendiente (como `bauhaus` con su textura).

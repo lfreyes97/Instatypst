@@ -1,5 +1,5 @@
-// Spec, casos 1 y 2 para timeline: la forma explícita, el azúcar de lib y un
-// preset pasado como función (caso 1) dan la misma página. Tres páginas idénticas.
+// para timeline: la forma explícita, el azúcar de lib y un
+// preset pasado como función dan la misma página. Tres páginas idénticas.
 // Incluye `author` y `work` como argumento y `conclusion` como elemento del cuerpo.
 #import "../src/lib.typ": *
 #import "../src/presets/timeline/timeline.typ": make as timeline-fn

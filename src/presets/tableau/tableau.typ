@@ -189,6 +189,6 @@
   )
 }
 
-// El preset y su frame (Spec, caso 2): una línea, sin firma propia.
+// El preset y su frame: una línea, sin firma propia.
 #let preset = (name: "tableau", make: make, variants: variants, artboard: (1920, 1080))
 #let tableau = frame.with(preset: preset)

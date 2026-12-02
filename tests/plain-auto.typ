@@ -1,4 +1,4 @@
-// plain, variant: auto — un elemento sin reglas se dibuja como su cuerpo (Spec, caso 4):
+// plain, variant: auto — un elemento sin reglas se dibuja como su cuerpo:
 // `#main[Hola]` sale igual que `Hola`, suelto o anidado.
 #import "../src/lib.typ": *
 

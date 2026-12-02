@@ -1,4 +1,4 @@
-// Spec §1.4 — un elemento que el preset reconoce también se pasa como argumento:
+// un elemento que el preset reconoce también se pasa como argumento:
 // `author: [X]` es azúcar de `#author[X]` en el cuerpo. Si están los dos, gana el
 // del cuerpo (como `brand`).
 #import "../src/lib.typ": *

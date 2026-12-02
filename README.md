@@ -99,7 +99,7 @@ demo.typ              catálogo visual (no forma parte del paquete)
 docs/manual.typ       manual narrativo (no forma parte del paquete)
 ornamentos/           catálogo de ornamentos de Fonts/ (no forma parte del paquete)
 Fonts/                fuentes usadas por el proyecto (no forman parte del paquete)
-DEUDA.md              contrato, deuda y lo abierto
+DEUDA.md              lo que falta
 ```
 
 ## Uso

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  core/pager.typ — el paginador de una lámina (DEUDA.md §2.1)
+//  core/pager.typ — el paginador de una lámina (DEUDA.md)
 //
 //  Lo que v1 dibujaba en `lamina`: un contador y, abajo a la derecha, el `next` («Desliza →»)
 //  salvo en la última. Es una capa que el scaffold pone encima del preset; el preset no hace nada.

@@ -15,7 +15,7 @@
 //
 //  Sobre `sky`: durante la hora siguiente al inicio de una franja WallTypst «interpola», pero sobre
 //  arreglos su `mezclar` no mezcla: elige la franja anterior o la nueva según pasen o no de la mitad.
-//  Aquí se replica ese comportamiento (DEUDA.md §6, `hora-del-dia`).
+//  Aquí se replica ese comportamiento (DEUDA.md, `hora-del-dia`).
 // ─────────────────────────────────────────────────────────────
 
 #import "/src/modules/helpers/helpers.typ": legible

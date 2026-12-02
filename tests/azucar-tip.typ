@@ -1,4 +1,4 @@
-// Spec, casos 1 y 2 para tip: la forma explícita, el azúcar de lib y un preset pasado
+// para tip: la forma explícita, el azúcar de lib y un preset pasado
 // como función dan la misma página. Tres páginas idénticas.
 #import "../src/lib.typ": *
 #import "../src/presets/tip/tip.typ": make as tip-fn

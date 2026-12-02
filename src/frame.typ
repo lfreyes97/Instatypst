@@ -21,10 +21,10 @@
 //
 //  Cada preset del paquete exporta su frame, y es una sola línea:
 //    #let swiss = frame.with(preset: preset)
-//  Así el azúcar es la forma explícita por construcción (`DEUDA.md` §1.5, caso 2). Que
-//  ningún preset del paquete se desvíe lo vigilan las reglas de capas (`DEUDA.md` §2.5); lo que haga quien
+//  Así el azúcar es la forma explícita por construcción. Que
+//  ningún preset del paquete se desvíe lo vigilan las reglas de capas (`DEUDA.md`); lo que haga quien
 //  usa el paquete en su propio espacio es cosa suya.
-//  `repeat` no está (`DEUDA.md` §2.1: espera a `topography`).
+//  `repeat` no está (`DEUDA.md`: espera a `topography`).
 // ─────────────────────────────────────────────────────────────
 
 #import "/src/core/artboard.typ": resolve-artboard

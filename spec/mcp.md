@@ -36,7 +36,7 @@ use la librería de Weft; no es parte de esta versión (§9).
    escribe un modelo, y nada de lo que escribe se interpola a mano en el Typst (el
    «escapado seguro» que el README del CLI ya promete).
 2. **Una sola forma.** Toda pieza es `frame(preset:, variant:, artboard:, theme:,
-   accent:, brand:, ..options)[elementos]` (DEUDA §1.5). Los presets no tienen
+   accent:, brand:, ..options)[elementos]`. Los presets no tienen
    firma propia, así que el servidor no necesita una tabla por preset: es el fin
    del `firmas.json` de v1 **(a verificar: contenido de `instatypst-piece`)**.
 3. **El catálogo es la fuente de verdad.** Qué presets, variantes, elementos y
@@ -96,15 +96,15 @@ Es el único dato que entra por el servidor. Se serializa como JSON.
 }
 ```
 
-| Campo | Significado | Contrato |
-|---|---|---|
-| `preset` | Nombre del catálogo. Omitido o `null` equivale a `plain` | DEUDA §1.5, caso 4 |
-| `variant` | Variante del preset; `null` es `auto` | caso 3 |
-| `artboard` | Nombre de `formats` (`retrato`, `cuadrado`, `instagram`, `story`, `twitter`, `linkedin`) o `[ancho, alto]`; `null` es el formato del preset, o `retrato` | caso 4 |
+| Campo | Significado |
+|---|---|
+| `preset` | Nombre del catálogo. Omitido o `null` equivale a `plain` |
+| `variant` | Variante del preset; `null` es `auto` |
+| `artboard` | Nombre de `formats` (`retrato`, `cuadrado`, `instagram`, `story`, `twitter`, `linkedin`) o `[ancho, alto]`; `null` es el formato del preset, o `retrato` |
 | `theme` | Roles de color; un tema parcial se completa con el del preset. Cada valor es un color (`#rrggbb`), un nombre de rol o una referencia al catálogo de paletas (`tw4-amber-400`, `rx-tomato-9-dark`, `oc-grape-5`) | §1.7 |
 | `accent`, `brand` | Como en `frame` | |
-| `options` | Opciones del preset, con los nombres del catálogo. Un nombre que el preset no acepta es un error, no se descarta | §1.4 |
-| `elements` | Mapa nombre → contenido. Los nombres son los de `spec/vocabulario.md`. Un elemento que el preset no reconoce **no** es un error del contrato (se dibuja como contenido suelto), pero el servidor lo avisa (§7) | §1.4 |
+| `options` | Opciones del preset, con los nombres del catálogo. Un nombre que el preset no acepta es un error, no se descarta |
+| `elements` | Mapa nombre → contenido. Los nombres son los de `spec/vocabulario.md`. Un elemento que el preset no reconoce **no** es un error (se dibuja como contenido suelto), pero el servidor lo avisa (§7) |
 
 **Contenido de un elemento.** Es **texto plano** por defecto. Para lo mínimo que un
 cartel necesita, la cadena admite una forma estructurada en lugar de Typst:
@@ -197,7 +197,7 @@ si el contraste texto/fondo es bajo, como hace hoy `extract --suggest-accent`.
 | `a`, `b`: colores | `wcag: number`, `aa: bool`, `aaa: bool` y, si está habilitado, `lc` |
 
 `lc` solo se devuelve si el paquete lo trae y está habilitado: está dentro de V2 con la
-licencia del original (DEUDA §3.4). Cuando esa
+licencia del original (DEUDA). Cuando esa
 decisión se cierre, este campo se mantiene o se retira.
 
 ### `fonts`
@@ -241,11 +241,11 @@ Hay dos cosas que decidir antes de implementarlo:
    compilar. Sirve como **segunda opinión** en las pruebas (§10): ambos deben coincidir.
 
 El catálogo tiene tres consumidores: este servidor, la documentación comprobable
-(DEUDA §2.4) y el módulo i18n (la columna `es` de los elementos).
+(DEUDA) y el módulo i18n (la columna `es` de los elementos).
 
 ## 7. Errores y diagnósticos
 
-El contrato dice que el único error posible es el de sintaxis (DEUDA §1.4), pero en
+`frame` solo da error de sintaxis, pero en
 la frontera del servidor un nombre desconocido **sí** es un problema, porque quien
 escribe es un modelo y una errata no debe pasar en silencio (lo que `frame` ya hace
 con los argumentos que no reconoce). Todo se devuelve como `Issue`:
@@ -298,7 +298,7 @@ con los argumentos que no reconoce). Todo se devuelve como `Issue`:
   falta, será una herramienta que use la librería de Weft en proceso, no una copia.
   Requiere que Weft separe un `lib.rs`.
 - **Español.** Los nombres son los de V2, en inglés. Cuando exista el módulo i18n
-  (DEUDA §5.3), `catalog` puede devolver la columna `es` y la pieza aceptar alias.
+  (DEUDA), `catalog` puede devolver la columna `es` y la pieza aceptar alias.
 - **Recursos y prompts MCP.** Dos candidatos baratos: `instatypst://vocabulary`
   (`spec/vocabulario.md`) y `instatypst://catalog`. No son necesarios para la primera
   versión.
@@ -354,5 +354,5 @@ nombres.
 - **`lc` en `contrast`** (§5).
 - **Nombres de las herramientas:** en inglés, como el resto de la API, o en español,
   como las del servidor viejo (`compilar`, `renderizar`).
-- **`brand` y `accent`** siguen sin decidir como elemento o recurso (DEUDA §3.3); la
+- **`brand` y `accent`** siguen sin decidir como elemento o recurso (DEUDA); la
   pieza los trata como argumentos de `frame`, que es lo que son hoy.

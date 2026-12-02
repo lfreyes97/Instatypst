@@ -1,5 +1,5 @@
-// Spec, casos 1 y 2 para leaves: la forma explícita, el azúcar de lib y un
-// preset pasado como función (caso 1) dan la misma página. Tres páginas idénticas.
+// para leaves: la forma explícita, el azúcar de lib y un
+// preset pasado como función dan la misma página. Tres páginas idénticas.
 #import "../src/lib.typ": *
 #import "../src/presets/leaves/leaves.typ": make as leaves-fn
 

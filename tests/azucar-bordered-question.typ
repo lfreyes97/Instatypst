@@ -1,4 +1,4 @@
-// Spec, casos 1 y 2 para bordered-question: la forma explícita, el azúcar de lib y
+// para bordered-question: la forma explícita, el azúcar de lib y
 // un preset pasado como función dan la misma página. Tres páginas idénticas.
 #import "../src/lib.typ": *
 #import "../src/presets/bordered-question/bordered-question.typ": make as bordered-question-fn

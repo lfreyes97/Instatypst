@@ -1,4 +1,4 @@
-// Spec §1.4 — en leaves nada es obligatorio: sin `headline`, el contenido suelto es
+// en leaves nada es obligatorio: sin `headline`, el contenido suelto es
 // el título (1 == 2); el cuerpo vacío compila; `tag` en una variante que no es
 // "flower" no es un error, llega como contenido suelto.
 #import "../src/lib.typ": *

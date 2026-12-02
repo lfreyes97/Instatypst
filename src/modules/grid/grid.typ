@@ -5,7 +5,7 @@
 //  `lay`, `contenedor`, `celda`), no copia literal: en wall.typ viven dentro del
 //  monolito y leen `p`, `W`, `H` y `u` globales; aquí son parámetros. La lógica
 //  no cambia. Ahora es el módulo `grid`: no importa nada. Falta unirlo con la
-//  mecánica de columnas de `swiss` (hoy `_columns` privado, sin filas ni sangrado) o con `put` (Spec, caso 7).
+//  mecánica de columnas de `swiss` (hoy `_columns` privado, sin filas ni sangrado) o con `put`.
 //
 //    reticula(width, height, u, layout) → celda(g) → (x:, y:, w:, h:)
 //

@@ -1,10 +1,9 @@
 # Vocabulario de elementos
 
 Fuente única de los nombres de los elementos de texto de Instatypst v2.
-`DEUDA.md` §1 resume el contrato; aquí están las definiciones completas, los
-nombres anteriores y las razones de lo descartado. Este Markdown es el
+Aquí están las definiciones completas, los nombres anteriores y las razones de lo descartado. Este Markdown es el
 documento legible; su comprobación automática (`verificar`) está pendiente
-(`DEUDA.md` §2.5).
+(`DEUDA.md`).
 
 ## Elementos
 
@@ -97,15 +96,10 @@ y tampoco choca.
 
 ## Reglas
 
-Cuando exista `verificar` (`DEUDA.md` §2.5), comprobará al compilar:
+Cuando exista `verificar` (`DEUDA.md`), comprobará al compilar:
 
 1. ningún nombre está a la vez escogido y descartado;
 2. todo nombre con `antes` lo exporta algún preset migrado;
 3. lo marcado `std` existe en Typst, y los alias no chocan con Typst ni con un
    elemento;
 4. los choques reales son exactamente los declarados en `choques-std`.
-
-Las dos reglas de cobertura de bloques («todo bloque citado existe y todo
-bloque del contrato tiene nombre») desaparecieron junto con
-`schema/firmas.json`: ese inventario pertenecía a los presets de v1 y no
-describe el contrato de `frame`.

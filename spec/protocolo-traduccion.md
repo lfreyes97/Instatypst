@@ -1,17 +1,14 @@
 # Protocolo de traducción de un preset de v1
 
 Para quien traduce a V2 un preset que aún está en v1 (persona o agente). Es lo
-aprendido con `swiss`, `plain` "post" y `bauhaus`. Si algo de aquí choca con
-`DEUDA.md` §1, manda `DEUDA.md`.
+aprendido con `swiss`, `plain` "post" y `bauhaus`.
 
 ## Leer antes
 
-1. `DEUDA.md` §1: la ontología (§1.1), los criterios de nombres (§1.2), las reglas
-   (§1.4), los casos 1–4 (§1.5), el tamaño y la unidad `u` (§1.6) y el tema (§1.7).
-2. `spec/vocabulario.md` y `src/elements.typ`: los únicos nombres de elementos.
-3. `spec/decisiones-traduccion.md`: **manda sobre cualquier tabla** donde esta tenga
+1. `spec/vocabulario.md` y `src/elements.typ`: los únicos nombres de elementos.
+2. `spec/decisiones-traduccion.md`: **manda sobre cualquier tabla** donde esta tenga
    `?` o se equivoque.
-4. `src/plain/scaffold.typ` (la base) y `src/presets/bauhaus/bauhaus.typ` (el modelo:
+3. `src/plain/scaffold.typ` (la base) y `src/presets/bauhaus/bauhaus.typ` (el modelo:
    escala `k`, roles propios, textura pendiente, elementos como argumentos).
    `src/presets/swiss/swiss.typ` es el otro modelo.
 5. El preset en v1: está en la rama `main` y en la etiqueta `v1-final`. Se lee con
@@ -38,7 +35,7 @@ aprendido con `swiss`, `plain` "post" y `bauhaus`. Si algo de aquí choca con
   dibuja siempre, por dentro; si v1 permitía apagarlo, se anota como pendiente.
 - **Escala `k`.** Se conserva la escala de v1 (normalmente
   `k = mín(ancho/1080, alto/1350)`) para lograr la paridad; pasar a `u` es ajuste fino
-  posterior (`DEUDA.md` §3.1). Los números de la API (`main(size: 62)`) son `u` vía
+  posterior (`DEUDA.md`). Los números de la API (`main(size: 62)`) son `u` vía
   `ctx.len`.
 - **Fuentes** por `fonts` / `default-fonts` del scaffold. Si ninguna pareja de
   `src/modules/typography/font-pairings.typ` trae las familias de v1, no se agrega una:

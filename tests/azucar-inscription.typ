@@ -1,4 +1,4 @@
-// Spec, casos 1 y 2: los renders V2 (explícito y azúcar) del mismo contenido
+// : los renders V2 (explícito y azúcar) del mismo contenido
 // que los casos de paridad: la cita larga, Bilderdijk y _Oprakeling_.
 // El render v1 de ese mismo contenido está en tests/harness/ref/epigrafe.typ,
 // página 14 (estilo `luto`). Aquí solo hay sintaxis V2.

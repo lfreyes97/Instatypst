@@ -1,4 +1,4 @@
-// Spec, caso 4 — `preset` y `artboard` en auto, y el cuerpo vacío es válido.
+// `preset` y `artboard` en auto, y el cuerpo vacío es válido.
 #import "../src/lib.typ": *
 
 #frame[]

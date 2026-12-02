@@ -1,4 +1,4 @@
-// Propuesta: la API pública de recursos que `lib` exportaría (DEUDA.md §2.3).
+// Propuesta: la API pública de recursos que `lib` exportaría (DEUDA.md).
 // Los nombres son los de v1, para que `#import "@local/instatypst:0.1.0": fleurones` siga igual.
 #import "/src/modules/fleurones/fleurones.typ" as fleurones
 #import "/src/modules/superbg/lib.typ" as superbg

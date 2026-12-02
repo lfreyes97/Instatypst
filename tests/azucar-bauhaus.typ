@@ -1,5 +1,5 @@
-// Spec, casos 1 y 2 para bauhaus: la forma explícita, el azúcar de lib y un
-// preset pasado como función (caso 1) dan la misma página. Tres páginas idénticas.
+// para bauhaus: la forma explícita, el azúcar de lib y un
+// preset pasado como función dan la misma página. Tres páginas idénticas.
 #import "../src/lib.typ": *
 #import "../src/presets/bauhaus/bauhaus.typ": make as bauhaus-fn
 

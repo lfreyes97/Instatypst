@@ -1,5 +1,5 @@
-// Spec, casos 1 y 2 para proof: la forma explícita, el azúcar de lib y un
-// preset pasado como función (caso 1) dan la misma página. Tres páginas idénticas.
+// para proof: la forma explícita, el azúcar de lib y un
+// preset pasado como función dan la misma página. Tres páginas idénticas.
 // Incluye la entrada (`headline`) y los elementos como argumentos.
 #import "../src/lib.typ": *
 #import "../src/presets/proof/proof.typ": make as proof-fn

@@ -59,5 +59,5 @@
 // decidido el 27 nov 2026 (escala-versiculos de WallTypst): una escala graduada con un punto marcado. Sin cuerpo:
 // `total` (cuántas marcas) y `current` (cuál se destaca).
 #let ruler(..props) = _parts.part("ruler", none, ..props)
-// El paginador de `frame(pager:)`: sin cuerpo; `index` y `total` si la cuenta es manual (DEUDA.md §2.1).
+// El paginador de `frame(pager:)`: sin cuerpo; `index` y `total` si la cuenta es manual (DEUDA.md).
 #let pager(..props) = _parts.part("pager", none, ..props)
