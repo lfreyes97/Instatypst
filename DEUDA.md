@@ -5,13 +5,14 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 ## Para llegar a `main`
 - README y CHANGELOG mínimos, versión `0.2.0`, subir los commits.
 - `demo.typ` y `docs/manual.typ` rotos: arreglar o marcar.
-- Salvar de v1: `social`, `blockquotes`, lámina de definición de `carrusel`, `articulo`, `mesa`.
+- Salvar de v1: `social`, `blockquotes`.
 - `lc` (¿basta el renombrado antes de redistribuir?) y la nota de crédito de IM Fell (`fleurones.credito`).
 
 ## Por traducir de v1
 - `articulo` y `mesa`: ya movidos a `showcase/` (ejemplos de lo que se hace fuera de `#frame[]`). Falta reescribir sus `#import` contra la API pública (`make-theme` y `fondo-editorial` se quedan en `showcase/articulo/`; `mesa` aún importa `carteles/_temas.typ`).
 - `social.typ` → presets; fundir `tip-card`/`tip`, `event-post`/`event`, `versus-post`/`contrast`.
-- `blockquotes` → se funde con `quotation`. `carrusel` → falta la lámina de «definición».
+- `blockquotes` → se funde con `quotation`.
+- `showcase/definicion.typ` (la lámina de «definición» de `carrusel`): ver cómo se comporta; si se repite, promoverla a variante de `plain` o a preset (la pronunciación y el origen no tienen elemento con nombre).
 - Solo en `09e5fff`: `lamina`, `marca`, `estilo`, `consejo`, `evento`, `contraste`, `firmas`. `marca` es un recurso (`brand`).
 - Borrable (ya traducido): `carteles.typ`, `carteles/` (salvo `_temas.typ`), `escalera`, `esquela`, `folio`, `gozne`, `linea-tiempo`, `orlas`, `plano`.
 

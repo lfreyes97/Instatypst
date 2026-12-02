@@ -3,6 +3,13 @@
 Lo que fue deuda y ya se cerró, con el porqué. Hermano de `DEUDA.md`, que solo guarda lo que falta.
 Cuando algo de `DEUDA.md` se resuelve, se pasa aquí; la historia fina está en git.
 
+## `carrusel` (2 dic 2026)
+
+Lo absorbió `frame`: el topbar y el contador son `pager:`, «Desliza →» es `next`, el numeral de fondo es el
+elemento `numeral` y la marca del pie es `brand`. La lámina de «definición» es contenido libre sobre `plain`:
+`showcase/definicion.typ`. El fondo continuo entre láminas es `repeat`, que espera a `topography`.
+`src/carrusel.typ` se borró.
+
 ## `lamina` y el paginador (30 nov 2026)
 
 No es un preset ni lleva nombre propio: `frame` ya
