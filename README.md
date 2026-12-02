@@ -5,21 +5,18 @@ redes sociales, letras capitulares y bloques de cita bíblica.
 
 ## Documentación
 
-- **`demo.pdf`** — catálogo visual de todo lo exportado por `src/lib.typ` (lo que *se ve*). Fuente: `demo.typ`.
-- **`docs/manual.pdf`** — manual narrativo (cómo *se usa*): instalación, `theme` API, paletas, tipografía, capitulares, editorial, escritura, idiomas, canvas/componentes, plantillas y blockquotes. Fuente: `docs/manual.typ`.
+- **Demo y manual de v2** — pendientes: el catálogo visual se rehace sobre la API v2 y el manual se escribe con Weft. Los de v1 quedaron en `examples-v1/demo.typ` y `examples-v1/manual.typ`; ya no compilan contra esta rama.
 - **`ornamentos/ornamentos.pdf`** — catálogo de ornamentos tipográficos (fleurons, estrellas, manos, flechas, la floritura-alfabeto de Orments…) presentes en `Fonts/`. Todo el subsistema vive junto en `ornamentos/`: fuente `ornamentos.typ`, datos `ornamentos.json`, escáner `catalogar-ornamentos.py` — ver `ornamentos/README.md`.
 
 Compilar cualquiera de ellos:
 
 ```bash
-typst compile --root . --font-path Fonts demo.typ
-typst compile --root . --font-path Fonts docs/manual.typ
 typst compile --root . --font-path Fonts ornamentos/ornamentos.typ
 ```
 
 Con el entorno de Nix (ver abajo) no hace falta `--root`/`--font-path`:
 ya quedan fijos por variable de entorno, así que basta
-`typst compile demo.typ`.
+`typst compile ornamentos/ornamentos.typ`.
 
 ## Entorno de desarrollo con Nix
 
@@ -38,7 +35,7 @@ direnv allow       # entra sola cada vez que hagas `cd` al repo (usa .envrc)
 ```
 
 Adentro, `TYPST_ROOT`/`TYPST_FONT_PATHS` ya apuntan a este repo y a
-`Fonts/`, así que `typst compile demo.typ` funciona sin flags. Nota: no
+`Fonts/`, así que `typst compile ornamentos/ornamentos.typ` funciona sin flags. Nota: no
 se probó `nix develop` en este repo todavía (revisa que resuelvan los
 paquetes `nerd-fonts.*` — nixpkgs reestructuró ese paquete en 2024, ver
 comentario en `flake.nix` si tu versión de nixpkgs usa otros nombres).
@@ -95,8 +92,7 @@ src/                  código del paquete (entrypoint: src/lib.typ)
     fleurones/          orlas, guardas y viñetas
 spec/                 vocabulario de elementos, decisiones, protocolo y spec del MCP
 tests/                pruebas de los módulos y del núcleo
-demo.typ              catálogo visual (no forma parte del paquete)
-docs/manual.typ       manual narrativo (no forma parte del paquete)
+examples-v1/          demos, manual y ejemplos de v1 (no compilan contra esta rama)
 ornamentos/           catálogo de ornamentos de Fonts/ (no forma parte del paquete)
 Fonts/                fuentes usadas por el proyecto (no forman parte del paquete)
 DEUDA.md              lo que falta

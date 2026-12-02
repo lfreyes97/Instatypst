@@ -4,14 +4,13 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 
 ## Para llegar a `main`
 - README y CHANGELOG mínimos, versión `0.2.0`, subir los commits.
-- `demo.typ` y `docs/manual.typ` rotos: arreglar o marcar.
-- Salvar de v1: `social`, `blockquotes`.
+- `demo.typ` y `docs/manual.typ` son de v1: no se arreglan, se rehacen. `demo.typ` nuevo (catálogo de presets, módulos y `showcase/`, sobre la API v2); el manual, con Weft. Los de v1 están en `examples-v1/` (`demo.typ`, `manual.typ`); el README ya no los presenta como vigentes.
 - `lc` (¿basta el renombrado antes de redistribuir?) y la nota de crédito de IM Fell (`fleurones.credito`).
 
 ## Por traducir de v1
 - `articulo` y `mesa`: ya movidos a `showcase/` (ejemplos de lo que se hace fuera de `#frame[]`). Falta reescribir sus `#import` contra la API pública (`make-theme` y `fondo-editorial` se quedan en `showcase/articulo/`; `mesa` aún importa `carteles/_temas.typ`).
-- `social.typ` → presets; fundir `tip-card`/`tip`, `event-post`/`event`, `versus-post`/`contrast`.
-- `blockquotes` → se funde con `quotation`.
+- Recursos que `social.typ` y `blockquotes.typ` dejaron sin destino: `initials` (el avatar, hoy local a `blockquotes.avatar`), `rubric` (`divider` y `bq-rule`, hoy `blockquotes.rule`) y `quote-mark` (`bq-mark`, hoy `blockquotes.mark`). `gradient-bg` y `bg` no se portaron: un fondo liso o en degradado es el tema o `superbg`.
+- `blockquotes`: `parallel` es de `languages` o de `blockquotes` (usa `gr` y `he`); `callout` en `variant: "warn"` trae un amarillo fijo.
 - `showcase/definicion.typ` (la lámina de «definición» de `carrusel`): ver cómo se comporta; si se repite, promoverla a variante de `plain` o a preset (la pronunciación y el origen no tienen elemento con nombre).
 - Solo en `09e5fff`: `lamina`, `marca`, `estilo`, `consejo`, `evento`, `contraste`, `firmas`. `marca` es un recurso (`brand`).
 - Borrable (ya traducido): `carteles.typ`, `carteles/` (salvo `_temas.typ`), `escalera`, `esquela`, `folio`, `gozne`, `linea-tiempo`, `orlas`, `plano`.
