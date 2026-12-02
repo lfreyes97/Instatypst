@@ -3,6 +3,24 @@
 Lo que fue deuda y ya se cerró, con el porqué. Hermano de `DEUDA.md`, que solo guarda lo que falta.
 Cuando algo de `DEUDA.md` se resuelve, se pasa aquí; la historia fina está en git.
 
+## Traducción de los nombres al inglés (2 dic 2026)
+
+El núcleo es inglés; el español será una tabla de alias encima (`i18n`, pendiente). Traducido, con las 269 láminas de
+la suite y las 41 de `examples/walltypst` idénticas antes y después:
+
+- **Formatos** `portrait`, `square`; **temas** `swiss`, `sheet`, `night`; **parejas** (`editorial-classic`, `modern-geometric`,
+  `versatile-sans`…); **variantes de `inscription`** (`vellum`, `title-page`, `headstone`, `epistle`, `cartouche`, `leaves`,
+  `arches`, `mesh`, `lines`, `chalkboard`, `stained-glass`, `mourning`, `sunrise`).
+- **Orlas**: `border: "full" | "top" | "bottom" | "top-bottom" | "left" | "right" | "sides" | "column" | "none"`, las 20 cadenas
+  (`chain: "ogees"`, `"fleurs-de-lis"`…), temas `wine` y `paper`; **`fleurones`**: `border`, `band`, `ornament`, `rosette`,
+  `separator`, `headpiece`, `tailpiece`, `strip`, `divider`, `frieze`…, con `width`, `height`, `thickness`, `gap`.
+- **`dropcap`**, `ornate-dropcap`, `ornate-initial` (`letter`, `height`, `justify`, `gap`, `indent`, `depth`, `style: "one-ink" | "inverted"
+  | "rubricated" | "theme"`); **`topography`** (`field`, `window`, `kinds`; sin el alias `curvas`); **`superbg`** (`bg-solid`, `bg-gradient`,
+  `bg-pattern`…, `layers`, `kind`, `colors`, `opacity`…, presets como `sunrise`, `night`, `cream-paper`); `random`, `random-between`,
+  `layout-grid`; aspecto `landscape`/`ultrawide`.
+- El alias `fondo` de `superbg` se quitó (el español irá en `i18n`). Un nombre viejo da error.
+- No se renombra dentro de textos SVG: el id del filtro de `dropcap` sigue siendo `desgaste`.
+
 ## `social.typ` y `blockquotes.typ` (2 dic 2026)
 
 Se fundieron donde corresponde y se borraron. `canvas` es `frame`; `quote-post`, `cita-canvas` y

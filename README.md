@@ -90,7 +90,7 @@ src/                  código del paquete (entrypoint: src/lib.typ)
     color/              temas, paletas, derivación y contraste
     typography/         fuentes, tokens y parejas tipográficas
     superbg/            fondos componibles
-    fleurones/          orlas, guardas y viñetas
+    fleurones/          orlas, bandas y ornamentos
 spec/                 vocabulario de elementos, decisiones, protocolo y spec del MCP
 tests/                pruebas de los módulos y del núcleo
 examples-v1/          demos, manual y ejemplos de v1 (no compilan contra esta rama)
@@ -155,7 +155,7 @@ typst compile --root . --font-path Fonts carpeta/pieza.typ
   de artboard
 - `version`
 
-Los recursos no salen de `lib.typ`: `capitular`, `fleurones`, `superbg` y las
+Los recursos no salen de `lib.typ`: `dropcap`, `fleurones`, `superbg` y las
 paletas se importan desde su módulo, por ejemplo
 `#import "/src/modules/superbg/lib.typ": superbg`.
 
@@ -163,8 +163,8 @@ paletas se importan desde su módulo, por ejemplo
 
 `superbg` es un módulo independiente (`src/modules/superbg/`): no importa nada del
 resto del paquete. Tiene tres niveles, con una sola puerta: fondos preconstruidos
-por nombre, constructores por tipo (`bg-aura`, `bg-malla`, `bg-olas`, `bg-topo`,
-`bg-patron`, `bg-papel`…) y un motor que mezcla capas en una llamada.
+por nombre, constructores por tipo (`bg-aura`, `bg-mesh`, `bg-waves`, `bg-topo`,
+`bg-pattern`, `bg-paper`…) y un motor que mezcla capas en una llamada.
 `superbg-page` lo pone en una página con el contenido encima:
 
 ```typst
@@ -174,11 +174,11 @@ por nombre, constructores por tipo (`bg-aura`, `bg-malla`, `bg-olas`, `bg-topo`,
   #text(fill: white, size: 80pt)[Fondo de marca]
 ]
 
-#superbg-page((capas: (
-  (tipo: "gradiente", from: rgb("#1c1917"), to: rgb("#7c2d12")),
-  (tipo: "aura", colores: (rgb("#f59e0b"), rgb("#ea580c"))),
-  (tipo: "patron", patron: "dots", color: white, opacidad: 12%),
-  (tipo: "vignette", intensidad: 28%),
+#superbg-page((layers: (
+  (kind: "gradient", from: rgb("#1c1917"), to: rgb("#7c2d12")),
+  (kind: "aura", colors: (rgb("#f59e0b"), rgb("#ea580c"))),
+  (kind: "pattern", pattern: "dots", color: white, opacity: 12%),
+  (kind: "vignette", intensity: 28%),
 )), size: sizes.instagram)[
   #text(fill: white, size: 80pt)[Fondo de marca]
 ]

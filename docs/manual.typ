@@ -18,11 +18,11 @@
 #import "../src/modules/blockquotes/blockquotes.typ" as bq
 #import "../src/modules/languages/languages.typ": lat, gr, he, translit, interlinear
 #import "../src/modules/fleurones/fleurones.typ" as fleurones
-#import "../src/resources/dropcaps/dropcaps.typ": capitular
+#import "../src/resources/dropcaps/dropcaps.typ": dropcap
 #import "../showcase/definicion.typ": definicion
 
 #let escope = dictionary(lib) + (bq: bq, lat: lat, gr: gr, he: he, translit: translit, interlinear: interlinear,
-  capitular: capitular, definicion: definicion, fleurones: fleurones)
+  dropcap: dropcap, definicion: definicion, fleurones: fleurones)
 #let evaluar(codigo) = {
   let sin = codigo.split("\n").filter(l => not l.starts-with("#import")).join("\n")
   // el justificado y el interlineado del manual no deben colarse en las láminas
@@ -138,7 +138,7 @@ en el archivo son un PDF de cuatro páginas.
 
 #tabla(
   [*El preset*], [`preset: "swiss"` — el estilo. Hay 26 (ver «Presets»).],
-  [*La variante*], [`variant: "luto"` — un aspecto del mismo preset. Algunos presets traen decenas.],
+  [*La variante*], [`variant: "mourning"` — un aspecto del mismo preset. Algunos presets traen decenas.],
   [*El formato*], [`artboard: "story"` — el tamaño de la lámina.],
   [*El contenido*], [los elementos: `#tag[…]`, `#main[…]`, `#author[…]`…],
   [*El color y la letra*], [`theme:`, `accent:`, `fonts:`.],
@@ -221,7 +221,7 @@ El color es un *tema*: cinco roles.
 Si no das `quiet` ni `guide`, se derivan de `paper` e `ink`. `theme:` acepta el nombre de un tema, o un diccionario
 con los roles que quieras cambiar (los demás quedan como los trae el preset). `accent:` es un atajo para el acento.
 
-#ejemplo("#swiss(theme: \"noche\", artboard: \"square\")[
+#ejemplo("#swiss(theme: \"night\", artboard: \"square\")[
   #tag[TEMA NOCHE]
   #main[Cambiar de tema cambia todo el color.]
 ]", w: 1080, h: 1080, ancho: 4cm)
@@ -239,7 +239,7 @@ el de `bordered-quote` es vino); `theme:` lo cambia.
 `fonts:` elige la tipografía: una pareja con nombre o un diccionario de roles (`display`, `body`, `mono`, `hand`,
 `annotation`). Parejas incluidas: #pairings.keys().map(k => n(k)).join([, ]).
 
-#codigo("#swiss(fonts: \"editorial-clasico\")[…]\n#swiss(fonts: (display: \"Bebas Neue\", body: \"Inter\"))[…]")
+#codigo("#swiss(fonts: \"editorial-classic\")[…]\n#swiss(fonts: (display: \"Bebas Neue\", body: \"Inter\"))[…]")
 
 Un nombre que no sea de la tabla se toma como una familia de Typst, y las que traen los presets vienen en `Fonts/`.
 
@@ -357,10 +357,10 @@ Estilos: `editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`
 
 == Capitulares y ornamentos
 
-`capitular` pone la letra inicial grande, y `fleurones` trae orlas, guardas y ornamentos.
+`dropcap` pone la letra inicial grande, y `fleurones` trae orlas, bandas y ornamentos.
 
-#ejemplo-bloque("#import \"/src/resources/dropcaps/dropcaps.typ\": capitular
-#capitular(alto: 2)[En el principio creó Dios los cielos y la tierra. Y la tierra estaba desordenada y vacía.]")
+#ejemplo-bloque("#import \"/src/resources/dropcaps/dropcaps.typ\": dropcap
+#dropcap(height: 2)[En el principio creó Dios los cielos y la tierra. Y la tierra estaba desordenada y vacía.]")
 
 == Más módulos
 
@@ -369,7 +369,7 @@ Estilos: `editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`
   n("typography"), [Fuentes, parejas tipográficas y ajuste de texto.],
   n("superbg"), [Fondos: auras, degradados, tramas de puntos, viñetas.],
   n("topography"), [Curvas de nivel, ondas y flujos para fondos.],
-  n("fleurones"), [Orlas, guardas, viñetas y ornamentos.],
+  n("fleurones"), [Orlas, bandas y ornamentos.],
   n("calendar"), [Un mes en cuadrícula.],
   n("clock"), [La esfera, el cielo por hora y el reloj digital.],
   n("i18n"), [Nombres de meses y días por idioma (hoy, español).],
@@ -388,7 +388,7 @@ la lámina, resuelve el tema y las fuentes, lee los elementos) y las reglas devu
 
 #let mi-preset(body, artboard: (1080, 1080), theme: auto, accent: auto, brand: none, fonts: auto, ..elements) = scaffold(
   body, artboard: artboard, theme: theme, accent: accent, brand: brand, fonts: fonts,
-  default-theme: \"suizo\", default-fonts: none,
+  default-theme: \"swiss\", default-fonts: none,
   known: (\"main\",), fn: \"mi-preset\", elements: elements,
   rules: ctx => {
     let main = ctx.parts.at(\"main\", default: none)

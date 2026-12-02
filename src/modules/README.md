@@ -20,8 +20,8 @@ podría publicarse como paquete aparte. Las dependencias entre módulos las comp
 | `blockquotes/` | `color`, `typography`, `languages` | citas como bloques para meter en cualquier página (`editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`, `poetry`, `callout`, `timeline`, `parallel`, `grid` y las piezas `mark`, `rule`, `attribution`, `frame`); salió de `blockquotes.typ` de v1 |
 | `clock/` | `helpers`, `i18n` | la esfera (`dial`), el cielo por hora (`sky`), `parse-date` y el reloj `readout`; salió de `timepiece` y recibe colores y fuentes como argumentos |
 | `calendar/` | `helpers`, `i18n` | un mes en cuadrícula (`month`); salió de `timepiece`, mismos argumentos que `clock` |
-| `topography/` | — | v1 `src/curvas.typ` 0.1.0, sin cambios de código (`campo`, `ventana`, `panorama`: topo, ondas, flujo, paralelas, cinta, órbitas). Salió de `.labs/Walltypst-Framed/src/vendor/` |
-| `grid/` | — | extracción de `WallTypst/templates/wall.typ` L331–393 (`reticula`: columnas × filas, zona segura, sangrado), tag `snapshot-pre-diseccion`. Salió de `vendor/` |
+| `topography/` | — | v1 `src/curvas.typ` 0.1.0, sin cambios de código (`field`, `window`, `panorama`: topo, waves, flow, parallels, ribbon, orbits). Salió de `.labs/Walltypst-Framed/src/vendor/` |
+| `grid/` | — | extracción de `WallTypst/templates/wall.typ` L331–393 (`layout-grid`: columnas × filas, zona segura, sangrado), tag `snapshot-pre-diseccion`. Salió de `vendor/` |
 
 `preset-swiss/lib/` es la fuente de verdad de color y tipografía (las copias en
 `src/` y `core/color/` del rework son más viejas). Se copió el 26 de noviembre de
