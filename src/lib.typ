@@ -4,8 +4,8 @@
 //    frame(preset:, variant:, artboard:, theme:, accent:, brand:, ..options, body)
 //
 //  Presets, por nombre (entre paréntesis, el nombre en v1): 22, todos los de
-//  carteles menos lamina, y 3 de WallTypst (`timepiece`, `anaglyph`, `tableau`; nombres
-//  provisionales, DEUDA.md §6).
+//  carteles menos lamina, `passage` (scripture) y 3 de WallTypst (`timepiece`, `anaglyph`, `tableau`; nombres
+//  provisionales, DEUDA.md).
 //    "plain" (el lienzo; su variante "post" es liso), "swiss" (suizo),
 //    "inscription" (epigrafe; 15 variantes de v1 y 5 de WallTypst), "bauhaus", "blueprint" (plano),
 //    "bands" (franjas), "proof" (demostracion), "mosaic" (mosaico), "tiles"
@@ -15,8 +15,9 @@
 //    (consejo), "hinge" (gozne), "stairs" (escalera) y "social-quote"
 //    (cita-social; 10 variantes).
 //  Cada preset exporta su frame con su nombre: el frame genérico con el preset
-//  ya puesto (`DEUDA.md` §1.5, caso 2).
-//  Elementos: los 26 de elements.typ (`quote` y `list` son los de Typst).
+//  ya puesto.
+//  Elementos: los 26 de elements.typ (`quote` y `list` son los de Typst). `vs` y `ch`
+//  (versículo en superíndice, capítulo grande) son del preset `passage`.
 //  Recursos públicos (nombres de v1): `fleurones`, `superbg`, `curvas` (= `topography`),
 //  `palettes`, `pairings`, `capitular`, `capitular-ornamentada`, `inicial-ornamentada`.
 //
@@ -27,7 +28,7 @@
 #import "frame.typ" as _frame
 #import "elements.typ": *
 #import "/src/core/artboard.typ": formats
-// La API pública de recursos, con los nombres de v1 (DEUDA.md §2.3).
+// La API pública de recursos, con los nombres de v1 (DEUDA.md).
 #import "/src/modules/fleurones/fleurones.typ" as fleurones
 #import "/src/modules/superbg/lib.typ" as superbg
 #import "/src/modules/topography/topography.typ" as topography
@@ -61,6 +62,7 @@
 #import "/src/presets/timepiece/timepiece.typ": timepiece, preset as _timepiece
 #import "/src/presets/anaglyph/anaglyph.typ": anaglyph, preset as _anaglyph
 #import "/src/presets/tableau/tableau.typ": tableau, preset as _tableau
+#import "/src/presets/passage/passage.typ": passage, vs, ch, preset as _passage
 
 #let _presets = (
   plain: _plain,
@@ -88,6 +90,7 @@
   timepiece: _timepiece,
   anaglyph: _anaglyph,
   tableau: _tableau,
+  passage: _passage,
 )
 
 // El frame público: el genérico, con los nombres resueltos. `preset: auto` es plain.

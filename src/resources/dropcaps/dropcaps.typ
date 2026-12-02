@@ -32,7 +32,7 @@
     _a-texto(c.body)
   } else if c.func() == smartquote {
     if c.double { "\"" } else { "'"}
-  } else if c.func() == space {
+  } else if c.func() == [ ].func() {
     " "
   } else {
     ""
