@@ -1,0 +1,873 @@
+[
+ {
+  "id": "plain",
+  "seccion": "Presets",
+  "titulo": "plain",
+  "desc": "El lienzo y su color; es la base de todos los demás. Con variante `post`, el post rápido para redes.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "plain",
+    "codigo": "#plain(artboard: \"cuadrado\")[\n  #align(horizon + center)[#text(size: 90pt, weight: 800)[Soli Deo gloria]]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "plain · post",
+    "codigo": "#plain(variant: \"post\", artboard: \"cuadrado\")[\n  #epigraph[Efesios 2:8]\n  #main[Por gracia sois salvos.]\n]",
+    "w": 1080,
+    "h": 1080
+   }
+  ]
+ },
+ {
+  "id": "swiss",
+  "seccion": "Presets",
+  "titulo": "swiss",
+  "desc": "Tipografía suiza: etiqueta, subtítulo, frase grande y remate.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "swiss",
+    "codigo": "#swiss(artboard: \"story\", author: [B. B. WARFIELD], dates: [1851 – 1921])[\n  #tag[DEL ENSAYO]\n  #subhead[¿Qué es el calvinismo?]\n  #main[El calvinismo es simplemente la religión en su]\n  #conclusion[PUREZA.]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "bauhaus",
+  "seccion": "Presets",
+  "titulo": "bauhaus",
+  "desc": "La misma estructura que swiss, con la gramática de formas primarias del Bauhaus.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "bauhaus",
+    "codigo": "#bauhaus(artboard: \"story\", author: [B. B. WARFIELD], dates: [1851 – 1921])[\n  #tag[DEL ENSAYO]\n  #subhead[¿Qué es el calvinismo?]\n  #main[El calvinismo es simplemente la religión en su]\n  #conclusion[PUREZA.]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "inscription",
+  "seccion": "Presets",
+  "titulo": "inscription",
+  "desc": "Un epígrafe como inscripción: 20 estilos de superficie (pergamino, lápida, vitral, luto…).",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "inscription · pergamino",
+    "codigo": "#inscription(variant: \"pergamino\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · portada",
+    "codigo": "#inscription(variant: \"portada\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · lapida",
+    "codigo": "#inscription(variant: \"lapida\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · epistola",
+    "codigo": "#inscription(variant: \"epistola\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · cartela",
+    "codigo": "#inscription(variant: \"cartela\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · hojas",
+    "codigo": "#inscription(variant: \"hojas\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · bauhaus",
+    "codigo": "#inscription(variant: \"bauhaus\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · arcos",
+    "codigo": "#inscription(variant: \"arcos\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · malla",
+    "codigo": "#inscription(variant: \"malla\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · lineas",
+    "codigo": "#inscription(variant: \"lineas\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · aura",
+    "codigo": "#inscription(variant: \"aura\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · pizarra",
+    "codigo": "#inscription(variant: \"pizarra\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · vitral",
+    "codigo": "#inscription(variant: \"vitral\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · luto",
+    "codigo": "#inscription(variant: \"luto\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · amanecer",
+    "codigo": "#inscription(variant: \"amanecer\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · night",
+    "codigo": "#inscription(variant: \"night\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · dawn",
+    "codigo": "#inscription(variant: \"dawn\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · ruler",
+    "codigo": "#inscription(variant: \"ruler\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · psalm",
+    "codigo": "#inscription(variant: \"psalm\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "inscription · parchment",
+    "codigo": "#inscription(variant: \"parchment\", artboard: \"cuadrado\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   }
+  ]
+ },
+ {
+  "id": "blueprint",
+  "seccion": "Presets",
+  "titulo": "blueprint",
+  "desc": "Plano técnico: cuadrícula, cotas y una frase con una palabra resaltada.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "blueprint",
+    "codigo": "#blueprint(artboard: \"instagram\", author: [B. B. Warfield], work: [Fe y razón], highlight: (\"ensancha\",))[\n  #prose[La fe no se opone a la razón: la ensancha.]\n]",
+    "w": 1080,
+    "h": 1080
+   }
+  ]
+ },
+ {
+  "id": "bands",
+  "seccion": "Presets",
+  "titulo": "bands",
+  "desc": "Franjas de color con una cita y un pie.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "bands",
+    "codigo": "#bands(artboard: \"story\", headline: [La roca de los siglos], footer: [tu-sitio.com])[\n  #quote[Dios no necesita que lo defendamos.]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "proof",
+  "seccion": "Presets",
+  "titulo": "proof",
+  "desc": "Una demostración: premisas enlazadas por una lista.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "proof",
+    "codigo": "#proof(artboard: \"story\", author: [B. B. Warfield], work: [Apologética])[\n  #headline[Creemos en Cristo porque es]\n  #list([racional creer en él,], main[racional])\n  #list([no aunque sea], versus[irracional.])\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "mosaic",
+  "seccion": "Presets",
+  "titulo": "mosaic",
+  "desc": "Un mosaico de bloques de color con una frase central.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "mosaic · c",
+    "codigo": "#mosaic(variant: \"c\", artboard: \"story\", author: [B. B. Warfield], work: [La imputación])[\n  #tag[Gracia]\n  #main[Bienaventurados los de limpio corazón.]\n  #conclusion[Fe]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "mosaic · u",
+    "codigo": "#mosaic(variant: \"u\", artboard: \"story\", author: [B. B. Warfield], work: [La imputación])[\n  #tag[Gracia]\n  #main[Bienaventurados los de limpio corazón.]\n  #conclusion[Fe]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "mosaic · u-inverted",
+    "codigo": "#mosaic(variant: \"u-inverted\", artboard: \"story\", author: [B. B. Warfield], work: [La imputación])[\n  #tag[Gracia]\n  #main[Bienaventurados los de limpio corazón.]\n  #conclusion[Fe]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "tiles",
+  "seccion": "Presets",
+  "titulo": "tiles",
+  "desc": "Teselas: un patrón de piezas con la frase encima.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "tiles",
+    "codigo": "#tiles(artboard: \"story\", author: [B. B. Warfield])[\n  #tag[Gracia]\n  #main[Bienaventurados los de limpio corazón.]\n  #conclusion[Fe]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "leaves",
+  "seccion": "Presets",
+  "titulo": "leaves",
+  "desc": "Hojas: composiciones geométricas de color con titular y texto.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "leaves · flower",
+    "codigo": "#leaves(variant: \"flower\", artboard: \"story\", caption: [Jonás 2:9])[\n  #headline[Solo \\ por \\ gracia]\n  #prose[*La salvación* es de Jehová.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "leaves · diagonal",
+    "codigo": "#leaves(variant: \"diagonal\", artboard: \"story\", caption: [Jonás 2:9])[\n  #headline[Solo \\ por \\ gracia]\n  #prose[*La salvación* es de Jehová.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "leaves · pattern",
+    "codigo": "#leaves(variant: \"pattern\", artboard: \"story\", caption: [Jonás 2:9])[\n  #headline[Solo \\ gracia]\n  #prose[*La salvación* es de Jehová.]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "obituary",
+  "seccion": "Presets",
+  "titulo": "obituary",
+  "desc": "Esquela: cuadro de luto para anunciar el fin de algo.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "obituary",
+    "codigo": "#obituary(artboard: \"instagram\", author: [B. B. Warfield], work: [«Redentor» y «redención»])[\n  #headline[Redención]\n  #subhead[Estamos asistiendo al lecho \\ de muerte de una palabra.]\n  #prose[Y es triste presenciar la muerte \\ de cualquier cosa valiosa.]\n]",
+    "w": 1080,
+    "h": 1080
+   }
+  ]
+ },
+ {
+  "id": "folio",
+  "seccion": "Presets",
+  "titulo": "folio",
+  "desc": "Un folio de libro: cabecera, texto y glosa al margen.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "folio",
+    "codigo": "#folio(artboard: \"cuadrado\", header: \"lises\", author: [Reina-Valera], work: [Salmo 51])[\n  #prose[Crea en mí, oh Dios, un corazón limpio, y renueva un espíritu recto dentro de mí.]\n]",
+    "w": 1080,
+    "h": 1080
+   }
+  ]
+ },
+ {
+  "id": "timeline",
+  "seccion": "Presets",
+  "titulo": "timeline",
+  "desc": "Línea de tiempo: de un origen a un fin, con los hitos intermedios.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "timeline",
+    "codigo": "#timeline(artboard: \"story\", origin: [Abraham · Génesis 17], end: [Hoy], author: [B. B. Warfield], work: [La polémica del pedobautismo])[\n  - Dios estableció su Iglesia en los días de Abraham y puso en ella a los hijos.\n  - Deben permanecer allí hasta que Él los saque.\n  #conclusion[Él en ninguna parte los ha sacado.]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "bordered-quote",
+  "seccion": "Presets",
+  "titulo": "bordered-quote",
+  "desc": "Una cita sobre una orla de fleurones.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "bordered-quote",
+    "codigo": "#bordered-quote(artboard: \"retrato\", headline: [Magnalia Dei], author: [Herman Bavinck], border: \"lateral\", chain: \"lises\")[\n  #quote[El hombre es un enigma que solo halla su solución en Dios.]\n]",
+    "w": 1080,
+    "h": 1350
+   }
+  ]
+ },
+ {
+  "id": "bordered-chapter",
+  "seccion": "Presets",
+  "titulo": "bordered-chapter",
+  "desc": "Portada de capítulo con orla.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "bordered-chapter",
+    "codigo": "#bordered-chapter(artboard: \"retrato\", work: [Magnalia Dei], author: [H. Bavinck], border: \"izquierda\", chain: \"trenza\")[\n  #numeral[3] #headline[La gracia común] #subhead[Dios sostiene el mundo]\n]",
+    "w": 1080,
+    "h": 1350
+   }
+  ]
+ },
+ {
+  "id": "bordered-question",
+  "seccion": "Presets",
+  "titulo": "bordered-question",
+  "desc": "Una pregunta con orla y una pista.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "bordered-question",
+    "codigo": "#bordered-question(artboard: \"retrato\", work: [Magnalia Dei, cap. I], hint: [Piense en la razón.], border: \"columna\", chain: \"celosia\")[\n  #main[¿Qué distingue a los humanos de otras criaturas?]\n]",
+    "w": 1080,
+    "h": 1350
+   }
+  ]
+ },
+ {
+  "id": "event",
+  "seccion": "Presets",
+  "titulo": "event",
+  "desc": "Anuncio de un evento: fecha, título, detalle y llamada a la acción.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "event",
+    "codigo": "#event(artboard: \"story\", tag: [Domingo], call: [Confirma tu asistencia →])[\n  #date[2 \\ dic]\n  #headline[Culto de acción de gracias]\n  #prose[10:30 a. m. · Todos invitados]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "contrast",
+  "seccion": "Presets",
+  "titulo": "contrast",
+  "desc": "Dos cosas enfrentadas, lado a lado.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "contrast",
+    "codigo": "#contrast(artboard: \"story\", author: [B. B. Warfield], work: [La imputación])[\n  #headline[Ley y evangelio]\n  #versus[\n    #tag[La ley]\n    #subhead[Muestra el pecado]\n    - Cierra toda boca\n    - No puede dar vida\n  ]\n  #versus[\n    #tag[El evangelio]\n    #subhead[Da al Salvador]\n    - Abre la boca para alabar\n    - Da vida por el Espíritu\n  ]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "tip",
+  "seccion": "Presets",
+  "titulo": "tip",
+  "desc": "Un consejo numerado: el número es una letra gigante, tono sobre tono.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "tip",
+    "codigo": "#tip(artboard: \"story\", numeral: [7])[\n  #tag[Hábito 7]\n  #headline[Lee la Escritura en voz alta]\n  #prose[Oír la Palabra afirma lo que la vista deja pasar.]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "hinge",
+  "seccion": "Presets",
+  "titulo": "hinge",
+  "desc": "Gozne: una frase con notas, un pivote y una lista.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "hinge",
+    "codigo": "#hinge(artboard: (1080, 1350), author: [B. B. Warfield], work: [La imputación])[\n  #quote[La ley muestra el pecado#super(typographic: false, size: 0.62em, \"1\")<hinge-callout>; el evangelio muestra al Salvador#super(typographic: false, size: 0.62em, \"2\")<hinge-callout>.]\n  #pivot[Ley y \\ evangelio]\n  #list([La ley], [El evangelio])\n]",
+    "w": 1080,
+    "h": 1350
+   }
+  ]
+ },
+ {
+  "id": "stairs",
+  "seccion": "Presets",
+  "titulo": "stairs",
+  "desc": "Escalera: líneas que bajan, cada una con su peso y tamaño.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "stairs",
+    "codigo": "#stairs(artboard: \"story\", author: [B. B. WARFIELD], work: [La teología de Calvino])[\n  - No es la fe\n  - #main(style: \"italic\")[la que salva,]\n  - #main(size: 96, weight: 600)[sino Cristo]\n  #conclusion[que la recibe.]\n  #coda[obrando su voluntad.]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "social-quote",
+  "seccion": "Presets",
+  "titulo": "social-quote",
+  "desc": "Una cita de red social con su autor: 10 estilos.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "social-quote · classic",
+    "codigo": "#social-quote(variant: \"classic\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "social-quote · post",
+    "codigo": "#social-quote(variant: \"post\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "social-quote · chat",
+    "codigo": "#social-quote(variant: \"chat\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "social-quote · editorial",
+    "codigo": "#social-quote(variant: \"editorial\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "social-quote · paper",
+    "codigo": "#social-quote(variant: \"paper\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "social-quote · chalkboard",
+    "codigo": "#social-quote(variant: \"chalkboard\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "social-quote · clipping",
+    "codigo": "#social-quote(variant: \"clipping\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "social-quote · aura",
+    "codigo": "#social-quote(variant: \"aura\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "social-quote · minimal",
+    "codigo": "#social-quote(variant: \"minimal\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   },
+   {
+    "nombre": "social-quote · underline",
+    "codigo": "#social-quote(variant: \"underline\", artboard: \"story\", initials: \"BW\", author: [B. B. Warfield])[\n  #quote[No es la fe la que salva, sino #highlight[Cristo], que la recibe.]\n]",
+    "w": 1080,
+    "h": 1919
+   }
+  ]
+ },
+ {
+  "id": "passage",
+  "seccion": "Presets",
+  "titulo": "passage",
+  "desc": "Un pasaje bíblico con filete, capitular y versículos numerados (`vs`, `ch`).",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "passage",
+    "codigo": "#passage(headline: [Salmo 1], tag: [RVR1960])[\n  Bienaventurado el varón que no anduvo en consejo de malos, #vs[2] sino que en la ley de Jehová está su delicia, y en su ley medita de día y de noche.\n]",
+    "w": 1080,
+    "h": 1350
+   },
+   {
+    "nombre": "passage · noche",
+    "codigo": "#passage(theme: \"noche\", artboard: \"cuadrado\", drop: none)[\n  #headline[Génesis]\n  #verse[#ch[1] En el principio creó Dios los cielos y la tierra. #vs[2] Y la tierra estaba desordenada y vacía.]\n]",
+    "w": 1080,
+    "h": 1080
+   }
+  ]
+ },
+ {
+  "id": "timepiece",
+  "seccion": "Presets",
+  "titulo": "timepiece",
+  "desc": "Calendarios y relojes (el nombre es provisional).",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "timepiece · month",
+    "codigo": "#timepiece(variant: \"month\", artboard: (1920, 1080))[\n  #calendar(year: 2026, month: 12, today: 3, marks: ((day: 6, label: \"Santa Cena\"), (day: 13, label: \"Reunión de oración\"), 24, 25))\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "timepiece · month-verse",
+    "codigo": "#timepiece(variant: \"month-verse\", artboard: (1920, 1080))[\n  #calendar(year: 2026, month: 12, today: 3, marks: ((day: 6, label: \"Santa Cena\"), (day: 13, label: \"Reunión de oración\"), 24, 25))\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "timepiece · digital",
+    "codigo": "#timepiece(variant: \"digital\", artboard: (1920, 1080))[\n  #clock(time: \"21:07\", date: \"2026-11-22\")\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "timepiece · analog",
+    "codigo": "#timepiece(variant: \"analog\", artboard: (1920, 1080))[\n  #clock(time: \"21:07\", date: \"2026-11-22\")\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "timepiece · daylight",
+    "codigo": "#timepiece(variant: \"daylight\", artboard: (1920, 1080))[\n  #clock(time: \"09:48\", date: \"2026-11-19\")\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "timepiece · lords-day",
+    "codigo": "#timepiece(variant: \"lords-day\", artboard: (1920, 1080))[\n  #clock(time: \"09:48\", date: \"2026-11-22\")\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "timepiece · hour",
+    "codigo": "#timepiece(variant: \"hour\", artboard: (1920, 1080))[\n  #clock(time: \"09:48\", date: \"2026-11-19\")\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   }
+  ]
+ },
+ {
+  "id": "anaglyph",
+  "seccion": "Presets",
+  "titulo": "anaglyph",
+  "desc": "Texto en capas de tinta: la tipografía es la imagen (el nombre es provisional).",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "anaglyph · triple",
+    "codigo": "#anaglyph(variant: \"triple\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · stacked",
+    "codigo": "#anaglyph(variant: \"stacked\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · outline",
+    "codigo": "#anaglyph(variant: \"outline\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · stacked-key",
+    "codigo": "#anaglyph(variant: \"stacked-key\", artboard: (1920, 1080))[\n  #main[Es por la misericordia de Jehová que no somos consumidos]\n  #work[Lamentaciones 3:22–23]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · swiss-bands",
+    "codigo": "#anaglyph(variant: \"swiss-bands\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · glyph",
+    "codigo": "#anaglyph(variant: \"glyph\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · word",
+    "codigo": "#anaglyph(variant: \"word\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · scale",
+    "codigo": "#anaglyph(variant: \"scale\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · edge",
+    "codigo": "#anaglyph(variant: \"edge\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · fade",
+    "codigo": "#anaglyph(variant: \"fade\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · initial",
+    "codigo": "#anaglyph(variant: \"initial\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · circle",
+    "codigo": "#anaglyph(variant: \"circle\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · monogram",
+    "codigo": "#anaglyph(variant: \"monogram\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · roman",
+    "codigo": "#anaglyph(variant: \"roman\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · quote",
+    "codigo": "#anaglyph(variant: \"quote\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · quote-echo",
+    "codigo": "#anaglyph(variant: \"quote-echo\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · quote-mark",
+    "codigo": "#anaglyph(variant: \"quote-mark\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · twin",
+    "codigo": "#anaglyph(variant: \"twin\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · grotesque",
+    "codigo": "#anaglyph(variant: \"grotesque\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "anaglyph · poster",
+    "codigo": "#anaglyph(variant: \"poster\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   }
+  ]
+ },
+ {
+  "id": "tableau",
+  "seccion": "Presets",
+  "titulo": "tableau",
+  "desc": "Composición libre donde el arte manda y el texto acompaña (el nombre es provisional).",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "tableau · cross",
+    "codigo": "#tableau(variant: \"cross\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "tableau · eclipse",
+    "codigo": "#tableau(variant: \"eclipse\", artboard: (1920, 1080))[\n  #tag[Cuaderno]\n  #main[Lo que se hace despacio dura]\n  #subhead[Notas de taller, otoño de 2026]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "tableau · void",
+    "codigo": "#tableau(variant: \"void\", artboard: (1920, 1080))[\n  #tag[Cuaderno]\n  #main[Lo que se hace despacio dura]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "tableau · riso",
+    "codigo": "#tableau(variant: \"riso\", artboard: (1920, 1080))[\n  #tag[Cuaderno]\n  #main[Lo que se hace despacio dura]\n  #subhead[Notas de taller, otoño de 2026]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "tableau · arch",
+    "codigo": "#tableau(variant: \"arch\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   }
+  ]
+ },
+ {
+  "id": "blockquotes",
+  "seccion": "Módulos",
+  "titulo": "blockquotes",
+  "desc": "Citas como bloques para meter en cualquier página (no son láminas).",
+  "modulo": true,
+  "muestras": [
+   {
+    "nombre": "bq.editorial",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.editorial(author: [Bavinck], work: [Magnalia Dei])[El hombre es un enigma que solo halla su solución en Dios.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.bar",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.bar(variant: \"tinted\", author: [Bavinck], work: [Magnalia Dei])[El hombre es un enigma que solo halla su solución en Dios.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.card",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.card(author: [Bavinck], work: [Magnalia Dei])[El hombre es un enigma que solo halla su solución en Dios.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.hero",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.hero(author: [Bavinck])[El hombre es un enigma que solo halla su solución en Dios.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.pull",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.pull(author: [Bavinck], work: [Magnalia Dei])[El hombre es un enigma que solo halla su solución en Dios.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.lateral",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.lateral(author: [Bavinck], work: [Magnalia Dei], n: 3)[El hombre es un enigma que solo halla su solución en Dios.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.avatar",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.avatar(author: [Herman Bavinck], work: [Teólogo], initials: \"HB\")[El hombre es un enigma que solo halla su solución en Dios.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.hand",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.hand(author: [Bavinck])[El hombre es un enigma que solo halla su solución en Dios.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.poetry",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.poetry(author: [Salmo 23])[Jehová es mi pastor; \\ nada me faltará.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.callout",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.callout(title: [Ojo], variant: \"warn\")[Una advertencia.]",
+    "w": 900
+   },
+   {
+    "nombre": "bq.timeline",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.timeline([1854], [Nace Herman Bavinck.])",
+    "w": 900
+   },
+   {
+    "nombre": "bq.parallel",
+    "codigo": "#import \"/src/modules/blockquotes/blockquotes.typ\" as bq\n#bq.parallel(language: \"greek\", reference: [Juan 1:1], [Ἐν ἀρχῇ ἦν ὁ λόγος], [En el principio era el Verbo])",
+    "w": 900
+   }
+  ]
+ },
+ {
+  "id": "languages",
+  "seccion": "Módulos",
+  "titulo": "languages",
+  "desc": "Texto en latín, griego y hebreo; transliteración e interlineal.",
+  "modulo": true,
+  "muestras": [
+   {
+    "nombre": "lat · gr · he",
+    "codigo": "#import \"/src/modules/languages/languages.typ\": lat, gr, he, translit, interlinear\n#set text(size: 40pt)\n#lat[creatio ex nihilo] \\\n#gr(authentic: true)[λόγος] \\\n#he[בְּרֵאשִׁית]",
+    "w": 900
+   },
+   {
+    "nombre": "interlinear",
+    "codigo": "#import \"/src/modules/languages/languages.typ\": lat, gr, he, translit, interlinear\n#set text(size: 30pt)\n#interlinear(language: \"hebrew\", (\n  (original: [בְּרֵאשִׁית], translit: \"bereshit\", gloss: \"en el principio\"),\n  (original: [בָּרָא], translit: \"bara\", gloss: \"creó\"),\n))",
+    "w": 900
+   }
+  ]
+ },
+ {
+  "id": "definicion",
+  "seccion": "Showcase",
+  "titulo": "definicion",
+  "desc": "Lámina de «definición» (término, pronunciación, origen): contenido libre sobre `plain`, fuera de `#frame[]`.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "definicion",
+    "codigo": "#import \"/showcase/definicion.typ\": definicion\n#definicion(termino: [Logos], pronunciacion: [ló-gos], origen: [Griego · λόγος], pager: false)[\n  Palabra, razón, discurso.\n]",
+    "w": 1080,
+    "h": 1350
+   }
+  ]
+ }
+]
