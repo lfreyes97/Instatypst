@@ -4,5 +4,5 @@
 #import "../src/core/pliego.typ": en-caja
 
 #set page(width: 400pt, height: auto, margin: 10pt)
-#en-caja(0.25)[#swiss(artboard: "cuadrado", author: [B. B. Warfield])[#main[El calvinismo]]]
-#en-caja(0.25)[#plain(artboard: "retrato", pager: true)[#main[Con paginador]]]
+#en-caja(0.25)[#swiss(artboard: "square", author: [B. B. Warfield])[#main[El calvinismo]]]
+#en-caja(0.25)[#plain(artboard: "portrait", pager: true)[#main[Con paginador]]]

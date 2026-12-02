@@ -244,5 +244,5 @@
 )
 
 // El preset y su frame: una línea, sin firma propia.
-#let preset = (name: "folio", make: make, variants: (), artboard: "cuadrado") // folio era cuadrado en v1
+#let preset = (name: "folio", make: make, variants: (), artboard: "square") // folio era cuadrado en v1
 #let folio = frame.with(preset: preset)

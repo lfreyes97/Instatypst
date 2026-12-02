@@ -12,6 +12,6 @@
 // 1 — por defecto
 #frame(preset: "passage", headline: [Salmo 1], tag: [RVR1960])[#salmo]
 // 2 — tema noche, sin capitular, formato cuadrado
-#passage(headline: [Salmo 1], theme: "noche", drop: none, artboard: "cuadrado")[#salmo]
+#passage(headline: [Salmo 1], theme: "noche", drop: none, artboard: "square")[#salmo]
 // 3 — el elemento verse y un capítulo grande
 #passage[#headline[Génesis]#verse[#ch[1] En el principio creó Dios los cielos y la tierra. #vs[2] Y la tierra estaba desordenada y vacía.]]

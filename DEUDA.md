@@ -43,12 +43,14 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 - `verificar` y cobertura de los casos 6, 7 y 8; `scripts/capas.py` para las reglas de capas.
 
 ## Nombres
+- La traducción es el español sobre un núcleo en inglés: por hecho, los formatos (`portrait`, `square`; el nombre viejo da error y lista los vigentes). Faltan: temas (`suizo`, `lamina`, `noche`), parejas tipográficas (8 de 9), variantes de `inscription` (13 de 20), valores de orla (`border`, `chain`, guardas y viñetas), `fleurones`, `capitular*`, `topography` (`campo`, `ventana`, `panorama`), `superbg` (`fondo`, `bg-*`, `colores:`), `azar`/`rango`; y la tabla de alias en `i18n` que permita escribir los nombres en español.
 - Variantes de `inscription` y valores de `fleurones` y orlas en español; `brand` (¿elemento o recurso?); `title-role`/`role`; `date`/`dates`; «dato fuerte» sin nombre; `superbg` con «preset» en funciones.
 - Se resuelve con i18n: el español como tabla encima del núcleo (`suizo`→`swiss`…), también para migrar proyectos. Falta, salvo meses y días.
 
 ## WallTypst
 - `grid` con `swiss`/`put`; `aspect`/`pick`; `fit-down` con `factor:`; recurso `grain`; `measure` y `max-width`.
 - Esperan a `topography`: `cartel-ondas`, `marea`, `cartografia` (y `velo`). `folio` y `bauhaus` de WallTypst: ¿variantes o se descartan? Libro: lo sustituye `book-poster` (`.labs/book-poster/`).
+- Lo que `timepiece`, `anaglyph`, `tableau` y las variantes nuevas de `inscription` hacen distinto del resto: formato apaisado como tupla `(1920, 1080)` (falta un nombre en `formats`); escala `k` (lado corto / 1000) y no `u`; un tema propio por variante, con roles extra (`tint-a/b/c`, `deep`, `wine`) fuera de los cinco; fuentes como familias sueltas (`"Bodoni Moda"`, `"DM Serif Display"`…) con `default-fonts: none`, así que `fonts:` y las parejas no las ven. Nombres en español que traen sus imports: `reticula` (`grid`), el alias `curvas` (`topography`), `capitular*`, `azar`/`rango` (`glitcher`).
 - `seed` también como semilla de color. Nombres provisionales de `timepiece`, `anaglyph`, `tableau`. ¿`anaglyph` con pairings? Unificar de dónde sale la cita (`#main`, `#verse`, `#epigraph`). `month` difiere 1278 px.
 
 ## Migración

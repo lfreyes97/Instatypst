@@ -179,5 +179,5 @@
 )
 
 // El preset y su frame: una línea, sin firma propia.
-#let preset = (name: "bands", make: make, variants: (), artboard: "cuadrado") // franjas era cuadrado en v1
+#let preset = (name: "bands", make: make, variants: (), artboard: "square") // franjas era cuadrado en v1
 #let bands = frame.with(preset: preset)

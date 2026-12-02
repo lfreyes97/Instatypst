@@ -9,7 +9,7 @@
 //  variant   auto = no pasarla. Con un descriptor, se valida contra sus
 //            `variants`; con una función, la valida la función.
 //  artboard  un nombre de `formats`, un (ancho, alto) en px o auto (= el que
-//            declara el preset en su descriptor, `artboard:`; si no, "retrato")
+//            declara el preset en su descriptor, `artboard:`; si no, "portrait")
 //  theme, accent, brand   solo se entregan al preset si se dan: un preset que no
 //            tiene acento no ve nunca `accent:` salvo que alguien lo pase
 //  pager     false (por defecto) | true | (style:, index:, total:, reset:, lang:): el paginador de
@@ -52,7 +52,7 @@
       if entry.variants.len() == 0 { "no tiene variantes" } else { "no tiene la variante " + repr(variant) + " (hay: " + entry.variants.join(", ") + ")" }
     ))
   }
-  // `artboard: auto` es el formato que declara el preset (su descriptor), o retrato
+  // `artboard: auto` es el formato que declara el preset (su descriptor), o portrait
   let artboard = if artboard == auto and type(preset) == dictionary { preset.at("artboard", default: auto) } else { artboard }
   let common = (artboard: resolve-artboard(artboard))
   if theme != auto { common.insert("theme", theme) }

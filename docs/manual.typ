@@ -112,7 +112,7 @@
 // ═══════════════════════════════════════════════════════════
 = Primeros pasos
 
-Instatypst es un paquete de Typst. Una *lámina* es una página con un formato (story, cuadrado, retrato,
+Instatypst es un paquete de Typst. Una *lámina* es una página con un formato (story, square, portrait,
 apaisado…); un *preset* es un estilo que decide cómo se compone el contenido en esa lámina. Todo pasa por una
 sola función, `frame`.
 
@@ -186,7 +186,7 @@ Cada preset reconoce *solo algunos*. Lo que no reconoce se dibuja como su cuerpo
 
 Un elemento también puede ir como argumento de `frame`. Es azúcar:
 
-#ejemplo("#swiss(artboard: \"cuadrado\", author: [B. B. Warfield])[
+#ejemplo("#swiss(artboard: \"square\", author: [B. B. Warfield])[
   #main[La fe no se opone a la razón: la ensancha.]
 ]", w: 1080, h: 1080, ancho: 4cm)
 
@@ -197,10 +197,10 @@ el parecido (un `autor:` en vez de `author:` no pasa en silencio).
 
 == Formatos y la unidad `u`
 
-`artboard` es un nombre, un `(ancho, alto)` en px, o `auto` (retrato). Los formatos con nombre:
+`artboard` es un nombre, un `(ancho, alto)` en px, o `auto` (portrait). Los formatos con nombre:
 
 #tabla(cols: (auto, auto, 1fr),
-  ..lib.formats.pairs().map(((k, v)) => (n(k), [#v.at(0) × #v.at(1)], [#(if k == "retrato" { "el que se usa si no pides ninguno" } else { "" })])).flatten())
+  ..lib.formats.pairs().map(((k, v)) => (n(k), [#v.at(0) × #v.at(1)], [#(if k == "portrait" { "el que se usa si no pides ninguno" } else { "" })])).flatten())
 
 La unidad `u` es el lado corto de la lámina entre 1080. En la API, *un número es una cantidad en `u`* y *una longitud
 es absoluta*: `margin: 96` se escala con la lámina; `margin: 96pt` no. Así un mismo preset se ve igual en un cuadrado
@@ -221,7 +221,7 @@ El color es un *tema*: cinco roles.
 Si no das `quiet` ni `guide`, se derivan de `paper` e `ink`. `theme:` acepta el nombre de un tema, o un diccionario
 con los roles que quieras cambiar (los demás quedan como los trae el preset). `accent:` es un atajo para el acento.
 
-#ejemplo("#swiss(theme: \"noche\", artboard: \"cuadrado\")[
+#ejemplo("#swiss(theme: \"noche\", artboard: \"square\")[
   #tag[TEMA NOCHE]
   #main[Cambiar de tema cambia todo el color.]
 ]", w: 1080, h: 1080, ancho: 4cm)
@@ -229,7 +229,7 @@ con los roles que quieras cambiar (los demás quedan como los trae el preset). `
 Temas incluidos: #themes.keys().map(k => n(k)).join([, ]). Los presets traen además el suyo propio (el de `tip` es mostaza,
 el de `bordered-quote` es vino); `theme:` lo cambia.
 
-#ejemplo("#swiss(artboard: \"cuadrado\", theme: (accent: rgb(\"#1d6fd1\"), paper: rgb(\"#eef2f8\")))[
+#ejemplo("#swiss(artboard: \"square\", theme: (accent: rgb(\"#1d6fd1\"), paper: rgb(\"#eef2f8\")))[
   #tag[ACENTO PROPIO]
   #main[Cambiar dos roles basta.]
 ]", w: 1080, h: 1080, ancho: 4cm)
@@ -253,7 +253,7 @@ tinta y el tamaño. Es el único elemento que también acepta ese camino; `#bran
 Varias láminas seguidas son una serie. `pager:` pone el lugar de cada una (`3 / 8`) y, salvo en la última, el
 «Desliza →»: es el elemento `next`.
 
-#ejemplo("#swiss(artboard: \"cuadrado\", pager: (index: 3, total: 8))[
+#ejemplo("#swiss(artboard: \"square\", pager: (index: 3, total: 8))[
   #main[Tercera de ocho]
   #next[Desliza →]
 ]", w: 1080, h: 1080, ancho: 4cm)
@@ -273,29 +273,29 @@ Cada ficha dice qué elementos lee el preset, qué opciones trae además de las 
 
 // (id, qué es, elementos, opciones, formato por defecto)
 #let fichas = (
-  ("plain", "El lienzo y su color; la base de todos los demás. Sin variante, lo que escribes se dibuja tal cual.", "ninguno propio (variante post: main, epigraph, author, brand)", "variant, margin (96)", "retrato"),
-  ("swiss", "Tipografía suiza: etiqueta, subtítulo, frase grande y remate.", "tag, subhead, main, conclusion, author, dates, brand", "—", "retrato"),
-  ("bauhaus", "La estructura de swiss con las formas primarias del Bauhaus.", "tag, subhead, main, conclusion, author, dates, brand", "lowercase (true)", "retrato"),
-  ("inscription", "Un epígrafe como inscripción: una superficie por variante.", "epigraph, author, work, brand", "variant (\"luto\"), guides (false)", "retrato"),
-  ("blueprint", "Plano técnico: cuadrícula, cotas y una frase con palabras resaltadas.", "prose, main, author, work, brand", "highlight, step, major-every, scale, sheet, margin", "retrato"),
-  ("bands", "Franjas de color con una cita y un pie, sobre una imagen opcional.", "quote, headline, footer, brand", "image, veil, text-to, stretch, header, rule, margin, text-margin", "cuadrado"),
-  ("proof", "Una demostración: premisas enlazadas por una lista.", "headline, author, work, brand, y en cada ítem de la lista: main, versus", "margin (84pt), rule-gap, start", "cuadrado"),
-  ("mosaic", "Un mosaico de formas con una frase central.", "author, work, brand, tag, main, conclusion", "variant (\"c\"), thickness, guides, area, anchor, art-scale", "retrato"),
-  ("tiles", "Teselas: un patrón de piezas con la frase encima.", "tag, main, conclusion, author, brand", "tile", "retrato"),
-  ("leaves", "Hojas: composiciones geométricas de color con titular y texto.", "headline, prose, caption, footer, tag, note, brand", "variant (\"flower\"), side, ring-radius, hole-radius, guides", "retrato"),
-  ("obituary", "Esquela: un cuadro de luto para anunciar el fin de algo.", "headline, subhead, prose, author, work, brand", "border, inner, symbol, vignette, footer-vignette, texture", "retrato"),
-  ("folio", "Un folio de libro: cabecera, texto y glosa al margen.", "prose, gloss, work, author, brand", "header, fill", "cuadrado"),
-  ("timeline", "Línea de tiempo de un origen a un fin, con hitos.", "list, conclusion, main, tag, author, work, brand", "origin, end, y", "retrato"),
-  ("bordered-quote", "Una cita sobre una orla de fleurones.", "quote, headline, author, work, brand", "size, border, chain", "cuadrado"),
-  ("bordered-chapter", "Portada de capítulo con orla.", "numeral, headline, subhead, call, tag, work, author, brand", "border, chain", "cuadrado"),
-  ("bordered-question", "Una pregunta con orla y una pista.", "main, headline, work, hint, brand", "border, chain", "cuadrado"),
-  ("event", "Anuncio de un evento: fecha, título, detalle y llamada.", "date, headline, prose, tag, call, brand", "margin (84pt)", "retrato"),
-  ("contrast", "Dos cosas enfrentadas, lado a lado.", "headline, main, author, work, brand, y dos versus", "layout, margin (72pt)", "retrato"),
-  ("tip", "Un consejo numerado: el número es una letra gigante, tono sobre tono.", "numeral, headline, prose, tag, brand", "margin (88pt)", "retrato"),
+  ("plain", "El lienzo y su color; la base de todos los demás. Sin variante, lo que escribes se dibuja tal cual.", "ninguno propio (variante post: main, epigraph, author, brand)", "variant, margin (96)", "portrait"),
+  ("swiss", "Tipografía suiza: etiqueta, subtítulo, frase grande y remate.", "tag, subhead, main, conclusion, author, dates, brand", "—", "portrait"),
+  ("bauhaus", "La estructura de swiss con las formas primarias del Bauhaus.", "tag, subhead, main, conclusion, author, dates, brand", "lowercase (true)", "portrait"),
+  ("inscription", "Un epígrafe como inscripción: una superficie por variante.", "epigraph, author, work, brand", "variant (\"luto\"), guides (false)", "portrait"),
+  ("blueprint", "Plano técnico: cuadrícula, cotas y una frase con palabras resaltadas.", "prose, main, author, work, brand", "highlight, step, major-every, scale, sheet, margin", "portrait"),
+  ("bands", "Franjas de color con una cita y un pie, sobre una imagen opcional.", "quote, headline, footer, brand", "image, veil, text-to, stretch, header, rule, margin, text-margin", "square"),
+  ("proof", "Una demostración: premisas enlazadas por una lista.", "headline, author, work, brand, y en cada ítem de la lista: main, versus", "margin (84pt), rule-gap, start", "square"),
+  ("mosaic", "Un mosaico de formas con una frase central.", "author, work, brand, tag, main, conclusion", "variant (\"c\"), thickness, guides, area, anchor, art-scale", "portrait"),
+  ("tiles", "Teselas: un patrón de piezas con la frase encima.", "tag, main, conclusion, author, brand", "tile", "portrait"),
+  ("leaves", "Hojas: composiciones geométricas de color con titular y texto.", "headline, prose, caption, footer, tag, note, brand", "variant (\"flower\"), side, ring-radius, hole-radius, guides", "portrait"),
+  ("obituary", "Esquela: un cuadro de luto para anunciar el fin de algo.", "headline, subhead, prose, author, work, brand", "border, inner, symbol, vignette, footer-vignette, texture", "portrait"),
+  ("folio", "Un folio de libro: cabecera, texto y glosa al margen.", "prose, gloss, work, author, brand", "header, fill", "square"),
+  ("timeline", "Línea de tiempo de un origen a un fin, con hitos.", "list, conclusion, main, tag, author, work, brand", "origin, end, y", "portrait"),
+  ("bordered-quote", "Una cita sobre una orla de fleurones.", "quote, headline, author, work, brand", "size, border, chain", "square"),
+  ("bordered-chapter", "Portada de capítulo con orla.", "numeral, headline, subhead, call, tag, work, author, brand", "border, chain", "square"),
+  ("bordered-question", "Una pregunta con orla y una pista.", "main, headline, work, hint, brand", "border, chain", "square"),
+  ("event", "Anuncio de un evento: fecha, título, detalle y llamada.", "date, headline, prose, tag, call, brand", "margin (84pt)", "portrait"),
+  ("contrast", "Dos cosas enfrentadas, lado a lado.", "headline, main, author, work, brand, y dos versus", "layout, margin (72pt)", "portrait"),
+  ("tip", "Un consejo numerado: el número es una letra gigante, tono sobre tono.", "numeral, headline, prose, tag, brand", "margin (88pt)", "portrait"),
   ("hinge", "Gozne: una frase con notas, un pivote y una lista.", "quote, list, pivot, author, work, brand", "angles, positions", "twitter (1600 × 900)"),
   ("stairs", "Escalera: líneas que bajan, cada una con su peso y tamaño.", "main, conclusion, coda, author, work, brand, y list (los peldaños)", "step, margin, summit", "story"),
-  ("social-quote", "Una cita de red social con su autor.", "main, author, handle, date, tag, brand (la cita es el quote)", "variant (\"classic\"), style, initials, photo, quote-mark, note-left, note-right, area, anchor, verified, metrics, reply", "retrato"),
-  ("passage", "Un pasaje bíblico con filete, capitular y versículos (vs, ch).", "headline (la referencia), tag (la versión), verse, brand", "margin (88pt), size, drop (2)", "retrato"),
+  ("social-quote", "Una cita de red social con su autor.", "main, author, handle, date, tag, brand (la cita es el quote)", "variant (\"classic\"), style, initials, photo, quote-mark, note-left, note-right, area, anchor, verified, metrics, reply", "portrait"),
+  ("passage", "Un pasaje bíblico con filete, capitular y versículos (vs, ch).", "headline (la referencia), tag (la versión), verse, brand", "margin (88pt), size, drop (2)", "portrait"),
   ("timepiece", "Calendarios y relojes.", "calendar, clock, verse, work, brand", "variant (\"month\"), margin (120)", "apaisado (1920 × 1080)"),
   ("anaglyph", "Texto en capas de tinta: la tipografía es la imagen.", "main, epigraph, verse, author, work, glyph, tag, subhead, brand", "variant (\"triple\"), seed (1)", "apaisado (1920 × 1080)"),
   ("tableau", "Composición libre: el arte manda y el texto acompaña.", "tag, main, subhead, verse, work, brand", "variant (\"eclipse\"), seed (1)", "apaisado (1920 × 1080)"),

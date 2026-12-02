@@ -22,7 +22,7 @@
 ]
 
 // 3 — retrato, sin planteo, frase mínima
-#frame(preset: "swiss", artboard: "retrato", ..comun)[
+#frame(preset: "swiss", artboard: "portrait", ..comun)[
   #tag[UNA PALABRA]
   #main[Todo es]
   #conclusion[GRACIA.]

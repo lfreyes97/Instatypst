@@ -7,7 +7,7 @@
 // social.typ de Instatypst — independencia total).
 #let sizes = (
   instagram: (1080, 1080),
-  cuadrado: (1080, 1080),
+  square: (1080, 1080),
   story: (1080, 1920),
   twitter: (1600, 900),
   linkedin: (1200, 1200),

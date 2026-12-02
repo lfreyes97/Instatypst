@@ -15,7 +15,7 @@
 ]
 
 // 2 — retrato, el formato de origen
-#frame(preset: "bauhaus", artboard: "retrato", ..comun)[
+#frame(preset: "bauhaus", artboard: "portrait", ..comun)[
   #tag[DEL ENSAYO]
   #subhead[¿Qué es el calvinismo?]
   #main[El calvinismo es simplemente la religión en su]
@@ -31,7 +31,7 @@
 ]
 
 // 4 — caso límite: cabecera larga, frase larga y sin planteo
-#frame(preset: "bauhaus", artboard: "retrato",
+#frame(preset: "bauhaus", artboard: "portrait",
   author: [CHARLES HADDON SPURGEON], dates: [1834 – 1892], brand: [#marca])[
   #tag[SALMO 3:8]
   #main[Si alguna vez ha habido un hombre que entendiera que toda su vida dependía de la gracia soberana de Dios, ese hombre aprendió a decir con el salmista que la salvación es]

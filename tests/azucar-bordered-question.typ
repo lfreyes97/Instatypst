@@ -3,7 +3,7 @@
 #import "../src/lib.typ": *
 #import "../src/presets/bordered-question/bordered-question.typ": make as bordered-question-fn
 
-#let args = (artboard: "retrato", work: [Magnalia Dei, cap. I], hint: [Piense en la razón.], border: "columna", chain: "celosia")
+#let args = (artboard: "portrait", work: [Magnalia Dei, cap. I], hint: [Piense en la razón.], border: "columna", chain: "celosia")
 #let cuerpo = [#main[¿Qué distingue a los humanos de otras criaturas?]]
 
 #frame(preset: "bordered-question", ..args)[#cuerpo]

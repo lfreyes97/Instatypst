@@ -9,17 +9,17 @@
 #let cita = [«Por supuesto, todos los hombres tienen fe. Los incrédulos tienen fe tanto como los creyentes. Pero eso se debe al hecho de que ellos también son criaturas de Dios. Por lo tanto, la fe siempre tiene contenido.»]
 
 // 1 — cuadrado, con titular, marca, pie e ilustración
-#frame(preset: "bands", artboard: "cuadrado", ..comun, headline: [El autoengaño del incrédulo],
+#frame(preset: "bands", artboard: "square", ..comun, headline: [El autoengaño del incrédulo],
   image: superbg("atardecer-malla", size: (1080, 1080)))[#quote(cita)]
 
 // 2 — otro fondo
-#frame(preset: "bands", artboard: "cuadrado", ..comun, headline: [La roca de los siglos],
+#frame(preset: "bands", artboard: "square", ..comun, headline: [La roca de los siglos],
   image: superbg("aurora", size: (1080, 1080)))[
   #quote[Dios no necesita que lo defendamos. Él es la precondición de toda defensa.]
 ]
 
 // 3 — sin titular no hay regla; en 4:5
-#frame(preset: "bands", artboard: "retrato", ..comun,
+#frame(preset: "bands", artboard: "portrait", ..comun,
   image: superbg("amanecer", size: (1080, 1350)))[
   #quote[El temor de Jehová es el principio de la sabiduría.]
 ]

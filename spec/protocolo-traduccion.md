@@ -85,9 +85,9 @@ a mano:
 4. También se escribe `tests/azucar-<nombre>.typ`: la forma explícita
    (`frame(preset: "<nombre>")`) y la abreviada (`<nombre>(…)`) deben dar la misma
    página.
-5. **El formato por defecto:** si en v1 el `formato` por defecto no era retrato
+5. **El formato por defecto:** si en v1 el `formato` por defecto no era portrait
    (1080×1350), el descriptor lo declara: `#let preset = (name:, make:, variants:,
-   artboard: "cuadrado")`.
+   artboard: "square")`.
 6. **El tema:** como en v1, un tema parcial conserva los roles del preset; `quiet` y
    `guide` solo se derivan si nadie los da. Los casos de v1 que pasan solo algunos
    colores se traducen con esos mismos colores, sin agregar los demás.

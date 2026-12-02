@@ -31,7 +31,7 @@
   body,
 ) = {
   let t = theme
-  frame(preset: "plain", theme: t, pager: pager, artboard: "retrato")[
+  frame(preset: "plain", theme: t, pager: pager, artboard: "portrait")[
     #_next(next)
     #align(horizon)[
       #grid(

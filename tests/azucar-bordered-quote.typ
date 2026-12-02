@@ -3,7 +3,7 @@
 #import "../src/lib.typ": *
 #import "../src/presets/bordered-quote/bordered-quote.typ": make as bordered-quote-fn
 
-#let args = (artboard: "retrato", headline: [Magnalia Dei], author: [Herman Bavinck], border: "lateral", chain: "lises")
+#let args = (artboard: "portrait", headline: [Magnalia Dei], author: [Herman Bavinck], border: "lateral", chain: "lises")
 #let cuerpo = [#quote[El hombre es un enigma que solo halla su solución en Dios.]]
 
 #frame(preset: "bordered-quote", ..args)[#cuerpo]

@@ -82,7 +82,7 @@ Es el único dato que entra por el servidor. Se serializa como JSON.
 {
   "preset": "swiss",
   "variant": null,
-  "artboard": "retrato",
+  "artboard": "portrait",
   "theme": { "paper": "#f3ece2", "ink": "#14110f", "accent": "tw4-amber-600" },
   "accent": null,
   "brand": "@iglesiaraah",
@@ -100,7 +100,7 @@ Es el único dato que entra por el servidor. Se serializa como JSON.
 |---|---|
 | `preset` | Nombre del catálogo. Omitido o `null` equivale a `plain` |
 | `variant` | Variante del preset; `null` es `auto` |
-| `artboard` | Nombre de `formats` (`retrato`, `cuadrado`, `instagram`, `story`, `twitter`, `linkedin`) o `[ancho, alto]`; `null` es el formato del preset, o `retrato` |
+| `artboard` | Nombre de `formats` (`portrait`, `square`, `instagram`, `story`, `twitter`, `linkedin`) o `[ancho, alto]`; `null` es el formato del preset, o `retrato` |
 | `theme` | Roles de color; un tema parcial se completa con el del preset. Cada valor es un color (`#rrggbb`), un nombre de rol o una referencia al catálogo de paletas (`tw4-amber-400`, `rx-tomato-9-dark`, `oc-grape-5`) | §1.7 |
 | `accent`, `brand` | Como en `frame` | |
 | `options` | Opciones del preset, con los nombres del catálogo. Un nombre que el preset no acepta es un error, no se descarta |

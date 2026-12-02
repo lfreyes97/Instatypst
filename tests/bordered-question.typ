@@ -8,7 +8,7 @@
   #main[¿Qué distingue a los humanos de otras criaturas en su capacidad de reconocer y buscar el sumo bien?]
 ]
 // 2 — vertical, vino, sin orla, con pista
-#frame(preset: "bordered-question", work: [Magnalia Dei, cap. I], artboard: "retrato", theme: "vino", border: "ninguna",
+#frame(preset: "bordered-question", work: [Magnalia Dei, cap. I], artboard: "portrait", theme: "vino", border: "ninguna",
   hint: [Considere los atributos únicos de los humanos, como la razón y el intelecto.])[
   #main[¿Qué distingue a los humanos de otras criaturas en su capacidad de reconocer y buscar el sumo bien?]
 ]

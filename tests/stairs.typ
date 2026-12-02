@@ -42,14 +42,14 @@
 ]
 
 // 2 — retrato
-#frame(preset: "stairs", artboard: "retrato", ..comun)[
+#frame(preset: "stairs", artboard: "portrait", ..comun)[
   #calvino
   #conclusion[la mano \ de Dios,]
   #coda[obrando su voluntad.]
 ]
 
 // 3 — cuadrado, clímax a la izquierda
-#frame(preset: "stairs", artboard: "cuadrado", theme: noche, ..comun)[
+#frame(preset: "stairs", artboard: "square", theme: noche, ..comun)[
   #main(align: left)[]
   #fe
   #conclusion[que la recibe.]

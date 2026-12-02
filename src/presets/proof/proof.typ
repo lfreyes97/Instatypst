@@ -227,5 +227,5 @@
 )
 
 // El preset y su frame: una línea, sin firma propia.
-#let preset = (name: "proof", make: make, variants: (), artboard: "cuadrado") // demostracion era cuadrada en v1
+#let preset = (name: "proof", make: make, variants: (), artboard: "square") // demostracion era cuadrada en v1
 #let proof = frame.with(preset: preset)

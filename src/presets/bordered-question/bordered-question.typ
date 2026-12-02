@@ -100,5 +100,5 @@
 
 // El preset y su frame: una línea, sin firma propia. El formato
 // por defecto de v1 era el cuadrado.
-#let preset = (name: "bordered-question", make: make, variants: (), artboard: "cuadrado")
+#let preset = (name: "bordered-question", make: make, variants: (), artboard: "square")
 #let bordered-question = frame.with(preset: preset)
