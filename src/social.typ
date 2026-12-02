@@ -291,7 +291,7 @@
 // propio (hero/pull/lateral/timeline/paralelo: pintan texto oscuro sobre
 // nada) en vez de theme.colors.light: en paletas monocromáticas como
 // "granates", `light` sigue siendo un rojo saturado (ver nota de
-// fondo-editorial en articulo.typ), no un neutro — blanco puro es lo único
+// fondo-editorial en showcase/articulo), no un neutro — blanco puro es lo único
 // que siempre contrasta, para cualquier paleta.
 #let cita-canvas(
   contenido,
