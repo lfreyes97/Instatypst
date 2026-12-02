@@ -4,7 +4,7 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 
 ## Para llegar a `main`
 - README y CHANGELOG mínimos, versión `0.2.0`, subir los commits.
-- `demo.typ` y `docs/manual.typ` son de v1: no se arreglan, se rehacen. `demo.typ` nuevo (catálogo de presets, módulos y `showcase/`, sobre la API v2); el manual, con Weft. Los de v1 están en `examples-v1/` (`demo.typ`, `manual.typ`); el README ya no los presenta como vigentes.
+- Manual de v2 (`docs/manual.typ`): hecho a mano. La referencia de presets (elementos, opciones, formato por defecto) está copiada de las cabeceras: si un preset cambia, hay que tocarla. La idea era generarla con Weft, que hoy indexa código Typst pero no extrae la API; una extracción con expresiones regulares no sirvió (las cabeceras y `known:` no siguen una forma única). El demo (`demo.typ` + `demo/muestras.json`) está hecho.
 - `lc` (¿basta el renombrado antes de redistribuir?) y la nota de crédito de IM Fell (`fleurones.credito`).
 
 ## Por traducir de v1

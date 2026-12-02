@@ -5,7 +5,8 @@ redes sociales, letras capitulares y bloques de cita bíblica.
 
 ## Documentación
 
-- **Demo y manual de v2** — pendientes: el catálogo visual se rehace sobre la API v2 y el manual se escribe con Weft. Los de v1 quedaron en `examples-v1/demo.typ` y `examples-v1/manual.typ`; ya no compilan contra esta rama.
+- **`demo.pdf`** — hoja de contacto de la v2: las láminas de cada preset, variante y pieza de `showcase/`, casi todo imagen, agrupadas por uso. Cada lámina se evalúa en vivo desde su código (`demo.typ` + `demo/muestras.json`).
+- **`docs/manual.pdf`** — manual de la v2: primeros pasos, los conceptos (elementos, formatos, tema, fuentes, paginador), la referencia de los 26 presets, los módulos que se usan fuera de `frame` y cómo escribir un preset propio. Fuente: `docs/manual.typ`. El demo y el manual de v1 quedaron en `examples-v1/` y ya no compilan contra esta rama.
 - **`ornamentos/ornamentos.pdf`** — catálogo de ornamentos tipográficos (fleurons, estrellas, manos, flechas, la floritura-alfabeto de Orments…) presentes en `Fonts/`. Todo el subsistema vive junto en `ornamentos/`: fuente `ornamentos.typ`, datos `ornamentos.json`, escáner `catalogar-ornamentos.py` — ver `ornamentos/README.md`.
 
 Compilar cualquiera de ellos:
