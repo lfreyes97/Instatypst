@@ -95,9 +95,17 @@
     note: "hebreo con niqqud (17 de 20 puntos) pero SIN taamim: la cantilación sale como cuadros vacíos. Para hebreo bíblico con cantilación, ver noto-serif-hebrew, cardo o tinos",
   ),
   "libre-baskerville": (family: "Libre Baskerville", category: "body", variable: true, axes: (wght: (400, 700))),
-  "literata": (family: "Literata", category: "body", variable: true, axes: (wght: (200, 900), opsz: (7, 72))),
+  "literata": (
+    family: "Literata", category: "body", variable: true, axes: (wght: (200, 900), opsz: (7, 72)),
+    scripts: ("latin", "greek"),
+    note: "griego politónico completo (cobertura y compilando)",
+  ),
   "marcellus": (family: "Marcellus", category: "display", variable: false),
-  "noto-serif": (family: "Noto Serif", category: "body", variable: true, axes: (wght: (100, 900), wdth: (62.5, 100))),
+  "noto-serif": (
+    family: "Noto Serif", category: "body", variable: true, axes: (wght: (100, 900), wdth: (62.5, 100)),
+    scripts: ("latin", "greek"),
+    note: "griego politónico completo (cobertura y compilando); sin hebreo (para eso, noto-serif-hebrew)",
+  ),
   "noto-serif-display": (
     family: "Noto Serif Display", category: "display", variable: true, axes: (wght: (100, 900), wdth: (62.5, 100)),
     scripts: ("latin", "greek"),
