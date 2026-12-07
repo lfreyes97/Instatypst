@@ -379,6 +379,7 @@ Cada ficha registra los elementos que lee el preset, sus opciones además de las
   ("timepiece", "Calendarios y relojes.", "calendar, clock, verse, work, brand", "variant (\"month\"), margin (120)", "(1920, 1080) (sin nombre)"),
   ("anaglyph", "Texto en capas de tinta; la semilla controla el desplazamiento.", "main, epigraph, verse, author, work, glyph, tag, subhead, brand", "variant (\"triple\"), seed (1)", "(1920, 1080) (sin nombre)"),
   ("tableau", "Composición libre en la que el elemento visual ocupa el lugar principal y el texto se adapta a él.", "tag, main, subhead, verse, work, brand", "variant (\"eclipse\"), seed (1)", "(1920, 1080) (sin nombre)"),
+  ("tableboard", "Una hoja de papel fotografiada sobre una mesa de madera; la variante `fluid` deja fluir el texto por varias láminas.", "headline, subhead, author, brand (en cover)", "variant (\"page\"), orientation (auto), distance (250mm), angle (0.55deg), paper-size (\"a5\")", "portrait (1080 × 1350)"),
 )
 
 #let variantes-de(id) = lib._presets.at(id).at("variants", default: ())
@@ -905,6 +906,4 @@ La v2 está en desarrollo. Las tareas pendientes se registran en `DEUDA.md`; las
 
 - Fondo continuo entre láminas (`repeat`): depende de `topography`.
 - Los recursos `initials`, `rubric`, `quote-mark`, `grain` y `medallion`.
-- Plantilla editorial y escena de mesa (`showcase/articulo`, `showcase/mesa`): requieren actualizar sus
-  importaciones.
 - La referencia de presets se mantiene a mano a partir de las cabeceras; está previsto generarla desde el código.

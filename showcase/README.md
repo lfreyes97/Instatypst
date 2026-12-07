@@ -6,8 +6,7 @@ ni forman parte del núcleo.
 
 - `articulo/`: plantilla editorial (paleta + pareja tipográfica + capitular). Aquí viven
   `make-theme` y `fondo-editorial`.
-- `mesa/`: libro o lámina sobre una mesa de madera, con cámara y papel dibujado.
 
-**Estado.** Vienen de v1 y todavía importan piezas que ya no existen (`palettes.typ`,
-`font-pairings.typ`, `dropcaps.typ`, `pliego.typ`, `carteles/_temas.typ`). Hay que reescribir
-los `#import` contra la API pública (ver `DEUDA.md`, «Por traducir de v1»).
+**Estado.** Compilan contra la API pública (`/src/...`), con la raíz del repo como `--root`:
+`typst compile --root . --font-path Fonts showcase/ejemplo-articulo.typ` (y `ejemplo-definicion.typ`). El color es el de v2 (`theme:`, `accent:`; roles `paper`, `ink`, `quiet`,
+`accent`, `guide`) y la tipografía una pareja de `pairings`.

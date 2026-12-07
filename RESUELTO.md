@@ -3,6 +3,17 @@
 Lo que fue deuda y ya se cerró, con el porqué. Hermano de `DEUDA.md`, que solo guarda lo que falta.
 Cuando algo de `DEUDA.md` se resuelve, se pasa aquí; la historia fina está en git.
 
+## Lo de v1 que faltaba para `main` (7 dic 2026)
+
+`scripture`/`pasaje` es el preset `passage` (`vs`, `ch`); `consejo`, `evento` y `contraste` son `tip`, `event` y
+`contrast`; `marca` es el elemento `brand`. `estilo` (ayudas para un estilo propio) y `firmas` (tabla de firmas de v1)
+se descartan: `frame` y los presets los reemplazan. `articulo` está en `showcase/`, recableado a la API pública (`resolve-theme`, `resolve-fonts`, `dropcap`) y con su
+`ejemplo-articulo.typ`; toma `theme:`, `accent:` y `fonts:` en vez de `paleta:` y `tipografia:`. `mesa` es ahora el preset
+`tableboard` (variantes `page`, `cover` y `fluid`, esta última con el texto fluyendo por varias láminas): la cámara y el papel
+son el recurso `resources/tabletop`, y `canvas`/`scaffold` ganaron `flow:` y `page-background:` para los presets que no abren
+una sola página. El artboard manda y la hoja entera cabe siempre. Las 319 salidas SVG de `tests/` son idénticas antes y después. `src/carteles/_temas.typ`, lo último de
+`carteles/`, se borró. El CHANGELOG no hace falta: el repo tiene un solo usuario y el historial cuenta lo que cambió.
+
 ## Traducción de los nombres al inglés (2 dic 2026)
 
 El núcleo es inglés; el español será una tabla de alias encima (`i18n`, pendiente). Traducido, con las 269 láminas de

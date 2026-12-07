@@ -3,17 +3,13 @@
 Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato está en `spec/contrato.md`.
 
 ## Para llegar a `main`
-- README y CHANGELOG mínimos, versión `0.2.0`, subir los commits.
-- Manual de v2 (`docs/manual.typ`): hecho a mano. La referencia de presets (elementos, opciones, formato por defecto) está copiada de las cabeceras: si un preset cambia, hay que tocarla. La idea era generarla con Weft, que hoy indexa código Typst pero no extrae la API; una extracción con expresiones regulares no sirvió (las cabeceras y `known:` no siguen una forma única). El demo (`demo.typ` + `demo/muestras.json`) está hecho.
-- `lc` (¿basta el renombrado antes de redistribuir?) y la nota de crédito de IM Fell (`fleurones.credito`).
+- Subir los commits.
+- Manual de v2 (`docs/manual.typ`): hecho a mano. La referencia de presets (elementos, opciones, formato por defecto) está copiada de las cabeceras: si un preset cambia, hay que tocarla. La idea era generarla con Weft, que hoy indexa código Typst pero no extrae la API; una extracción con expresiones regulares no sirvió (las cabeceras y `known:` no siguen una forma única).
+- `lc` (¿basta el renombrado antes de redistribuir?) y la nota de crédito de IM Fell (`fleurones.credito`): solo importan si se redistribuye.
 
 ## Por traducir de v1
-- `articulo` y `mesa`: ya movidos a `showcase/` (ejemplos de lo que se hace fuera de `#frame[]`). Falta reescribir sus `#import` contra la API pública (`make-theme` y `fondo-editorial` se quedan en `showcase/articulo/`; `mesa` aún importa `carteles/_temas.typ`).
-- Recursos que `social.typ` y `blockquotes.typ` dejaron sin destino: `initials` (el avatar, hoy local a `blockquotes.avatar`), `rubric` (`divider` y `bq-rule`, hoy `blockquotes.rule`) y `quote-mark` (`bq-mark`, hoy `blockquotes.mark`). `gradient-bg` y `bg` no se portaron: un fondo liso o en degradado es el tema o `superbg`.
 - `blockquotes`: `parallel` es de `languages` o de `blockquotes` (usa `gr` y `he`); `callout` en `variant: "warn"` trae un amarillo fijo.
-- `showcase/definicion.typ` (la lámina de «definición» de `carrusel`): ver cómo se comporta; si se repite, promoverla a variante de `plain` o a preset (la pronunciación y el origen no tienen elemento con nombre).
-- Solo en `09e5fff`: `lamina`, `marca`, `estilo`, `consejo`, `evento`, `contraste`, `firmas`. `marca` es un recurso (`brand`).
-- Borrable (ya traducido): `carteles.typ`, `carteles/` (salvo `_temas.typ`), `escalera`, `esquela`, `folio`, `gozne`, `linea-tiempo`, `orlas`, `plano`.
+- `showcase/definicion.typ`: si se repite, promoverla a variante de `plain` o a preset (la pronunciación y el origen no tienen elemento con nombre).
 
 ## Presets
 - `inscription` → `quotation`: un solo preset sobre `plain`; hoy `extended.typ` importa `inscription.typ` y los 15 estilos usan código de v1 (`_legado/`).
@@ -57,3 +53,7 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 - Proyectos sobre v1 (`Post`, `Kuyper`, `unotypst`, `presets`, `grammata`, `CoverBook`): migrar sintaxis; sin equivalente `rayar`, `hoja`, `lienzo-orlado`, `temas-orla`, `reticula`, `cuerpo-al-ancho`, `theme`.
 - `ornamentos/` (¿`tools/`?), scripts que usan v1, `examples-v1/`, `docs/`, `mcp/server.py`, `README.md` y `SKILL.md` describen v1.
 - Antes de borrar `laboratorios`: fijar `09e5fff` con una etiqueta; `Instatypst-rework` tiene `preset-swiss/` sin versionar.
+
+## `tableboard`
+- Los roles propios de la hoja (`edge`, `title`, `code`, `code-guide`, `link`) no se derivan: si el tema cambia el papel, hay que cambiarlos a mano.
+- `fluid` cuenta como varias páginas para el paginador de `frame`; no se ha comprobado `pager:` con él.

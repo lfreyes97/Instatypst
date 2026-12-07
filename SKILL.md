@@ -37,7 +37,7 @@ La unidad `u` es el lado corto dividido entre 1080. En la API, un **número** so
 ]
 ```
 
-`frame(preset:, variant:, artboard:, theme:, accent:, brand:, pager:, ..opciones)[…]` es la entrada. Cada preset se exporta también como función con el preset ya fijo: `#swiss(...)` equivale a `#frame(preset: "swiss", ...)`. Hay 26 presets. Cada `frame` produce una página: cuatro llamadas dan un PDF de cuatro páginas.
+`frame(preset:, variant:, artboard:, theme:, accent:, brand:, pager:, ..opciones)[…]` es la entrada. Cada preset se exporta también como función con el preset ya fijo: `#swiss(...)` equivale a `#frame(preset: "swiss", ...)`. Hay 27 presets. Cada `frame` produce una página: cuatro llamadas dan un PDF de cuatro páginas.
 
 `variant:` elige una opción dentro del preset (`plain` → `post`, `inscription` → `luto`, `social-quote` → `classic`…). Si el preset no la tiene, falla con la lista. Un nombre de elemento mal escrito (`autor:` por `author:`) falla con una sugerencia.
 
@@ -58,6 +58,7 @@ La unidad `u` es el lado corto dividido entre 1080. En la API, un **número** so
 | Cuerpo con notas, pivote o peldaños | `hinge`, `stairs`, `leaves` |
 | Calendario o reloj | `timepiece` |
 | Texto en capas / composición protagonista | `anaglyph`, `tableau` |
+| Hoja de papel fotografiada sobre una mesa de madera (`page`, `cover`, o `fluid` si el texto fluye por varias láminas) | `tableboard` |
 
 Antes de escribir una lámina a mano, **copia un ejemplo de `demo/muestras.json`**: hay una muestra mínima por preset y variante con su código y su tamaño. La referencia completa (elementos, opciones, formato por defecto y variantes) está en `docs/manual.typ`, capítulo «Presets».
 
@@ -176,4 +177,4 @@ Módulos independientes, con su propia API:
 - `src/lib.typ`: tabla autoritativa de presets y exports públicos.
 - `spec/vocabulario.md`: todos los elementos y su historial.
 - `README.md`: instalación como paquete local y fuentes.
-- `DEUDA.md`: lo que aún no está (`repeat`, recursos `initials`/`rubric`/`quote-mark`/`grain`/`medallion`, `showcase/articulo` y `showcase/mesa` sin portar, alias en español pendientes).
+- `DEUDA.md`: lo que aún no está (`repeat`, recursos `initials`/`rubric`/`quote-mark`/`grain`/`medallion`, alias en español pendientes).
