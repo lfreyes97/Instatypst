@@ -14,11 +14,13 @@
 #let library = (
   "swiss": (display: "bebas-neue", body: "hanken-grotesk", mono: "dm-mono", annotation: "inter"),
   "editorial-classic": (display: "cormorant", body: "eb-garamond", mono: "dm-mono"),
-  "editorial-expressive": (display: "fraunces", body: "bricolage-grotesque", mono: "iosevka-nf"),
+  "editorial-expressive": (display: "fraunces", body: "bricolage-grotesque", mono: "adwaitamono-nerd"),
   "modern-geometric": (display: "outfit", body: "inter", mono: "googlesanscode-nf"),
-  "brutalist": (display: "bebas-neue", body: "hanken-grotesk", mono: "zedmono-nf"),
+  "brutalist": (display: "bebas-neue", body: "hanken-grotesk", mono: "adwaitamono-nerd"),
   "warm-script": (display: "dm-serif-display", body: "libre-baskerville", hand: "caveat"),
   "revival-vintage": (display: "im-fell-english", body: "cormorant-garamond", mono: "adwaitamono-nerd"),
   "versatile-sans": (display: "syne", body: "urbanist", mono: "dm-mono"),
   "editorial-reading": (display: "bodoni-moda", body: "literata", mono: "googlesanscode-nf"),
+  // Para texto con griego politónico (y, en `mono`, también): display y body lo cubren; `annotation` también.
+  "scholarly": (display: "noto-serif-display", body: "gentium-book-plus", mono: "adwaitamono-nerd", annotation: "inter"),
 )

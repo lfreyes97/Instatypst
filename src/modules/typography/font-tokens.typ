@@ -19,7 +19,11 @@
 
 #let tokens = (
   "abel": (family: "Abel", category: "display", variable: false),
-  "adwaitamono-nerd": (family: "AdwaitaMono Nerd Font", category: "mono", variable: false),
+  "adwaitamono-nerd": (
+    family: "AdwaitaMono Nerd Font", category: "mono", variable: false,
+    scripts: ("latin", "greek"),
+    note: "compilación de Iosevka (Belleve Invis) con otros ajustes; es la mono del proyecto (47 MB). Sustituyó a Iosevka NF (1,2 GB) y ZedMono NF (705 MB), que eran la misma base. Griego politónico completo (cobertura y compilando)",
+  ),
   "baskervville": (family: "Baskervville", category: "body", variable: true, axes: (wght: (400, 700))),
   "bebas-neue": (family: "Bebas Neue", category: "display", variable: false),
   "bodoni-moda": (family: "Bodoni Moda", category: "display", variable: true, axes: (wght: (400, 900), opsz: (6, 96))),
@@ -27,6 +31,11 @@
     family: "Bricolage Grotesque 96pt", category: "body", variable: true,
     axes: (wght: (200, 800), opsz: (12, 96), wdth: (75, 100)),
     note: "el nombre \"Bricolage Grotesque\" a secas NO es variable — ver hallazgo en examples-variable-fonts.typ",
+  ),
+  "cardo": (
+    family: "Cardo", category: "body", variable: false,
+    scripts: ("latin", "greek", "hebrew"),
+    note: "Google Fonts (OFL). Griego politónico completo y hebreo con los 24 puntos vocales (verificado por cobertura y compilando); el hebreo sale más oscuro que el resto del texto",
   ),
   "caveat": (family: "Caveat", category: "hand", variable: true, axes: (wght: (400, 700))),
   "cormorant": (family: "Cormorant", category: "display", variable: true, axes: (wght: (300, 700))),
@@ -40,9 +49,15 @@
   "dm-serif-display": (family: "DM Serif Display", category: "display", variable: false),
   "eb-garamond": (
     family: "EB Garamond 12", category: "body", variable: false,
-    note: "el bundle de Fonts/ solo trae los cortes numerados (08/12/SC); \"EB Garamond\" a secas solo resuelve si el sistema ya la tiene instalada aparte",
+    scripts: ("latin", "greek"),
+    note: "griego politónico completo (cobertura y compilando). El bundle de Fonts/ solo trae los cortes numerados (08/12/SC); \"EB Garamond\" a secas solo resuelve si el sistema ya la tiene instalada aparte",
   ),
   "fraunces": (family: "Fraunces", category: "display", variable: true, axes: (wght: (100, 900), opsz: (9, 144), SOFT: (0, 100), WONK: (0, 1))),
+  "gentium-book-plus": (
+    family: "Gentium Book Plus", category: "body", variable: false,
+    scripts: ("latin", "greek"),
+    note: "Google Fonts (OFL), de SIL. Griego politónico completo (verificado por cobertura y compilando); NO tiene hebreo: el hebreo cae a otra fuente sin avisar",
+  ),
   "gfs-didot": (
     family: "GFS Didot", category: "display", variable: false,
     scripts: ("latin", "greek"),
@@ -62,8 +77,11 @@
   "im-fell-flowers-1": (family: "IM FELL FLOWERS 1", category: "ornament", variable: false),
   "im-fell-flowers-2": (family: "IM FELL FLOWERS 2", category: "ornament", variable: false),
   "instrument-sans": (family: "Instrument Sans", category: "body", variable: true, axes: (wght: (400, 700), wdth: (75, 100))),
-  "inter": (family: "Inter", category: "body", variable: true, axes: (wght: (100, 900), opsz: (14, 32))),
-  "iosevka-nf": (family: "Iosevka NF", category: "mono", variable: false),
+  "inter": (
+    family: "Inter", category: "body", variable: true, axes: (wght: (100, 900), opsz: (14, 32)),
+    scripts: ("latin", "greek"),
+    note: "griego politónico completo (cobertura y compilando)",
+  ),
   "jost": (family: "Jost", category: "display", variable: true, axes: (wght: (100, 900))),
   "liga-sfmono-nerd": (family: "Liga SFMono Nerd Font", category: "mono", variable: false),
   "libertinus-serif": (
@@ -75,6 +93,11 @@
   "literata": (family: "Literata", category: "body", variable: true, axes: (wght: (200, 900), opsz: (7, 72))),
   "marcellus": (family: "Marcellus", category: "display", variable: false),
   "noto-serif": (family: "Noto Serif", category: "body", variable: true, axes: (wght: (100, 900), wdth: (62.5, 100))),
+  "noto-serif-display": (
+    family: "Noto Serif Display", category: "display", variable: true, axes: (wght: (100, 900), wdth: (62.5, 100)),
+    scripts: ("latin", "greek"),
+    note: "Google Fonts (OFL). Display con griego politónico completo (verificado por cobertura y compilando); los ejes son los de su METADATA, no se comprobaron compilando",
+  ),
   "orments": (
     family: "Orments", category: "ornament", variable: false,
     note: "fuente de dingbats — cada letra del alfabeto mapea a una floritura ornamental distinta, no a texto legible",
@@ -91,7 +114,6 @@
   "ysabeau-infant": (family: "Ysabeau Infant", category: "body", variable: true, axes: (wght: (100, 900))),
   "ysabeau-office": (family: "Ysabeau Office", category: "body", variable: true, axes: (wght: (100, 900))),
   "ysabeau-sc": (family: "Ysabeau SC", category: "display", variable: true, axes: (wght: (100, 900))),
-  "zedmono-nf": (family: "ZedMono NF", category: "mono", variable: false),
   "zen-old-mincho": (family: "Zen Old Mincho", category: "display", variable: false),
 )
 

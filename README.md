@@ -22,24 +22,22 @@ ya quedan fijos por variable de entorno, así que basta
 ## Entorno de desarrollo con Nix
 
 La dificultad recurrente de este proyecto era las fuentes: `--font-path
-Fonts` hay que repetirlo en cada compilación, y dos familias pesadas
-(`Fonts/Iosevka_Nerd_Font/`, `Fonts/ZedMono_Nerd_Font/` — 1.2GB y 705MB)
-están en `.gitignore` y no viajan con el repo, así que una máquina nueva
-no las tiene hasta copiarlas a mano.
+Fonts` hay que repetirlo en cada compilación. (Antes había además dos
+familias pesadas, Iosevka y ZedMono, de 1.2GB y 705MB, que no viajaban con
+el repo; la mono es ahora AdwaitaMono, de la misma base y de 47MB, dentro
+de `Fonts/`.)
 
-`flake.nix` resuelve ambas cosas:
+`flake.nix` fija el entorno:
 
 ```bash
-nix develop        # typst + poppler_utils + python3, y las 2 Nerd Fonts de nixpkgs
+nix develop        # typst + poppler_utils + python3
 # o, con direnv instalado:
 direnv allow       # entra sola cada vez que hagas `cd` al repo (usa .envrc)
 ```
 
 Adentro, `TYPST_ROOT`/`TYPST_FONT_PATHS` ya apuntan a este repo y a
 `Fonts/`, así que `typst compile ornamentos/ornamentos.typ` funciona sin flags. Nota: no
-se probó `nix develop` en este repo todavía (revisa que resuelvan los
-paquetes `nerd-fonts.*` — nixpkgs reestructuró ese paquete en 2024, ver
-comentario en `flake.nix` si tu versión de nixpkgs usa otros nombres).
+se probó `nix develop` en este repo todavía.
 
 ## Instalar las fuentes en el sistema
 
@@ -64,8 +62,7 @@ sudo fc-cache -f
 typst fonts | grep -i "EB Garamond"     # comprobar que Typst las ve
 ```
 
-Se excluyen las dos Nerd Fonts (`Iosevka_Nerd_Font/`, `ZedMono_Nerd_Font/`):
-no viajan con el repo (ver arriba) y los presets no las necesitan. En macOS
+Iosevka y ZedMono ya no se usan (la mono es AdwaitaMono, que sí va en `Fonts/`). En macOS
 copia las familias a `~/Library/Fonts/`; en Windows, instálalas desde el
 explorador (selecciona los `.ttf`/`.otf` → «Instalar»). Esas dos rutas no
 se probaron aquí.

@@ -121,10 +121,12 @@ Contraste: `contrast(a, b)`, `is-aa` (≥ 4.5:1), `is-aaa` (≥ 7:1), `readable-
 #swiss(fonts: (display: "Bebas Neue", body: "Inter"))[...]
 ```
 
-Parejas: `swiss`, `editorial-classic`, `editorial-expressive`, `modern-geometric`, `brutalist`, `warm-script`, `revival-vintage`, `versatile-sans`, `editorial-reading`. Un nombre que no figure se toma como familia de Typst.
+Parejas: `swiss`, `editorial-classic`, `editorial-expressive`, `modern-geometric`, `brutalist`, `warm-script`, `revival-vintage`, `versatile-sans`, `editorial-reading`, `scholarly`. Un nombre que no figure se toma como familia de Typst.
+
+**Griego politónico:** solo lo cubren `scholarly` (display Noto Serif Display, body Gentium Book Plus), `editorial-classic` (solo el body, EB Garamond), `editorial-reading` (solo el body, Literata) y `modern-geometric` (solo el body, Inter). En las demás parejas el griego cae a otra fuente sin avisar. `font-tokens.typ` marca con `scripts` las fuentes verificadas (`by-script("greek")`). Cardo cubre también hebreo con todos los puntos vocales; Gentium Book Plus no tiene hebreo.
 
 - El paquete no trae fuentes: están en `Fonts/` y las apunta `TYPST_FONT_PATHS`. Comprueba los nombres con `typst fonts`: los visibles difieren de los de archivo (`"EB Garamond 12"`, `"IM FELL English"`).
-- `brutalist` y `editorial-expressive` usan Nerd Fonts que **no viajan con el repo**: sin instalarlas, la fuente cae a otra sin avisar. Revisa el render.
+- La mono de todas las parejas es AdwaitaMono Nerd Font (en `Fonts/`); una pareja cuyo rol no esté instalado cae a otra fuente sin avisar, así que revisa el render.
 
 ## 8 · Series y paginador
 

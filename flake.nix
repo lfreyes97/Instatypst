@@ -8,10 +8,6 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; };
-        nerdFontsExtra = [
-          pkgs.nerd-fonts.iosevka
-          pkgs.nerd-fonts.zed-mono
-        ];
       in
       {
         devShells.default = pkgs.mkShell {
@@ -19,11 +15,11 @@
             pkgs.typst
             pkgs.poppler_utils
             pkgs.python3 # scripts/nueva-plantilla.py
-          ] ++ nerdFontsExtra;
+          ];
           shellHook = ''
             export TYPST_ROOT="$PWD"
             export TYPST_FONT_PATHS="$PWD/Fonts"
-            echo "instatypst: $(typst --version) · fuentes: ./Fonts + nerd-fonts (iosevka, zed-mono) de nixpkgs"
+            echo "instatypst: $(typst --version) · fuentes: ./Fonts"
           '';
         };
       });
