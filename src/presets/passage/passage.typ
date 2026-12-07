@@ -43,7 +43,8 @@
   let out = ()
   for c in _flatten(body) {
     if c.func() == metadata and _is-part(c.value) {
-      if c.value.kind not in known { out.push(c.value.body) }
+      // `pager` y `next` son del paginador (scaffold), no del texto del pasaje
+      if c.value.kind not in known + ("pager", "next") and c.value.body != none { out.push(c.value.body) }
     } else { out.push(c) }
   }
   while out.len() > 0 and repr(out.first().func()) in ("space", "parbreak") { out = out.slice(1) }
