@@ -57,3 +57,9 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 ## `tableboard`
 - Los roles propios de la hoja (`edge`, `title`, `code`, `code-guide`, `link`) no se derivan: si el tema cambia el papel, hay que cambiarlos a mano.
 - `fluid` cuenta como varias páginas para el paginador de `frame`; no se ha comprobado `pager:` con él.
+
+## Tipografía
+- Licencias: 8 carpetas de `Fonts/` sin archivo de licencia (`scripts/auditar-fuentes.py` las lista). `LigaSF` (Liga SFMono Nerd Font) deriva de SF Mono de Apple, que no es OFL: revisar si puede ir en un repo público.
+- Solo `scholarly` cubre hebreo con cantilación y griego politónico en display y body; ninguna otra pareja da los roles `greek`/`hebrew`.
+- Sin API de características OpenType (números de estilo antiguo, versalitas, ligaduras, tabulares) por rol.
+- Los tokens no declaran estilos ni pesos disponibles (cursiva, SemiBold…); `Fonts/Libertinus_Serif/` (2,9 MB) es casi redundante con la embebida en Typst (solo añade SemiBold).

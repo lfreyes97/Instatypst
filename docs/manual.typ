@@ -625,7 +625,16 @@ Una *pareja* asigna una clave del registro a cada rol de fuente; `fonts:` la ace
   n("mono"), [Código y etiquetas.],
   n("hand"), [Escritura manual, cuando la pareja la define.],
   n("annotation"), [Notas, índices y pies; por defecto toma `mono`, y si no hay, `body`.],
+  n("greek"), [La fuente del griego dentro de un cuerpo en otra escritura; si la pareja no la da, es `body`.],
+  n("hebrew"), [Igual para el hebreo; `scholarly` pone Noto Serif Hebrew, que dibuja los acentos de cantilación.],
 )
+
+El scaffold fija la lista `body`, `greek`, `hebrew` y Typst toma, glifo a glifo, la primera fuente que lo tiene:
+el griego o el hebreo escrito dentro de un preset sale con la fuente de su rol sin llamar a `gr()` ni a `he()`.
+Estos siguen haciendo falta para `lang` y para `dir: rtl` (el hebreo). Solo cubren griego politónico `scholarly`
+(display y body), `editorial-classic`, `editorial-reading` y `modern-geometric` (el body); hebreo con cantilación,
+solo `scholarly`. `scripts/auditar-fuentes.py --tabla` regenera la tabla de soporte y falla si un token declara una
+escritura que la fuente no cubre.
 
 `pairings.names()` lista las parejas, `pairings.get(nombre)` devuelve sus claves y `pairings.resolve(nombre)`
 devuelve rol → familia lista para `fonts:`. Un diccionario parcial cambia solo esos roles y conserva los de la
