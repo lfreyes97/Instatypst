@@ -195,8 +195,8 @@
     etiqueta(f, c),
     fl.banda(f, c, 4.2cm, h * 0.8, tinta),
     fl.alternar(f, c, 4.2cm, h * 0.8, rojo),
-    fl.espejo4(f, c, 1.5cm, tinta),
-    fl.giro4(f, c, 1.5cm, rojo),
+    fl.mirror4(f, c, 1.5cm, tinta),
+    fl.rotate4(f, c, 1.5cm, rojo),
     fl.marco(2cm, 1.5cm, 0.42cm, f, c, f, c, tinta),
   )
 }

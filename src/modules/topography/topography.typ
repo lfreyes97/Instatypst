@@ -146,7 +146,7 @@
 //   sep       distancia entre curvas (pt)
 //   maestra   cada cuántas curvas una más gruesa
 #let _topo-cumbres(c) = {
-  let s = c.semilla
+  let s = c.seed
   let o = c.op
   let n = o.at("peaks", default: auto)
   let n = if n == auto { c.n + 1 } else { n }
@@ -318,8 +318,8 @@
       }
       let gruesa = calc.rem(k, maestra) == 0
       let trazo = (
-        paint: c.color.transparentize(100% - c.opacidad * (if gruesa { 1.6 } else { 1 })),
-        thickness: c.grosor * (if gruesa { 2 } else { 1 }),
+        paint: c.color.transparentize(100% - c.opacity * (if gruesa { 1.6 } else { 1 })),
+        thickness: c.thickness * (if gruesa { 2 } else { 1 }),
         cap: "round",
         join: "round",
       )
@@ -340,7 +340,7 @@
 //   relleno    true = bandas rellenas alternadas entre ondas
 #let _ondas(c, x0, x1, m) = {
   let o = c.op
-  let s = c.semilla
+  let s = c.seed
   let n = o.at("lines", default: 13)
   let A = c.H * o.at("amplitude", default: 0.11)
   let lam = c.W * o.at("length", default: 1.5)
@@ -356,12 +356,12 @@
       + A * 0.6 * calc.sin(_tau * x / (lam * 3.1) + k * 0.2)))
   }
   let ondas = range(-1, n + 1).map(onda)
-  let trazo = (paint: c.color.transparentize(100% - c.opacidad), thickness: c.grosor, join: "round")
+  let trazo = (paint: c.color.transparentize(100% - c.opacity), thickness: c.thickness, join: "round")
   let out = ()
   if rell {
     for k in range(0, ondas.len() - 1, step: 2) {
       let banda = ondas.at(k) + ondas.at(k + 1).rev()
-      out.push(_polilinea(banda, x0, none, cerrar: true, relleno: c.color.transparentize(100% - c.opacidad * 0.35)))
+      out.push(_polilinea(banda, x0, none, cerrar: true, relleno: c.color.transparentize(100% - c.opacity * 0.35)))
     }
   }
   for w in ondas { out.push(_polilinea(w, x0, trazo)) }
@@ -380,7 +380,7 @@
 //   escala       tamaño de los remolinos (pt)
 #let _flujo(c, x0, x1, m) = {
   let o = c.op
-  let s = c.semilla
+  let s = c.seed
   let sepa = o.at("gap", default: 92)
   let pasos = o.at("steps", default: 34)
   let esc = o.at("scale", default: 520)
@@ -416,8 +416,8 @@
       let pts = integrar(x, y, -1).rev() + ((x, y),) + integrar(x, y, 1)
       let xs = pts.map(p => p.at(0))
       if calc.max(..xs) < x0 - m or calc.min(..xs) > x1 + m { continue }
-      let op = c.opacidad * (0.45 + 0.55 * _r(s, id + 13))
-      let trazo = (paint: c.color.transparentize(100% - op), thickness: c.grosor, cap: "round", join: "round")
+      let op = c.opacity * (0.45 + 0.55 * _r(s, id + 13))
+      let trazo = (paint: c.color.transparentize(100% - op), thickness: c.thickness, cap: "round", join: "round")
       out.push(_polilinea(pts, x0, trazo))
     }
   }
@@ -434,13 +434,13 @@
 //   largo      largo de onda, en diapositivas
 #let _paralelas(c, x0, x1, m) = {
   let o = c.op
-  let s = c.semilla
+  let s = c.seed
   let n = o.at("lines", default: 24)
   let A = c.H * o.at("amplitude", default: 0.2)
   let lam = c.W * o.at("length", default: 1.8)
   let (f1, f2, f3) = (_r(s, 1) * _tau, _r(s, 2) * _tau, _r(s, 3) * _tau)
   let xs = _grilla(x0 - m, x1 + m, 8)
-  let trazo = (paint: c.color.transparentize(100% - c.opacidad), thickness: c.grosor, join: "round")
+  let trazo = (paint: c.color.transparentize(100% - c.opacity), thickness: c.thickness, join: "round")
   let out = ()
   for k in range(n) {
     let t = k / (n - 1) // 0 arriba, 1 abajo
@@ -471,7 +471,7 @@
 //   largo     largo de onda, en diapositivas
 #let _cinta(c, x0, x1, m) = {
   let o = c.op
-  let s = c.semilla
+  let s = c.seed
   let ancho = c.H * o.at("width", default: 0.035)
   let bucles = o.at("loops", default: false)
   let hueco = o.at("gap", default: none)
@@ -491,7 +491,7 @@
   let tramos = _tramos(pts, vale)
   let out = tramos.map(t => _polilinea(t, x0, (paint: c.color, thickness: ancho * 1pt, cap: "round", join: "round")))
   if hueco != none {
-    out += tramos.map(t => _polilinea(t, x0, (paint: hueco, thickness: ancho * 1pt - 2 * c.grosor, cap: "round", join: "round")))
+    out += tramos.map(t => _polilinea(t, x0, (paint: hueco, thickness: ancho * 1pt - 2 * c.thickness, cap: "round", join: "round")))
   }
   out.join()
 }
@@ -504,12 +504,12 @@
 //   astros    true = un disco sobre algunas órbitas
 #let _orbitas(c, x0, x1, m) = {
   let o = c.op
-  let s = c.semilla
+  let s = c.seed
   let nc = o.at("centers", default: auto)
   let nc = if nc == auto { c.n } else { nc }
   let na = o.at("rings", default: 11)
   let astros = o.at("stars", default: true)
-  let trazo = (paint: c.color.transparentize(100% - c.opacidad), thickness: c.grosor, join: "round")
+  let trazo = (paint: c.color.transparentize(100% - c.opacity), thickness: c.thickness, join: "round")
   let out = ()
   for j in range(nc) {
     let cx = (j + 0.5 + (_r(s, j) - 0.5) * 0.6) * c.P / nc
@@ -528,9 +528,9 @@
       out.push(_polilinea(pts, x0, trazo, cerrar: true, suave: true))
       if astros and _r(s, j * 31 + k) > 0.55 {
         let p = P(_r(s, j * 37 + k) * _tau)
-        let rad = c.grosor * (3 + 4 * _r(s, j * 41 + k))
+        let rad = c.thickness * (3 + 4 * _r(s, j * 41 + k))
         out.push(place(top + left, dx: (p.at(0) - x0) * 1pt - rad, dy: p.at(1) * 1pt - rad,
-          circle(radius: rad, fill: c.color.transparentize(100% - calc.min(100%, c.opacidad * 2.2)))))
+          circle(radius: rad, fill: c.color.transparentize(100% - calc.min(100%, c.opacity * 2.2)))))
       }
     }
   }
@@ -538,12 +538,12 @@
 }
 
 #let _familias = (
-  topo: (dibujo: _topo, grosor: 1.1, opacidad: 32%),
-  waves: (dibujo: _ondas, grosor: 1.3, opacidad: 34%),
-  flow: (dibujo: _flujo, grosor: 1, opacidad: 34%),
-  parallels: (dibujo: _paralelas, grosor: 1.1, opacidad: 34%),
-  ribbon: (dibujo: _cinta, grosor: 2, opacidad: 100%),
-  orbits: (dibujo: _orbitas, grosor: 1.2, opacidad: 34%),
+  topo: (dibujo: _topo, thickness: 1.1, opacity: 32%),
+  waves: (dibujo: _ondas, thickness: 1.3, opacity: 34%),
+  flow: (dibujo: _flujo, thickness: 1, opacity: 34%),
+  parallels: (dibujo: _paralelas, thickness: 1.1, opacity: 34%),
+  ribbon: (dibujo: _cinta, thickness: 2, opacity: 100%),
+  orbits: (dibujo: _orbitas, thickness: 1.2, opacity: 34%),
 )
 
 // ── API ─────────────────────────────────────────────────────
@@ -565,15 +565,15 @@
   let fam = _familias.at(kind)
   let (W, H) = (artboard.at(0), artboard.at(1))
   (
-    tipo: kind,
+    kind: kind,
     n: slides,
     W: W,
     H: H,
     P: W * slides,
-    semilla: seed,
+    seed: seed,
     color: color,
-    grosor: if thickness == auto { fam.grosor * 1pt } else { thickness },
-    opacidad: if opacity == auto { fam.opacidad } else { opacity },
+    thickness: if thickness == auto { fam.thickness * 1pt } else { thickness },
+    opacity: if opacity == auto { fam.opacity } else { opacity },
     op: options.named(),
   )
 }
@@ -585,14 +585,14 @@
 // Fondo de la diapositiva `i` (desde 0), a lienzo completo y recortado.
 #let window(c, i) = {
   let x0 = i * c.W
-  let dibujo = _familias.at(c.tipo).dibujo
+  let dibujo = _familias.at(c.kind).dibujo
   place(top + left, box(width: c.W * 1pt, height: c.H * 1pt, clip: true,
     dibujo(c, x0, x0 + c.W, _margen)))
 }
 
 // El campo entero, de una: N diapositivas de ancho.
 #let panorama(c) = {
-  let dibujo = _familias.at(c.tipo).dibujo
+  let dibujo = _familias.at(c.kind).dibujo
   box(width: c.P * 1pt, height: c.H * 1pt, clip: true, dibujo(c, 0, c.P, _margen))
 }
 

@@ -61,11 +61,11 @@
           align(center)[
             #text(font: fellsc, size: 30pt, tracking: 0.3em, fill: c.accent)[#headline]
             #v(18pt)
-            #fl.divider(w * 0.42, 22pt, c.orn, c.fil)
+            #fl.divider(w * 0.42, 22pt, c.ornament, c.rule)
           ]
         } else { [] },
         v(1fr),
-        align(center, text(font: fell, size: s * 2.4, fill: c.orn)[“]),
+        align(center, text(font: fell, size: s * 2.4, fill: c.ornament)[“]),
         v(s * 0.1),
         align(center, block(width: 100%, text(font: fell, style: "italic", size: s)[
           #set par(leading: 0.42em)

@@ -37,8 +37,8 @@
 
 // Los colores internos de la orla (nombres de v1; pendiente nombrarlos).
 #let _inner-themes = (
-  wine: (malla: rgb("#661a28"), franja: rgb("#732232"), orn: rgb("#86303d"), fil: rgb("#a24c57")),
-  paper: (malla: rgb("#eee2d1"), franja: rgb("#e6d3bd"), orn: rgb("#8e3b3b"), fil: rgb("#8e3b3b")),
+  wine: (mesh: rgb("#661a28"), stripe: rgb("#732232"), ornament: rgb("#86303d"), rule: rgb("#a24c57")),
+  paper: (mesh: rgb("#eee2d1"), stripe: rgb("#e6d3bd"), ornament: rgb("#8e3b3b"), rule: rgb("#8e3b3b")),
 )
 
 #let _mix(a, b, p) = color.mix((a, 100% - p), (b, p))
@@ -70,12 +70,12 @@
   let out = _inner-themes.at(base)
   let changed(..roles) = roles.pos().any(r => tm.at(r) != b.at(r))
   if changed("paper", "ink") {
-    out.insert("malla", _mix(tm.paper, tm.ink, 6%))
-    out.insert("franja", _mix(tm.paper, tm.ink, 13%))
+    out.insert("mesh", _mix(tm.paper, tm.ink, 6%))
+    out.insert("stripe", _mix(tm.paper, tm.ink, 13%))
   }
   if changed("paper", "accent") {
-    out.insert("orn", _mix(tm.paper, tm.accent, 55%))
-    out.insert("fil", _mix(tm.paper, tm.accent, 75%))
+    out.insert("ornament", _mix(tm.paper, tm.accent, 55%))
+    out.insert("rule", _mix(tm.paper, tm.accent, 75%))
   }
   out
 }
@@ -95,7 +95,7 @@
 
 // Pie común dentro del campo: roseta y, si hay, la firma.
 #let footer-block(fl, c, font-sc, brand) = align(center)[
-  #fl.rosette(46pt, c.orn)
+  #fl.rosette(46pt, c.ornament)
   #if brand != none {
     v(16pt)
     text(font: font-sc, size: 24pt, tracking: 0.18em, fill: c.quiet)[#brand]
@@ -119,27 +119,27 @@
   let T = fl.chains.at(chain).thickness
   let G = fl.strip-thickness(chain)
   let libre = 70pt // margen de los lados sin orla
-  let tira(largo) = fl.strip(largo, chain, c.orn, c.deep, c.fil)
+  let tira(largo) = fl.strip(largo, chain, c.ornament, c.deep, c.rule)
   set text(font: font, fill: c.ink, lang: "es", hyphenate: false)
   set par(justify: false, first-line-indent: 0pt, spacing: 0pt)
   if border == "full" {
-    place(top + left, dx: M, dy: M, fl.border(chain, W - 2 * M, H - 2 * M, c.orn))
+    place(top + left, dx: M, dy: M, fl.border(chain, W - 2 * M, H - 2 * M, c.ornament))
     place(top + left, dx: M - 6pt, dy: M - 6pt,
       rect(width: W - 2 * M + 12pt, height: H - 2 * M + 12pt, stroke: 1.2pt + c.deep))
     place(top + left, dx: M + T + 7pt, dy: M + T + 7pt,
       rect(width: W - 2 * (M + T + 7pt), height: H - 2 * (M + T + 7pt), stroke: 2pt + c.deep))
     place(top + left, dx: M + T + 13pt, dy: M + T + 13pt,
-      rect(width: W - 2 * (M + T + 13pt), height: H - 2 * (M + T + 13pt), stroke: 0.9pt + c.fil))
+      rect(width: W - 2 * (M + T + 13pt), height: H - 2 * (M + T + 13pt), stroke: 0.9pt + c.rule))
     let X = M + T + 13pt
     if tipo == "historia" {
       // franjas de malla arriba y abajo: la zona que tapa la interfaz
       let zona = 150pt
       let wc = W - 2 * X
       for (dy, al) in ((X, top), (H - X - zona, bottom)) {
-        place(top + left, dx: X, dy: dy, fl.diaper(fl.f1, "AD", wc, zona, 75pt, c.franja))
+        place(top + left, dx: X, dy: dy, fl.diaper(fl.f1, "AD", wc, zona, 75pt, c.stripe))
         let yl = if al == top { dy + zona } else { dy }
         place(top + left, dx: X, dy: yl - 5pt, line(length: wc, stroke: 2pt + c.deep))
-        place(top + left, dx: X, dy: yl + 1pt, line(length: wc, stroke: 0.9pt + c.fil))
+        place(top + left, dx: X, dy: yl + 1pt, line(length: wc, stroke: 0.9pt + c.rule))
       }
     }
     place(top + left, dx: X, dy: X, box(width: W - 2 * X, height: H - 2 * X, body-fn(c, W - 2 * X, H - 2 * X, tipo)))
@@ -167,7 +167,7 @@
     }
     if "col" in lados {
       // columna de malla a sangre, cerrada por la tira a su derecha
-      place(top + left, fl.diaper(fl.f1, "AD", col, H, 80pt, c.franja))
+      place(top + left, fl.diaper(fl.f1, "AD", col, H, 80pt, c.stripe))
       place(top + left, dx: col, dy: 0pt, box(width: G, height: H,
         place(center + horizon, rotate(90deg, reflow: true, tira(H)))))
     }

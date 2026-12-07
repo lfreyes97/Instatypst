@@ -46,7 +46,7 @@
     box(width: w, height: field-height, inset: (x: 60pt, top: safe, bottom: safe), {
       stack(
         dir: ttb,
-        align(center, fl.frieze(w - 120pt, c.orn, c.fil)),
+        align(center, fl.frieze(w - 120pt, c.ornament, c.rule)),
         v(34pt),
         align(center, text(font: fellsc, size: 32pt, tracking: 0.22em, fill: c.accent, headline)),
         v(10pt),
@@ -64,7 +64,7 @@
           ]))
         } else { [] },
         v(1fr),
-        align(center, fl.glyph-band(fl.f2, "U", w - 120pt, 16pt, c.orn)),
+        align(center, fl.glyph-band(fl.f2, "U", w - 120pt, 16pt, c.ornament)),
         v(30pt),
         borders.footer-block(fl, c, fellsc, brand),
       )

@@ -118,7 +118,7 @@
 
 // Roseta en espejo: el glifo en un cuadrante, reflejado en los otros
 // tres (los ejes de reflexión se cruzan en el centro).
-#let espejo4(f, c, side, color) = {
+#let mirror4(f, c, side, color) = {
   let q = glyph-box(f, c, side / 2, side / 2, color)
   let fx(b) = scale(x: -100%, b)
   let fy(b) = scale(y: -100%, b)
@@ -127,7 +127,7 @@
 
 // Roseta por giro: el glifo cuatro veces, girando 90° alrededor del
 // centro (molinete).
-#let giro4(f, c, side, color) = {
+#let rotate4(f, c, side, color) = {
   let q = glyph-box(f, c, side / 2, side / 2, color)
   box(width: side, height: side, grid(
     columns: 2, rows: 2,
@@ -249,14 +249,14 @@
 
 // ── Rosetas: un glifo multiplicado alrededor de un centro ──
 #let _rosettes = (
-  medallion: ("espejo", f1, "Q"),
-  fleurs-de-lis: ("espejo", f1, "A"),
-  ogival: ("giro", f1, "R"),
-  star: ("giro", f1, "K"),
-  leaves: ("giro", f2, "A"),
-  hearts: ("espejo", f2, "S"),
-  vanes: ("giro", f2, "J"),
-  lilies: ("espejo", f2, "Q"),
+  medallion: ("mirror", f1, "Q"),
+  fleurs-de-lis: ("mirror", f1, "A"),
+  ogival: ("rotate", f1, "R"),
+  star: ("rotate", f1, "K"),
+  leaves: ("rotate", f2, "A"),
+  hearts: ("mirror", f2, "S"),
+  vanes: ("rotate", f2, "J"),
+  lilies: ("mirror", f2, "Q"),
 )
 #let rosettes = ("pinwheel",) + _rosettes.keys()
 
@@ -270,7 +270,7 @@
     ))
   }
   let (modo, f, c) = _rosettes.at(kind)
-  if modo == "espejo" { espejo4(f, c, side, color) } else { giro4(f, c, side, color) }
+  if modo == "mirror" { mirror4(f, c, side, color) } else { rotate4(f, c, side, color) }
 }
 
 // Medallón: F1 «Q» espejado en cuatro cuadrantes.
@@ -279,7 +279,7 @@
 // ── Composiciones ──
 
 // Separador: filete — viñeta — filete. `linea` es el color del filete.
-#let separator(width, color, ornament: "cruz", rule: auto, height: 18pt, thickness: 1pt) = box(width: width, grid(
+#let separator(width, color, ornament: "cross", rule: auto, height: 18pt, thickness: 1pt) = box(width: width, grid(
   columns: (1fr, auto, 1fr), align: horizon, column-gutter: height * 0.6,
   line(length: 100%, stroke: thickness + if rule == auto { color } else { rule }),
   _ornament(ornament, height, color),
@@ -287,21 +287,21 @@
 ))
 
 // Asterismo: tres viñetas en triángulo (⁂), el corte de sección clásico.
-#let asterism(height, color, ornament: "cruz") = {
+#let asterism(height, color, ornament: "cross") = {
   let v = _ornament(ornament, height / 2, color)
   box(stack(dir: ttb, spacing: height * 0.06, align(center, v), stack(dir: ltr, spacing: height * 0.12, v, v)))
 }
 
 // Remate (cul-de-lampe): viñetas en triángulo invertido que cierran un
 // texto. `filas` cuenta las viñetas de cada fila, de arriba abajo.
-#let tailpiece(height, color, ornament: "cruz", rows: (3, 2, 1)) = {
+#let tailpiece(height, color, ornament: "cross", rows: (3, 2, 1)) = {
   let h = height / rows.len()
   let v = _ornament(ornament, h * 0.8, color)
   box(stack(dir: ttb, spacing: h * 0.2, ..rows.map(n => align(center, stack(dir: ltr, spacing: h * 0.25, ..(v,) * n)))))
 }
 
 // Cabecera: una guarda entre dos filetes, a todo el ancho.
-#let headpiece(width, color, band: "guirnalda", rule: auto, height: auto) = {
+#let headpiece(width, color, band: "garland", rule: auto, height: auto) = {
   let l = if rule == auto { color } else { rule }
   stack(
     dir: ttb, spacing: 5pt,

@@ -57,18 +57,18 @@
   borders.bordered-canvas(fl, ctx, inner, fell, border, chain, (c, w, field-height, kind) => {
     let safe = 36pt
     // malla de fondo en todo el campo
-    place(fl.diaper(fl.f1, "AD", w, field-height, 72pt, c.malla))
+    place(fl.diaper(fl.f1, "AD", w, field-height, 72pt, c.mesh))
     let k = if kind == "historia" { 1.25 } else if kind == "vertical" { 1.1 } else { 1.0 }
     box(width: w, height: field-height, inset: (x: 44pt, top: safe, bottom: safe), {
       grid(
         columns: 1fr, rows: (1fr, auto), row-gutter: 26pt,
         // cartela principal: ocupa todo el alto disponible, contenido centrado
         block(width: 100%, height: 100%, fill: c.paper, stroke: 1.6pt + c.deep, inset: (x: 24pt, y: 36pt))[
-          #place(top + left, dx: -18pt, dy: -30pt, rect(width: 100% + 36pt, height: 100% + 60pt, stroke: 0.9pt + c.fil))
+          #place(top + left, dx: -18pt, dy: -30pt, rect(width: 100% + 36pt, height: 100% + 60pt, stroke: 0.9pt + c.rule))
           #align(center + horizon)[
             #text(font: fellsc, size: 30pt * k, tracking: 0.3em, fill: c.accent)[#call]
             #v(20pt * k)
-            #fl.divider(w * 0.42, 22pt, c.orn, c.fil)
+            #fl.divider(w * 0.42, 22pt, c.ornament, c.rule)
             #v(46pt * k)
             #text(font: fellsc, size: 32pt * k, tracking: 0.32em, fill: c.quiet)[#tag]
             #v(34pt * k)
@@ -87,7 +87,7 @@
         block(width: 100%, fill: c.paper, stroke: 1.6pt + c.deep, inset: (x: 20pt, y: 24pt))[
           #align(center)[
             #if work != none { text(font: fellsc, size: 34pt, tracking: 0.14em, work) }
-            #if work != none and author != none [#h(16pt) #box(baseline: -4pt, fl.glyph-box(fl.f2, "C", 18pt, 18pt, c.orn)) #h(16pt)]
+            #if work != none and author != none [#h(16pt) #box(baseline: -4pt, fl.glyph-box(fl.f2, "C", 18pt, 18pt, c.ornament)) #h(16pt)]
             #if author != none { text(font: fellsc, size: 28pt, tracking: 0.14em, fill: c.accent, author) }
             #if brand != none {
               v(12pt)
