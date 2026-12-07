@@ -53,7 +53,7 @@
 #let escope = dictionary(lib)
 #let evaluar(codigo) = eval(codigo, mode: "markup", scope: escope)
 
-#let codigo-bloque(codigo, tam: 8pt) = {
+#let codigo-bloque(codigo, tam: 12pt) = {
   set text(size: tam)
   raw(codigo, lang: "typ", block: true)
 }

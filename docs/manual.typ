@@ -3,7 +3,7 @@
 //
 //  Compilar:  typst compile --root . --font-path Fonts docs/manual.typ docs/manual.pdf
 //
-//  Cada ejemplo se evalúa en vivo: el código que se ve es el que se ejecuta, y la lámina se
+//  Cada ejemplo se evalúa al compilar: el código mostrado es el que se ejecuta, y la lámina se
 //  reduce a su sitio con `en-caja` (src/core/pliego.typ). Las listas de formatos, temas,
 //  parejas tipográficas y variantes salen del código, no están copiadas. La referencia de
 //  presets (elementos y opciones) está escrita a mano desde la cabecera de cada preset: si un
@@ -13,16 +13,29 @@
 #import "../src/lib.typ" as lib
 #import "../src/core/pliego.typ": en-caja
 #import "../src/core/pager.typ": styles as pager-styles
-#import "../src/modules/color/color.typ": themes
+#import "../src/modules/color/color.typ": themes, resolve-theme, resolve-fill
+#import "../src/modules/typography/typography.typ" as typography
 #import "../src/modules/typography/font-pairings.typ": library as pairings
+#import "../src/modules/typography/font-tokens.typ": tokens as font-tokens
 #import "../src/modules/blockquotes/blockquotes.typ" as bq
 #import "../src/modules/languages/languages.typ": lat, gr, he, translit, interlinear
 #import "../src/modules/fleurones/fleurones.typ" as fleurones
+#import "../src/modules/calendar/calendar.typ" as calendar
+#import "../src/modules/clock/clock.typ" as clock
+#import "../src/modules/color/palettes/color-math.typ": lc, wcag
+#import "../src/modules/color/palettes/derive.typ": anchored-ramp
 #import "../src/resources/dropcaps/dropcaps.typ": dropcap
 #import "../showcase/definicion.typ": definicion
+#import "@preview/codly:1.3.0": *
+#import "@preview/codly-languages:0.1.1": *
+#show: codly-init.with()
+#codly(languages: codly-languages, number-format: (i) => text(fill: luma(55%), size: 0.8em)[#i], display-name: false, display-icon: false, zebra-fill: none, inset: (x: 5pt, y: 2.5pt), stroke: 0.5pt + luma(85%), fill: luma(97%))
 
+#let palettes = lib.palettes
 #let escope = dictionary(lib) + (bq: bq, lat: lat, gr: gr, he: he, translit: translit, interlinear: interlinear,
-  dropcap: dropcap, definicion: definicion, fleurones: fleurones)
+  dropcap: dropcap, definicion: definicion, fleurones: fleurones, cal: calendar, clk: clock,
+  lc: lc, wcag: wcag, anchored-ramp: anchored-ramp, themes: themes,
+  resolve-theme: resolve-theme, resolve-fill: resolve-fill, typography: typography)
 #let evaluar(codigo) = {
   let sin = codigo.split("\n").filter(l => not l.starts-with("#import")).join("\n")
   // el justificado y el interlineado del manual no deben colarse en las láminas
@@ -31,37 +44,63 @@
 }
 
 // ── estilo ──
-#let tinta = rgb("#1b1b1f")
-#let suave = rgb("#6a6a72")
-#let acento = rgb("#b3412e")
-#let caja = rgb("#f1f0ea")
-#let borde = 0.5pt + rgb("#d9d9d1")
+// Paleta del catálogo v1: índigo, frambuesa, ámbar y grafito (src/tokens.typ).
+#let tinta = rgb("#4a5467")
+#let suave = rgb("#64748b")
+#let acento = rgb("#4f46e5")
+#let secundario = rgb("#ec4899")
+#let ambar = rgb("#f59e0b")
+#let caja = rgb("#f8fafc")
+#let borde-color = rgb("#e2e8f0")
+#let borde = 0.5pt + borde-color
 
 #set document(title: "Instatypst v2 — Manual")
-#set page(paper: "a4", margin: (x: 2cm, top: 2.2cm, bottom: 2cm), fill: rgb("#fdfdfb"),
+#set page(paper: "a4", margin: (x: 2cm, top: 2.2cm, bottom: 2cm), fill: rgb("#f9fafb"),
   header: context {
     set text(size: 8pt, fill: suave)
     if counter(page).get().first() > 1 [Instatypst v2 · Manual #h(1fr) #counter(page).display()]
   })
-#set text(font: ("Inter", "Libertinus Serif"), size: 10pt, fill: tinta, lang: "es")
+#set text(font: ("Inter", "DM Sans"), size: 10pt, fill: tinta, lang: "es")
 #set par(justify: true, leading: 0.72em, spacing: 0.95em)
-#set heading(numbering: none)
+#set heading(numbering: "1.1")
 #show heading.where(level: 1): it => {
   pagebreak(weak: true)
   v(0pt)
-  text(size: 24pt, weight: 800, it.body)
+  text(font: "Poppins", size: 24pt, weight: 800, {
+    show raw.where(block: false): r => text(size: 21pt, font: ("DM Mono", "Liberation Mono"), r)
+    if it.numbering != none { counter(heading).display(it.numbering); h(0.3em) }
+    it.body
+  })
   v(0.15cm)
   line(length: 100%, stroke: 1.2pt + acento)
   v(0.4cm)
 }
-#show heading.where(level: 2): it => block(sticky: true, above: 0.9cm, below: 0.2cm, text(size: 13pt, weight: 700, fill: acento, it.body))
-#show heading.where(level: 3): it => block(sticky: true, above: 0.6cm, below: 0.12cm, text(size: 10.5pt, weight: 700, it.body))
+#show heading.where(level: 2): it => block(sticky: true, above: 0.9cm, below: 0.2cm, text(font: "Poppins", size: 13pt, weight: 700, fill: acento, {
+  show raw.where(block: false): r => text(size: 12pt, font: ("DM Mono", "Liberation Mono"), r)
+  if it.numbering != none { counter(heading).display(it.numbering); h(0.4em) }
+  it.body
+}))
+#show heading.where(level: 3): it => block(sticky: true, above: 0.6cm, below: 0.12cm, text(font: "Poppins", size: 10.5pt, weight: 700, {
+  show raw.where(block: false): r => text(size: 10pt, font: ("DM Mono", "Liberation Mono"), r)
+  it.body
+}))
+#show ref: it => {
+  if it.element.func() == heading {
+    let n = counter(heading).at(it.target).map(str).join(".")
+    link(it.target)[#n]
+  } else {
+    it
+  }
+}
 #show raw: set text(font: ("DM Mono", "Liberation Mono"), size: 8pt)
 #show raw.where(block: false): set text(size: 0.92em)
-#show raw.where(block: false): it => box(fill: caja, inset: (x: 2.5pt), outset: (y: 2.5pt), radius: 2pt, it)
+#show raw.where(block: false): it => box(fill: caja, inset: (x: 2.5pt, y: 1pt), radius: 2pt, it)
 
 // ── piezas ──
-#let codigo(c, tam: 7.8pt) = block(fill: caja, radius: 3pt, inset: 8pt, width: 100%, breakable: false, text(size: tam, raw(c, lang: "typ", block: true)))
+#let codigo(c, tam: 7.8pt) = {
+  set text(size: tam)
+  raw(c, lang: "typ", block: true)
+}
 
 // una lámina evaluada, a un ancho dado (w × h son los del artboard, en px)
 #let lamina(c, w, h, ancho) = {
@@ -76,7 +115,7 @@
 // contenido (no lámina): código y resultado en caja
 #let ejemplo-bloque(c) = block(breakable: false, above: 0.4cm, below: 0.4cm,
   grid(columns: (1fr, 1fr), column-gutter: 0.5cm, align: (left + horizon, left + horizon), codigo(c),
-    block(width: 100%, stroke: borde, radius: 3pt, inset: 9pt, fill: rgb("#f7f7f3"), evaluar(c))))
+    block(width: 100%, stroke: borde, radius: 3pt, inset: 9pt, fill: caja, evaluar(c))))
 
 // un bloque pensado para un lienzo de `w` pt (las citas), reducido a media columna
 #let ejemplo-escala(c, w: 900pt) = block(breakable: false, above: 0.4cm, below: 0.4cm,
@@ -85,13 +124,15 @@
       let k = sz.width / w
       box(width: sz.width, stroke: borde, radius: 3pt, clip: true,
         scale(x: k * 100%, y: k * 100%, reflow: true, origin: top + left,
-          block(width: w, fill: rgb("#f7f7f3"), inset: 40pt, evaluar(c))))
+          block(width: w, fill: caja, inset: 40pt, evaluar(c))))
     })))
 
-#let tabla(..filas, cols: (auto, 1fr)) = table(columns: cols, stroke: (x: none, y: 0.4pt + rgb("#d9d9d1")), inset: (x: 5pt, y: 4.5pt),
-  align: left + top, ..filas.pos())
+#let tabla(..filas, cols: (auto, 1fr)) = table(columns: cols, stroke: (x: none, y: 0.4pt + borde-color), inset: (x: 6pt, y: 5pt),
+  align: left + top,
+  fill: (x, y) => if x == 0 { rgb("#eef2ff") } else if calc.rem(y, 2) == 1 { caja } else { white },
+  ..filas.pos())
 #let n(x) = raw(x)
-#let aparte(body) = block(fill: rgb("#fbf3ef"), stroke: (left: 2.5pt + acento), radius: (right: 3pt), inset: 9pt, width: 100%, text(size: 9.2pt, body))
+#let aparte(body) = block(fill: rgb("#eff6ff"), stroke: (left: 2.5pt + acento), radius: (right: 3pt), inset: 9pt, width: 100%, text(size: 9.2pt, body))
 
 // ── portada ──
 #page(margin: 2.2cm, header: none)[
@@ -99,22 +140,33 @@
   #text(size: 50pt, weight: 900)[Instatypst]
   #v(-0.3cm)
   #text(size: 18pt, weight: 500, fill: acento)[Manual de la v2]
-  #v(1.2cm)
+  #v(0.25cm)
+  #grid(columns: (1fr, 1fr, 1fr), gutter: 3pt,
+    rect(width: 100%, height: 2pt, fill: acento),
+    rect(width: 100%, height: 2pt, fill: secundario),
+    rect(width: 100%, height: 2pt, fill: ambar))
+  #v(0.95cm)
   #set text(size: 11pt, fill: suave)
-  Láminas para redes y pantallas, hechas en Typst: una cita, un anuncio, una portada de capítulo, un cartel.
-  Se escribe el texto, se elige un estilo y se compone en el formato que pidas.
+  Este paquete de Typst genera láminas para redes y pantallas: citas, anuncios, portadas de capítulo y carteles.
+  El contenido se separa del estilo: se escribe el texto, se elige un preset y se declara un `artboard`.
   #v(1fr)
-  #text(size: 9pt)[Rama `feat-v2` · cada ejemplo de este manual se evalúa en vivo desde el código que se ve.]
+  #text(size: 9pt)[Documentación de la rama `feat-v2`. Los ejemplos se evalúan al compilar este archivo.]
 ]
 
-#outline(title: text(size: 18pt, weight: 800)[Contenido], depth: 1, indent: 0pt)
+#show outline.entry: it => {
+  show raw.where(block: false): r => text(size: 9pt, font: ("DM Mono", "Liberation Mono"), r)
+  it
+}
+#outline(title: text(size: 18pt, weight: 800)[Contenido], depth: 2, indent: 1.2em)
+
+#aparte[Los capítulos van numerados. Las menciones `cap. N` y las entradas del índice son enlaces a la sección correspondiente.]
 
 // ═══════════════════════════════════════════════════════════
-= Primeros pasos
+= Primeros pasos <cap-primeros>
 
-Instatypst es un paquete de Typst. Una *lámina* es una página con un formato (story, square, portrait,
-apaisado…); un *preset* es un estilo que decide cómo se compone el contenido en esa lámina. Todo pasa por una
-sola función, `frame`.
+Instatypst es un paquete de Typst. Una *lámina* es una página generada por `frame`; su tamaño se declara en
+`artboard` (por ejemplo, `story`, `square` o `portrait`). Un *preset* es el conjunto de reglas que compone el
+contenido dentro de esa lámina. `frame` es la función de entrada: recibe `preset`, `artboard` y contenido.
 
 == Una lámina
 
@@ -126,89 +178,92 @@ sola función, `frame`.
   #conclusion[PUREZA.]
 ]", w: 1080, h: 1920, ancho: 3.6cm)
 
-`frame` recibe el preset, el formato y el contenido. Cada preset del paquete también es una función con su nombre,
-que es `frame` con el preset ya puesto. Estas dos líneas son lo mismo:
+`frame` recibe `preset`, `artboard` y contenido. Cada preset se exporta además como función con su nombre:
+equivale a `frame` con `preset` fijo. Las dos llamadas siguientes son equivalentes:
 
 #codigo("#frame(preset: \"swiss\", artboard: \"story\")[…]\n#swiss(artboard: \"story\")[…]")
 
-Compila con `typst compile --root . --font-path Fonts archivo.typ`. Cada `#frame` es *una página*: cuatro láminas
-en el archivo son un PDF de cuatro páginas.
+Compila con `typst compile --root . --font-path Fonts archivo.typ`. Cada `#frame` produce una página: cuatro
+llamadas producen un PDF de cuatro páginas.
 
 == Qué cambia entre una lámina y otra
 
 #tabla(
-  [*El preset*], [`preset: "swiss"` — el estilo. Hay 26 (ver «Presets»).],
-  [*La variante*], [`variant: "mourning"` — un aspecto del mismo preset. Algunos presets traen decenas.],
-  [*El formato*], [`artboard: "story"` — el tamaño de la lámina.],
-  [*El contenido*], [los elementos: `#tag[…]`, `#main[…]`, `#author[…]`…],
-  [*El color y la letra*], [`theme:`, `accent:`, `fonts:`.],
+  [*Preset*], [`preset: "swiss"` selecciona las reglas de composición. Hay 26; véase cap. @cap-presets.],
+  [*Variante*], [`variant: "mourning"` selecciona una opción dentro del preset. Algunos presets definen varias.],
+  [*Formato*], [`artboard: "story"` fija el tamaño de la lámina en px.],
+  [*Contenido*], [elementos: `#tag[…]`, `#main[…]`, `#author[…]`, etc.],
+  [*Color y tipografía*], [`theme:`, `accent:`, `fonts:`.],
 )
 
-El contenido es independiente del preset: el mismo texto se puede componer con otro preset sin reescribirlo.
-Lo que cada preset sabe leer está en su ficha, en «Presets».
+El contenido no depende del preset: el mismo texto puede componerse con otro preset sin modificarlo. Los
+elementos que reconoce cada preset figuran en su ficha (cap. @cap-presets).
 
 // ═══════════════════════════════════════════════════════════
-= Los conceptos
+= Los conceptos <cap-conceptos>
 
 == Elementos
 
-El contenido de una lámina no son párrafos sueltos, sino *elementos con nombre*: `tag` es la línea breve de arriba,
-`main` es lo que la pieza dice, `author` es quién lo dijo. El nombre dice *qué es* el texto; el preset decide
-*cómo se ve*. Los elementos más usados:
+El contenido de una lámina se organiza en *elementos con nombre*: `tag` es la línea breve superior, `main`
+contiene el texto principal y `author` su atribución. El nombre identifica la función del texto; el preset
+determina su presentación. Elementos habituales:
 
 #tabla(cols: (auto, 1fr),
   n("tag"), [Línea breve, antes del texto, que dice de qué trata la pieza.],
   n("headline"), [Encabezado de un texto que continúa debajo en `prose`.],
-  n("subhead"), [Enmarca el texto principal: una pregunta, una bajada.],
+  n("subhead"), [Texto de apoyo que acompaña a `main`: una pregunta o una bajada.],
   n("main"), [El texto que la pieza dice: una frase, un párrafo o una cita.],
   n("prose"), [Texto corrido, el desarrollo bajo un `headline`.],
   n("conclusion"), [Lo que cierra o resuelve el texto principal.],
-  n("quote"), [Palabra ajena. Es el `quote` de Typst: el preset lo reconoce y lo estiliza.],
+  n("quote"), [Cita textual. Utiliza el elemento `quote` de Typst; el preset lo reconoce y aplica su estilo.],
   n("epigraph"), [Cita breve de apertura.],
   n("verse"), [Texto en líneas de verso.],
   n("author"), [Quién dijo o escribió el texto.],
   n("work"), [De dónde procede el texto.],
   n("dates"), [Los años de vida o de la obra del autor.],
-  n("numeral"), [Número protagonista.],
+  n("numeral"), [Número destacado.],
   n("date"), [Día y mes de un evento.],
   n("call"), [La llamada a la acción («Inscríbete»).],
   n("brand"), [Quién emite la pieza.],
   n("footer"), [Información secundaria, al final.],
 )
 
-Además hay elementos propios de un preset (`hint` en `bordered-question`, `gloss` en `folio`, `pivot` en `hinge`,
-`calendar` y `clock` en `timepiece`…), y `list` y `quote`, que son los de Typst. La lista completa, con su
-historia, está en `spec/vocabulario.md`.
+Además están los elementos propios de cada preset (`hint` en `bordered-question`, `gloss` en `folio`, `pivot`
+en `hinge`, `calendar` y `clock` en `timepiece`) y los elementos de Typst `list` y `quote`. El vocabulario
+completo y su historial están en `spec/vocabulario.md`.
 
-Cada preset reconoce *solo algunos*. Lo que no reconoce se dibuja como su cuerpo, igual que un título sin estilar.
+Cada preset reconoce solo un subconjunto de estos elementos. Los elementos no reconocidos se dibujan con el
+cuerpo del elemento, sin aplicar estilos.
 
 == Elementos como argumentos
 
-Un elemento también puede ir como argumento de `frame`. Es azúcar:
+Un elemento también puede pasarse como argumento de `frame`. Es *syntactic sugar*:
 
 #ejemplo("#swiss(artboard: \"square\", author: [B. B. Warfield])[
   #main[La fe no se opone a la razón: la ensancha.]
 ]", w: 1080, h: 1080, ancho: 4cm)
 
-Es lo mismo que escribir `#author[B. B. Warfield]` dentro del cuerpo.
+Equivale a escribir `#author[B. B. Warfield]` dentro del cuerpo.
 
-Si un elemento está de las dos formas, gana el del cuerpo. Un nombre que el preset no reconoce da error y propone
-el parecido (un `autor:` en vez de `author:` no pasa en silencio).
+Si un elemento aparece en las dos formas, prevalece el del cuerpo. Un nombre de elemento no reconocido produce
+un error con una sugerencia; por ejemplo, `autor:` en lugar de `author:` no se acepta.
 
 == Formatos y la unidad `u`
 
-`artboard` es un nombre, un `(ancho, alto)` en px, o `auto` (portrait). Los formatos con nombre:
+`artboard` acepta un nombre de `formats`, un par `(ancho, alto)` en px o `auto` (equivalente a `portrait`).
+Los nombres disponibles:
 
 #tabla(cols: (auto, auto, 1fr),
   ..lib.formats.pairs().map(((k, v)) => (n(k), [#v.at(0) × #v.at(1)], [#(if k == "portrait" { "el que se usa si no pides ninguno" } else { "" })])).flatten())
 
-La unidad `u` es el lado corto de la lámina entre 1080. En la API, *un número es una cantidad en `u`* y *una longitud
-es absoluta*: `margin: 96` se escala con la lámina; `margin: 96pt` no. Así un mismo preset se ve igual en un cuadrado
-de 1080 y en un story de 1080 × 1920.
+La unidad `u` equivale al lado corto de la lámina dividido entre 1080. En la API, un número sin unidad se
+interpreta como una cantidad de `u` y se escala con la lámina; un valor con unidad de Typst, como `96pt`, es
+absoluto. En `square` (1080 × 1080) y en `story` (1080 × 1920), `u` vale 1pt y la composición conserva sus
+proporciones.
 
 == Tema
 
-El color es un *tema*: cinco roles.
+El color se declara mediante un *tema*, compuesto por cinco roles:
 
 #tabla(cols: (auto, 1fr),
   n("paper"), [El fondo de la lámina.],
@@ -218,103 +273,145 @@ El color es un *tema*: cinco roles.
   n("guide"), [Líneas y guías, tenues.],
 )
 
-Si no das `quiet` ni `guide`, se derivan de `paper` e `ink`. `theme:` acepta el nombre de un tema, o un diccionario
-con los roles que quieras cambiar (los demás quedan como los trae el preset). `accent:` es un atajo para el acento.
+Si no se declaran `quiet` ni `guide`, se derivan de `paper` e `ink`. `theme:` acepta el nombre de un tema o un
+diccionario con los roles que se modifican; los restantes conservan los valores del preset. `accent:` modifica
+solo el rol `accent`.
 
 #ejemplo("#swiss(theme: \"night\", artboard: \"square\")[
   #tag[TEMA NOCHE]
   #main[Cambiar de tema cambia todo el color.]
 ]", w: 1080, h: 1080, ancho: 4cm)
 
-Temas incluidos: #themes.keys().map(k => n(k)).join([, ]). Los presets traen además el suyo propio (el de `tip` es mostaza,
-el de `bordered-quote` es vino); `theme:` lo cambia.
+Temas incluidos: #themes.keys().map(k => n(k)).join([, ]). Los presets `tip` y `bordered-quote` traen un tema
+propio (mostaza y vino, respectivamente); `theme:` lo reemplaza.
 
 #ejemplo("#swiss(artboard: \"square\", theme: (accent: rgb(\"#1d6fd1\"), paper: rgb(\"#eef2f8\")))[
   #tag[ACENTO PROPIO]
   #main[Cambiar dos roles basta.]
 ]", w: 1080, h: 1080, ancho: 4cm)
 
-== Fuentes
+== Fuentes <cap-fuentes>
 
-`fonts:` elige la tipografía: una pareja con nombre o un diccionario de roles (`display`, `body`, `mono`, `hand`,
-`annotation`). Parejas incluidas: #pairings.keys().map(k => n(k)).join([, ]).
+`fonts:` acepta el nombre de una pareja tipográfica o un diccionario de roles (`display`, `body`, `mono`,
+`hand`, `annotation`). Parejas incluidas: #pairings.keys().map(k => n(k)).join([, ]).
 
 #codigo("#swiss(fonts: \"editorial-classic\")[…]\n#swiss(fonts: (display: \"Bebas Neue\", body: \"Inter\"))[…]")
 
-Un nombre que no sea de la tabla se toma como una familia de Typst, y las que traen los presets vienen en `Fonts/`.
+Un nombre que no figure en la lista se interpreta como una familia de Typst. Las fuentes que traen los presets
+están en `Fonts/`.
+
+#grid(columns: (1fr, 1fr), gutter: 0.6cm,
+  ..("editorial-expressive", "revival-vintage").map(nombre => {
+    let p = pairings.at(nombre)
+    let familia(k) = font-tokens.at(k).family
+    block(stroke: borde, radius: 3pt, inset: 8pt, fill: white)[
+      #text(size: 8pt, fill: suave)[#nombre]
+      #v(2pt)
+      #text(font: familia(p.display), size: 15pt)[Aa Bb Cc]
+      #text(font: familia(p.body), size: 8pt)[#familia(p.display) · #familia(p.body) · #familia(p.mono)]
+    ]
+  }))
+
+#block(width: 100%)[
+  #set text(size: 8.5pt)
+  #tabla(cols: (3.2cm, 2.8cm, 3cm, 3cm), [*Pareja*], [*display*], [*body*], [*mono*],
+    ..pairings.keys().map(k => {
+      let p = pairings.at(k)
+      let m = p.at("mono", default: p.body)
+      (n(k), font-tokens.at(p.display).family, font-tokens.at(p.body).family, font-tokens.at(m).family)
+    }).flatten())
+]
 
 == La marca
 
-`brand:` es lo que firma la pieza: contenido, o una función `(tinta, artboard) => contenido` que recibe el color de
-tinta y el tamaño. Es el único elemento que también acepta ese camino; `#brand[…]` en el cuerpo gana a `brand:`.
+`brand:` acepta contenido o una función `(tinta, artboard) => contenido` que recibe el color de tinta y el
+tamaño de la lámina. Es el único elemento con esa forma de argumento. Si un elemento `#brand[…]` aparece en el
+cuerpo, prevalece sobre el argumento `brand:`.
 
 == Series y paginador
 
-Varias láminas seguidas son una serie. `pager:` pone el lugar de cada una (`3 / 8`) y, salvo en la última, el
-«Desliza →»: es el elemento `next`.
+Varias láminas consecutivas forman una serie. `pager:` añade la posición de cada lámina (`3 / 8`) y, en todas
+excepto la última, el texto «Desliza →» mediante el elemento `next`.
 
 #ejemplo("#swiss(artboard: \"square\", pager: (index: 3, total: 8))[
   #main[Tercera de ocho]
   #next[Desliza →]
 ]", w: 1080, h: 1080, ancho: 4cm)
 
-Con `pager: true` cuenta solas las láminas con paginador del documento; `reset: true` abre una serie nueva. `style:`
-elige cómo se dibuja la cuenta: #pager-styles.keys().map(k => n(k)).join([, ]). Para dárselo a todas:
-`#let lamina = frame.with(pager: true)`.
+Con `pager: true`, el conteo incluye solo las láminas del documento que declaran `pager`. `reset: true` inicia
+una serie nueva. `style:` selecciona el formato del conteo: #pager-styles.keys().map(k => n(k)).join([, ]).
+Para aplicar `pager` a todas las láminas: `#let lamina = frame.with(pager: true)`.
 
 // ═══════════════════════════════════════════════════════════
-= Presets
+= Presets <cap-presets>
 
-Cada ficha dice qué elementos lee el preset, qué opciones trae además de las comunes (`artboard`, `theme`, `accent`,
-`brand`, `fonts`) y en qué formato sale si no pides ninguno. Las variantes salen del código.
+Cada ficha registra los elementos que lee el preset, sus opciones además de las comunes (`artboard`, `theme`,
+`accent`, `brand`, `fonts`) y su `artboard` por defecto. La lista de variantes se genera desde el código.
 
 #let datos = json("../demo/muestras.json")
 #let formato(s) = s
 
 // (id, qué es, elementos, opciones, formato por defecto)
 #let fichas = (
-  ("plain", "El lienzo y su color; la base de todos los demás. Sin variante, lo que escribes se dibuja tal cual.", "ninguno propio (variante post: main, epigraph, author, brand)", "variant, margin (96)", "portrait"),
-  ("swiss", "Tipografía suiza: etiqueta, subtítulo, frase grande y remate.", "tag, subhead, main, conclusion, author, dates, brand", "—", "portrait"),
-  ("bauhaus", "La estructura de swiss con las formas primarias del Bauhaus.", "tag, subhead, main, conclusion, author, dates, brand", "lowercase (true)", "portrait"),
-  ("inscription", "Un epígrafe como inscripción: una superficie por variante.", "epigraph, author, work, brand", "variant (\"luto\"), guides (false)", "portrait"),
-  ("blueprint", "Plano técnico: cuadrícula, cotas y una frase con palabras resaltadas.", "prose, main, author, work, brand", "highlight, step, major-every, scale, sheet, margin", "portrait"),
-  ("bands", "Franjas de color con una cita y un pie, sobre una imagen opcional.", "quote, headline, footer, brand", "image, veil, text-to, stretch, header, rule, margin, text-margin", "square"),
-  ("proof", "Una demostración: premisas enlazadas por una lista.", "headline, author, work, brand, y en cada ítem de la lista: main, versus", "margin (84pt), rule-gap, start", "square"),
-  ("mosaic", "Un mosaico de formas con una frase central.", "author, work, brand, tag, main, conclusion", "variant (\"c\"), thickness, guides, area, anchor, art-scale", "portrait"),
-  ("tiles", "Teselas: un patrón de piezas con la frase encima.", "tag, main, conclusion, author, brand", "tile", "portrait"),
-  ("leaves", "Hojas: composiciones geométricas de color con titular y texto.", "headline, prose, caption, footer, tag, note, brand", "variant (\"flower\"), side, ring-radius, hole-radius, guides", "portrait"),
-  ("obituary", "Esquela: un cuadro de luto para anunciar el fin de algo.", "headline, subhead, prose, author, work, brand", "border, inner, symbol, vignette, footer-vignette, texture", "portrait"),
-  ("folio", "Un folio de libro: cabecera, texto y glosa al margen.", "prose, gloss, work, author, brand", "header, fill", "square"),
-  ("timeline", "Línea de tiempo de un origen a un fin, con hitos.", "list, conclusion, main, tag, author, work, brand", "origin, end, y", "portrait"),
-  ("bordered-quote", "Una cita sobre una orla de fleurones.", "quote, headline, author, work, brand", "size, border, chain", "square"),
+  ("plain", "Define la lámina y su color; es la base de los demás presets. Sin variante, dibuja el contenido sin aplicar estilos a los elementos.", "ninguno propio; la variante post usa main, epigraph, author y brand", "variant, margin (96)", "portrait"),
+  ("swiss", "Disposición tipográfica jerárquica: etiqueta, subtítulo, texto principal y cierre.", "tag, subhead, main, conclusion, author, dates, brand", "—", "portrait"),
+  ("bauhaus", "Estructura de swiss con formas geométricas primarias.", "tag, subhead, main, conclusion, author, dates, brand", "lowercase (true)", "portrait"),
+  ("inscription", "Epígrafe; cada variante cambia la superficie.", "epigraph, author, work, brand", "variant (\"luto\"), guides (false)", "portrait"),
+  ("blueprint", "Cuadrícula y cotas de plano técnico, con palabras resaltadas en el texto principal.", "prose, main, author, work, brand", "highlight, step, major-every, scale, sheet, margin", "portrait"),
+  ("bands", "Franjas de color que enmarcan la cita y el pie, sobre una imagen opcional.", "quote, headline, footer, brand", "image, veil, text-to, stretch, header, rule, margin, text-margin", "square"),
+  ("proof", "Demostración: una lista enlaza las premisas.", "headline, author, work, brand, y en cada ítem de la lista: main, versus", "margin (84pt), rule-gap, start", "square"),
+  ("mosaic", "Formas en mosaico alrededor del texto principal.", "author, work, brand, tag, main, conclusion", "variant (\"c\"), thickness, guides, area, anchor, art-scale", "portrait"),
+  ("tiles", "Patrón de piezas repetidas con el texto principal superpuesto.", "tag, main, conclusion, author, brand", "tile", "portrait"),
+  ("leaves", "Composiciones geométricas de color con encabezado y texto corrido.", "headline, prose, caption, footer, tag, note, brand", "variant (\"flower\"), side, ring-radius, hole-radius, guides", "portrait"),
+  ("obituary", "Esquela: recuadro de luto con borde, símbolo y viñeta.", "headline, subhead, prose, author, work, brand", "border, inner, symbol, vignette, footer-vignette, texture", "portrait"),
+  ("folio", "Página de libro con cabecera, texto corrido y glosa al margen.", "prose, gloss, work, author, brand", "header, fill", "square"),
+  ("timeline", "Línea de tiempo entre un origen y un fin, con hitos en una lista.", "list, conclusion, main, tag, author, work, brand", "origin, end, y", "portrait"),
+  ("bordered-quote", "Cita sobre una orla de fleurones.", "quote, headline, author, work, brand", "size, border, chain", "square"),
   ("bordered-chapter", "Portada de capítulo con orla.", "numeral, headline, subhead, call, tag, work, author, brand", "border, chain", "square"),
-  ("bordered-question", "Una pregunta con orla y una pista.", "main, headline, work, hint, brand", "border, chain", "square"),
-  ("event", "Anuncio de un evento: fecha, título, detalle y llamada.", "date, headline, prose, tag, call, brand", "margin (84pt)", "portrait"),
-  ("contrast", "Dos cosas enfrentadas, lado a lado.", "headline, main, author, work, brand, y dos versus", "layout, margin (72pt)", "portrait"),
-  ("tip", "Un consejo numerado: el número es una letra gigante, tono sobre tono.", "numeral, headline, prose, tag, brand", "margin (88pt)", "portrait"),
-  ("hinge", "Gozne: una frase con notas, un pivote y una lista.", "quote, list, pivot, author, work, brand", "angles, positions", "twitter (1600 × 900)"),
-  ("stairs", "Escalera: líneas que bajan, cada una con su peso y tamaño.", "main, conclusion, coda, author, work, brand, y list (los peldaños)", "step, margin, summit", "story"),
-  ("social-quote", "Una cita de red social con su autor.", "main, author, handle, date, tag, brand (la cita es el quote)", "variant (\"classic\"), style, initials, photo, quote-mark, note-left, note-right, area, anchor, verified, metrics, reply", "portrait"),
+  ("bordered-question", "Pregunta con orla y pista.", "main, headline, work, hint, brand", "border, chain", "square"),
+  ("event", "Anuncio con fecha, título, texto y llamada a la acción.", "date, headline, prose, tag, call, brand", "margin (84pt)", "portrait"),
+  ("contrast", "Comparación de dos textos en columnas enfrentadas.", "headline, main, author, work, brand, y dos versus", "layout, margin (72pt)", "portrait"),
+  ("tip", "Consejo con número de gran tamaño sobre fondo del mismo tono.", "numeral, headline, prose, tag, brand", "margin (88pt)", "portrait"),
+  ("hinge", "Frase con notas, pivote y lista alrededor de un eje.", "quote, list, pivot, author, work, brand", "angles, positions", "twitter = (1600, 900)"),
+  ("stairs", "Líneas escalonadas, cada una con su peso y tamaño.", "main, conclusion, coda, author, work, brand, y list (los peldaños)", "step, margin, summit", "story"),
+  ("social-quote", "Cita de red social con autor y usuario.", "main, author, handle, date, tag, brand (la cita es el quote)", "variant (\"classic\"), style, initials, photo, quote-mark, note-left, note-right, area, anchor, verified, metrics, reply", "portrait"),
   ("passage", "Un pasaje bíblico con filete, capitular y versículos (vs, ch).", "headline (la referencia), tag (la versión), verse, brand", "margin (88pt), size, drop (2)", "portrait"),
-  ("timepiece", "Calendarios y relojes.", "calendar, clock, verse, work, brand", "variant (\"month\"), margin (120)", "apaisado (1920 × 1080)"),
-  ("anaglyph", "Texto en capas de tinta: la tipografía es la imagen.", "main, epigraph, verse, author, work, glyph, tag, subhead, brand", "variant (\"triple\"), seed (1)", "apaisado (1920 × 1080)"),
-  ("tableau", "Composición libre: el arte manda y el texto acompaña.", "tag, main, subhead, verse, work, brand", "variant (\"eclipse\"), seed (1)", "apaisado (1920 × 1080)"),
+  ("timepiece", "Calendarios y relojes.", "calendar, clock, verse, work, brand", "variant (\"month\"), margin (120)", "(1920, 1080) (sin nombre)"),
+  ("anaglyph", "Texto en capas de tinta; la semilla controla el desplazamiento.", "main, epigraph, verse, author, work, glyph, tag, subhead, brand", "variant (\"triple\"), seed (1)", "(1920, 1080) (sin nombre)"),
+  ("tableau", "Composición libre en la que el elemento visual ocupa el lugar principal y el texto se adapta a él.", "tag, main, subhead, verse, work, brand", "variant (\"eclipse\"), seed (1)", "(1920, 1080) (sin nombre)"),
 )
 
 #let variantes-de(id) = lib._presets.at(id).at("variants", default: ())
 
-#for (id, desc, elementos, opciones, formato) in fichas [
+#let por-formato = fichas.map(f => f.at(4)).dedup()
+#tabla(cols: (4.2cm, 1fr), [*Formato*], [*Presets*],
+  ..por-formato.map(f => {
+    let del-formato = fichas.filter(x => x.at(4) == f)
+    (raw(f), [#del-formato.len() · #del-formato.map(x => raw(x.at(0))).join([, ])])
+  }).flatten())
+
+#let formato-corto(f) = if f.starts-with("(") { f.split(")").first() + ")" } else { f.split(" ").first() }
+
+#for (i, ficha) in fichas.enumerate() [
+  #let (id, desc, elementos, opciones, formato) = ficha
   #let g = datos.find(x => x.id == id)
   #let m = g.muestras.first()
-  #block(breakable: false, above: 0.7cm, below: 0.3cm)[
+  #let num = if i + 1 < 10 { "0" + str(i + 1) } else { str(i + 1) }
+  #block(fill: white, stroke: 0.5pt + borde-color, radius: 4pt, inset: 9pt, breakable: false, above: 0.55cm, below: 0.3cm)[
+    #grid(columns: (auto, 1fr, auto), column-gutter: 0.5em, align: (horizon, horizon, horizon),
+      text(size: 8pt, fill: suave)[#num],
+      text(size: 12.5pt, weight: 700, fill: acento, raw(id)),
+      text(size: 8pt, fill: suave)[#formato-corto(formato)])
+    #v(0.12cm)
+    #line(length: 100%, stroke: 0.4pt + borde-color)
+    #v(0.18cm)
     #grid(columns: (1fr, 3.7cm), column-gutter: 0.6cm, align: (left + top, center + top),
       [
-        #text(size: 12.5pt, weight: 700, fill: acento, raw(id))
-        #v(0.05cm)
         #desc
         #v(0.2cm)
         #set text(size: 8.6pt)
-        #table(columns: (2.2cm, 1fr), stroke: none, inset: (x: 0pt, y: 2.2pt), align: left + top,
+        #table(columns: (2.2cm, 1fr), stroke: (x: none, y: 0.4pt + borde-color), inset: (x: 4pt, y: 2.2pt), align: left + top,
+          fill: (x, y) => if x == 0 { rgb("#eef2ff") } else { white },
           text(fill: suave)[Elementos], elementos,
           text(fill: suave)[Opciones], opciones,
           text(fill: suave)[Formato], formato,
@@ -328,15 +425,15 @@ Cada ficha dice qué elementos lee el preset, qué opciones trae además de las 
 ]
 
 // ═══════════════════════════════════════════════════════════
-= Fuera de `frame`
+= Fuera de `frame` <cap-fuera>
 
-Algunas piezas no son láminas: son bloques de contenido que se meten en cualquier página de Typst, o recursos para
-armar la tuya. Son módulos que no dependen de los presets.
+Algunas piezas no son láminas: son bloques de contenido que se insertan en cualquier página de Typst, o recursos
+para construir una lámina. Son módulos independientes de los presets.
 
 == Citas en bloque
 
-`blockquotes` trae doce estilos de cita como bloques de ancho completo. Mismos argumentos en todos: el cuerpo
-primero, `author` y `work` con nombre, `accent`, `size` y `theme`.
+`blockquotes` define doce estilos de cita de ancho completo. Todos reciben el cuerpo como primer argumento y
+`author`, `work`, `accent`, `size` y `theme` como argumentos con nombre.
 
 #ejemplo-escala("#import \"/src/modules/blockquotes/blockquotes.typ\" as bq
 #bq.editorial(author: [Bavinck], work: [Magnalia Dei])[El hombre es un enigma que solo halla su solución en Dios.]")
@@ -345,11 +442,11 @@ primero, `author` y `work` con nombre, `accent`, `size` y `theme`.
 #bq.bar(variant: \"tinted\", author: [Warfield])[La fe no se opone a la razón: la ensancha.]")
 
 Estilos: `editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`, `poetry`, `callout`, `timeline`,
-`parallel` (y `grid` para varias tarjetas). Las piezas con que se arman son `mark`, `rule`, `attribution` y `frame`.
+`parallel` (y `grid` para varias tarjetas). Los componentes internos son `mark`, `rule`, `attribution` y `frame`.
 
-== Otros guiones
+== Idiomas, capitulares y ornamentos
 
-`languages` da latín, griego y hebreo con la fuente correcta, transliteración e interlineal.
+`languages` compone latín, griego y hebreo con la fuente correspondiente, transliteración e interlineal.
 
 #ejemplo-bloque("#import \"/src/modules/languages/languages.typ\": lat, gr, he
 #set text(size: 18pt)
@@ -357,7 +454,7 @@ Estilos: `editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`
 
 == Capitulares y ornamentos
 
-`dropcap` pone la letra inicial grande, y `fleurones` trae orlas, bandas y ornamentos.
+`dropcap` amplía la letra inicial. `fleurones` define orlas, bandas y ornamentos.
 
 #ejemplo-bloque("#import \"/src/resources/dropcaps/dropcaps.typ\": dropcap
 #dropcap(height: 2)[En el principio creó Dios los cielos y la tierra. Y la tierra estaba desordenada y vacía.]")
@@ -365,23 +462,422 @@ Estilos: `editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`
 == Más módulos
 
 #tabla(cols: (auto, 1fr),
-  n("color"), [Temas, roles y paletas curadas; el contraste (`lc`) y la derivación de colores.],
+  n("color"), [Temas, roles y paletas predefinidos; contraste (`lc`) y derivación de colores.],
   n("typography"), [Fuentes, parejas tipográficas y ajuste de texto.],
   n("superbg"), [Fondos: auras, degradados, tramas de puntos, viñetas.],
   n("topography"), [Curvas de nivel, ondas y flujos para fondos.],
   n("fleurones"), [Orlas, bandas y ornamentos.],
   n("calendar"), [Un mes en cuadrícula.],
   n("clock"), [La esfera, el cielo por hora y el reloj digital.],
-  n("i18n"), [Nombres de meses y días por idioma (hoy, español).],
+  n("i18n"), [Nombres de meses y días por idioma (actualmente solo `es`).],
 )
 
-Cada uno está descrito en `src/modules/README.md`, con lo que puede importar.
+Cada módulo y sus exportaciones están descritos en `src/modules/README.md`. Los siete primeros se ejemplifican
+en el cap. @cap-modulos.
 
 // ═══════════════════════════════════════════════════════════
-= Tu propio preset
+= Módulos independientes <cap-modulos>
 
-`frame` acepta como `preset:` una función. Un preset es `plain` más unas reglas; el `scaffold` hace lo común (mide
-la lámina, resuelve el tema y las fuentes, lee los elementos) y las reglas devuelven el contenido.
+Los módulos no dependen de Instatypst: tienen su propia API y pueden usarse sin `frame`. Los presets los conectan
+con el tema y las fuentes. Esta sección describe los siete módulos que intervienen en la composición y muestra una
+llamada mínima para cada uno; los ejemplos se evalúan al compilar.
+
+== `color:` temas, contraste y rampas
+
+El módulo de color tiene tres capas: los *temas* (cinco roles que usan los presets), el *catálogo* de paletas
+(colores que se piden por nombre) y las *herramientas* para medir contraste y generar rampas. Las dos últimas se
+publican como `palettes`.
+
+=== Temas
+
+Un tema consta de cinco roles: `paper`, `ink`, `quiet`, `accent` y `guide`. `quiet` y `guide` se derivan de `paper`
+e `ink` si nadie los da (12 % de tinta sobre el papel para `guide`, 62 % para `quiet`). Temas del paquete:
+
+#ejemplo-bloque("#for (nombre, t) in themes {
+  box(width: 100%, inset: 4pt, fill: t.paper, text(fill: t.ink, size: 9pt)[
+    #raw(nombre) #h(1fr)
+    #for r in (\"quiet\", \"accent\", \"guide\") {
+      if r in t { box(width: 8pt, height: 8pt, fill: t.at(r)) }
+    }
+  ])
+}")
+
+`resolve-theme(theme, default, accent: auto)` es la función que usan los presets: aplica `default` (el tema del
+preset), luego `theme:` y por último `accent:`. Los valores de un rol pueden ser un color, una clave del registro
+o una referencia al catálogo. Un tema que cambia solo `paper` conserva el `quiet` y el `guide` del preset.
+
+#ejemplo-bloque("#let t = resolve-theme((paper: \"tw4-stone-100\", ink: \"rx-indigo-12\"), \"swiss\",
+  accent: \"oc-grape-7\")
+#for (rol, c) in t {
+  box(width: 100%, inset: 3pt, fill: c,
+    text(fill: if rol == \"ink\" { t.paper } else { t.ink }, size: 8pt, raw(rol)))
+}")
+
+=== Nombres de color
+
+En cualquier argumento de color de un preset se admiten cuatro formas:
+
+#tabla(cols: (4cm, 1fr), [*Forma*], [*Ejemplo y significado*],
+  [Color de Typst], [#n("rgb(\"#c8102e\")"), o un gradiente.],
+  [Rol del tema], [#n("\"accent\""): el color que ese rol tiene en el tema activo.],
+  [Clave del registro], [#n("\"mandarina\""), #n("\"stone-850\""): colores con nombre del paquete.],
+  [Catálogo], [#n("\"tw4-blue-600\""), #n("\"rx-indigo-9\""), #n("\"rx-tomato-9-dark\""), #n("\"oc-teal-6\""): prefijo, familia, paso y, solo en `rx`, variante `light` o `dark`.],
+)
+
+Los errores son estrictos y sugieren la corrección: un nombre suelto como `"red-200"`, un prefijo desconocido o un
+separador `/` (el de la v1) se rechazan con un mensaje que dice qué escribir. Proveedores del catálogo:
+
+#tabla(cols: (2cm, 4.2cm, 1fr), [*Prefijo*], [*Origen*], [*Familias y pasos*],
+  n("tw4"), [Tailwind v4 (OKLCH)], [#palettes.families("tw4").len() familias; pasos #palettes.steps("tw4").join(", ").],
+  n("rx"), [Radix, light y dark], [#palettes.families("rx").len() familias; pasos #palettes.steps("rx").join(", ").],
+  n("oc"), [Open Color], [#palettes.families("oc").len() familias; pasos #palettes.steps("oc").join(", ").],
+)
+
+`palettes.palette-get(proveedor, familia, paso)` devuelve un color y `palettes.family-grid` dibuja una familia
+completa, para elegir a ojo:
+
+#ejemplo-bloque("#palettes.family-grid(\"tw4\", \"teal\")
+#v(4pt)
+#palettes.ramp-row(\"oc-grape\", palettes.palette-family(\"oc\", \"grape\"))
+#v(4pt)
+#palettes.swatches(
+  (palettes.palette-get(\"tw4\", \"blue\", \"600\"),
+   palettes.palette-get(\"rx\", \"tomato\", \"9\", variant: \"dark\")),
+  columns: 2, width: 60pt, height: 26pt)")
+
+=== Contraste
+
+El módulo mide el contraste con varios verificadores que comparten una interfaz. `wcag` (razón WCAG 2.x) es la
+norma vigente; `lc` (luminosidad perceptual, APCA) es más fiel en texto claro sobre oscuro, pero solo vale para
+pantallas.
+
+#ejemplo-bloque("#let papel = rgb(\"#f3f0e9\")
+#for tinta in (black, rgb(\"#5c5850\"), rgb(\"#c8102e\")) [
+  #box(fill: papel, inset: 4pt, text(fill: tinta)[Texto])
+  WCAG #calc.round(wcag(tinta, papel), digits: 1) · Lc #calc.round(lc(tinta, papel), digits: 0) \\
+]")
+
+`palettes.verify` agrupa los verificadores (`wcag`, `lc`, `delta-e`, `gamut` y otros). Cada uno declara en qué
+medios vale (`screen`, `wallpaper`, `print`) y el umbral por nivel: `body` (texto corrido), `large` (titulares) y
+`line` (filetes). Informan, no deciden: `pass` es `none` si no hay umbral. `verify.theme` revisa los pares de un
+tema completo:
+
+#ejemplo-bloque("#let filas = palettes.verify.theme(themes.swiss,
+  only: (palettes.verify.wcag,))
+#for f in filas [
+  #text(size: 8pt, palettes.verify.format(f))
+  #if f.pass == false [ ✗] \\
+]")
+
+Otras funciones de contraste son `palettes.contrast(a, b)`, `is-aa`, `is-aaa` y `readable-on(fondo, ..candidatos)`,
+que elige el candidato más legible; `auto-pair(fondo)` da el par `(bg, fg)` con AA garantizado, porque blanco y
+negro siempre están entre los candidatos.
+
+#ejemplo-bloque("#for fondo in (\"tw4-blue-700\", \"tw4-yellow-300\", \"oc-lime-4\") {
+  let bg = resolve-fill(fondo, none)
+  let par = palettes.auto-pair(bg)
+  box(width: 100%, inset: 4pt, fill: par.bg,
+    text(fill: par.fg, size: 8pt)[#raw(fondo) #h(1fr) #calc.round(palettes.contrast(par.fg, par.bg), digits: 1):1])
+}")
+
+=== Rampas
+
+Una rampa es una escala de pasos de un mismo matiz, de claro a oscuro. Hay varias formas de generarla; todas
+devuelven un diccionario paso → color:
+
+#tabla(cols: (3.6cm, 1fr), [*Función*], [*Regla*],
+  n("anchored-ramp"), [La semilla ocupa el paso más cercano a su claridad (o el de `anchor:`) y el resto reparte la claridad de `light` a `dark`. Con `rotate:` el matiz gira por paso.],
+  n("gamut-ramp"), [Claridad en línea recta y croma como fracción del máximo posible para cada claridad.],
+  n("contrast-ramp"), [Cada paso alcanza un contraste dado contra un fondo (`targets:`, `against:`, `metric:`).],
+  n("new-ramp"), [Rampa OKLCH de 11 pasos (50 a 950) con el matiz y el croma de la semilla.],
+)
+
+#ejemplo-bloque("#let semilla = rgb(\"#0f766e\")
+#let fila(t, r) = [#box(width: 3.2em, text(size: 7pt, t))#for (k, c) in r [#box(width: 1.1em, height: 1.1em, fill: c)]\\ ]
+#fila(\"anchored\", anchored-ramp(semilla))
+#fila(\"rotate\", anchored-ramp(semilla, rotate: 6))
+#fila(\"gamut\", palettes.gamut-ramp(hue: 190))
+#fila(\"new-ramp\", palettes.new-ramp(semilla))")
+
+`anchored-ramp(semilla, n: 5, names: ("bg", "soft", "base", "strong", "ink"))` cambia el número de pasos y sus
+nombres; así se arma una paleta de marca a partir de un solo color.
+
+== `typography:` parejas y fuentes
+
+El módulo de tipografía resuelve tres cosas: qué *familia* se usa para cada rol de texto (parejas), qué *tamaño* y
+*peso* tiene cada rol (escala y estilos) y cómo se *ajusta* un texto a una caja (`glitcher`).
+
+=== Registro de fuentes y parejas
+
+Las familias salen siempre de un registro verificado (`font-tokens`): cada entrada trae el nombre real de la
+familia que Typst resuelve, su categoría y, si es variable, el rango de sus ejes. El registro tiene
+#font-tokens.len() fuentes: #font-tokens.values().filter(f => f.category == "display").len() de titulares,
+#font-tokens.values().filter(f => f.category == "body").len() de texto, #font-tokens.values().filter(f => f.category == "mono").len() monoespaciadas,
+#font-tokens.values().filter(f => f.category == "ornament").len() de ornamento y
+#font-tokens.values().filter(f => f.category == "hand").len() de escritura manual.
+
+Una *pareja* asigna una clave del registro a cada rol de fuente; `fonts:` la acepta por nombre (cap. @cap-fuentes).
+
+#tabla(cols: (2.8cm, 1fr), [*Rol*], [*Uso*],
+  n("display"), [Titulares y cifras.],
+  n("body"), [Texto principal y corrido; `main` es su alias.],
+  n("mono"), [Código y etiquetas.],
+  n("hand"), [Escritura manual, cuando la pareja la define.],
+  n("annotation"), [Notas, índices y pies; por defecto toma `mono`, y si no hay, `body`.],
+)
+
+`pairings.names()` lista las parejas, `pairings.get(nombre)` devuelve sus claves y `pairings.resolve(nombre)`
+devuelve rol → familia lista para `fonts:`. Un diccionario parcial cambia solo esos roles y conserva los de la
+pareja del preset; un nombre que no está en el registro se toma como familia suelta de Typst.
+
+#ejemplo-bloque("#for (rol, fam) in (pairings.resolve)(\"editorial-expressive\") {
+  box(width: 100%, text(size: 8pt)[#raw(rol) #h(1fr) #text(font: fam, size: 11pt)[#fam]])
+}")
+
+#ejemplo("#frame(preset: \"swiss\", artboard: \"square\", fonts: (display: \"fraunces\", body: \"inter\"))[
+  #tag[PAREJA PROPIA]
+  #main[La letra también es mensaje]
+]", w: 1080, h: 1080, ancho: 4cm)
+
+=== Escala y estilos
+
+Los tamaños salen de una escala de razón 5:4 desde 16 unidades de referencia: el paso `n` mide 16 × 1,25ⁿ y admite
+fracciones. Siete alias dan nombre a los grupos habituales.
+
+#let escala = typography.step-aliases
+#tabla(cols: (2.8cm, 1.4cm, 2.2cm, 1fr), [*Alias*], [*Paso*], [*Unidades*], [*Uso*],
+  ..(
+    ("fine", [Anotación.]), ("service", [Dato de servicio.]), ("reading", [Lectura.]), ("emphasis", [Énfasis.]),
+    ("banner", [Titular con figura.]), ("poster", [Titular que es la figura.]), ("monumental", [Titular gigante.]),
+  ).map(((k, uso)) => (n(k), str(escala.at(k)), str(calc.round(16 * calc.pow(1.25, escala.at(k)), digits: 0)), uso)).flatten())
+
+Un *estilo* es un diccionario con `font` (rol o clave), `step` (o `size`), `weight`, `tracking`, `fill` y, en los
+presets, `leading` y `case`. `tracking` admite longitudes o los nombres #typography.tracking-names.keys().map(n).join[, ]. Los presets definen diez roles de texto con valores por defecto, que cada uno puede
+sobrescribir:
+
+#tabla(cols: (2.4cm, 2.4cm, 1.6cm, 1fr), [*Rol*], [*Fuente*], [*Paso*], [*Resto*],
+  ..typography.role-defaults.pairs().map(((k, e)) => (
+    n(k), n(e.font), str(e.step),
+    [peso #e.weight · apriete #repr(e.tracking) · color #n(e.fill)#if "case" in e [ · mayúsculas]],
+  )).flatten())
+
+`typeset(estilo, cuerpo, ctx)` compone un texto con un estilo. `ctx` lleva la unidad (`unit`), los colores (el tema) y
+las fuentes ya resueltas. Se usa dentro del preset propio (cap. @cap-preset), pero también suelto:
+
+#ejemplo-bloque("#let ctx = (unit: 0.5pt, colors: themes.swiss, fonts: (pairings.resolve)(\"swiss\"))
+#for e in (
+  (font: \"display\", step: \"banner\", tracking: \"tight\"),
+  (font: \"body\", step: \"reading\"),
+  (font: \"annotation\", step: \"fine\", case: \"upper\", tracking: \"wide\", fill: \"accent\"),
+) {
+  typography.typeset(e, [Soli Deo gloria], ctx)
+  linebreak()
+}")
+
+=== Ajuste de texto: `glitcher`
+
+`glitcher` es el motor de las láminas de texto expresivo: ajusta una frase a una caja y la pinta en varias
+*pasadas* superpuestas (cada una con su color, desplazamiento y trazo). Sus funciones son `line` (una línea),
+`stacked` (varias, apiladas), `paragraph` (párrafo ajustado), `glyph` (un carácter protagonista), `bands` (una
+banda de color por línea) y `at` (anclar un cuerpo en una caja). El azar es determinista: depende de `seed` y de
+la clave de cada pasada. Es una herramienta para composiciones que no usan un preset; los presets `anaglyph` y
+`proof` son ejemplos de uso.
+
+== `superbg:` fondos
+
+Tres niveles de uso: un nombre predefinido, los constructores `bg-*` para un fondo concreto y el motor de capas.
+El fondo se sitúa con `place` bajo el contenido y toma el `size` de la lámina.
+
+#ejemplo("#frame(preset: \"plain\", artboard: \"square\")[
+  #place(top + left, superbg.superbg(\"neon-aura\", size: (1080, 1080)))
+  #place(center + horizon, text(size: 130pt, weight: 800, fill: white)[Aura])
+]", w: 1080, h: 1080, ancho: 4cm)
+
+#ejemplo("#frame(preset: \"plain\", artboard: \"square\")[
+  #place(top + left, superbg.superbg((layers: (
+    (kind: \"solid\", color: rgb(\"#1c1917\")),
+    (kind: \"pattern\", pattern: \"dots\", opacity: 25%),
+    (kind: \"vignette\", intensity: 40%),
+  )), size: (1080, 1080)))
+]", w: 1080, h: 1080, ancho: 4cm)
+
+Fondos predefinidos (`superbg.preset-list()`):
+
+#{
+  set text(size: 8.6pt)
+  lib.superbg.preset-list().map(n => raw(n)).join[ · ]
+}
+
+== `topography:` curvas para fondos
+
+`field` define un campo (familia, semilla y número de láminas) y `window` dibuja la lámina `i`. Las láminas
+contiguas comparten el mismo campo, por lo que sus bordes empalman. Familias:
+
+#{
+  set text(size: 8.6pt)
+  lib.topography.kinds.map(n => raw(n)).join[ · ]
+}
+
+#ejemplo("#let campo = topography.field(\"topo\", artboard: (1080, 1350), slides: 3, seed: 7)
+#frame(preset: \"plain\", artboard: \"portrait\")[
+  #place(top + left, topography.window(campo, 0))
+]", w: 1080, h: 1350)
+
+`panorama(campo)` devuelve el campo completo en una sola pieza, para revisarlo antes de dividirlo.
+
+== `fleurones:` orlas y ornamentos
+
+Los fleurones son los adornos de imprenta: marcos, guardas, viñetas y rosetas hechas con los glifos de IM Fell
+Flowers 1 y 2. Cada glifo se encierra en una caja exacta (su tinta, no su línea de texto) y las cajas se encadenan
+sin costuras, de modo que una banda mide justo el largo pedido. Nada lleva color fijo: toda pieza recibe el suyo.
+Hay cuatro piezas básicas (`border`, `band`, `ornament`, `rosette`) y un grupo de composiciones que las combinan.
+Las listas de nombres salen del código:
+
+#tabla(cols: (2.8cm, 1fr), [*Pieza*], [*Nombres*],
+  n("border"), [#fleurones.chains.keys().join(", ")],
+  n("band"), [#fleurones.bands.keys().join(", ")],
+  n("ornament"), [#fleurones.ornaments.keys().join(", ")],
+  n("rosette"), [#fleurones.rosettes.join(", ")],
+)
+
+=== Marcos: `border` y `strip`
+
+`border(nombre, ancho, alto, color)` dibuja un marco de cuatro lados con esquinas cuadradas. Solo están en la tabla
+las cadenas que aguantan los cuatro lados: un motivo con «arriba» (crestería, copas) se ve caído de costado y por eso
+es una guarda, no un marco. Cada cadena trae su grosor; `thickness:` lo cambia y el aire entre motivos se escala en
+proporción.
+
+#ejemplo-bloque("#for (nombre, g) in ((\"ogees\", 15pt), (\"lattice\", 13pt), (\"daisies\", 11pt)) {
+  fleurones.border(nombre, 64pt, 64pt, rgb(\"#7a2e1d\"), thickness: g)
+  h(5pt)
+}")
+
+`strip(largo, cadena, color, oscuro, claro)` es una cadena entre filetes, pensada para *un solo* borde (el pie de
+una lámina, por ejemplo); el lado exterior es el de arriba. `strip-thickness(cadena)` da su alto total, para reservar
+el espacio.
+
+#ejemplo-bloque("#fleurones.strip(150pt, \"braid\", rgb(\"#7a2e1d\"),
+  rgb(\"#3a1a10\"), rgb(\"#b9856f\"))
+#v(3pt)
+#text(size: 7pt)[alto: #fleurones.strip-thickness(\"braid\")]")
+
+=== Guardas: `band` y `headpiece`
+
+`band(nombre, largo, color)` repite un motivo hasta cubrir exactamente el largo. Son horizontales: sirven de
+cabecera, pie o separador. `height:` cambia el alto y el aire se escala igual.
+
+#ejemplo-bloque("#for nombre in (\"garland\", \"scrolls\", \"cresting\", \"acanthus\", \"lace\") {
+  fleurones.band(nombre, 150pt, rgb(\"#1f4d4a\"))
+  v(3pt)
+}
+#fleurones.band(\"garland\", 150pt, rgb(\"#1f4d4a\"), height: 16pt)")
+
+`headpiece(ancho, color, band: ...)` pone una guarda entre dos filetes, a todo el ancho, y `frieze(ancho, color, filete)`
+hace lo mismo con una banda de cartuchos. El filete usa el color de la pieza salvo que se pase `rule:`.
+
+#ejemplo-bloque("#fleurones.headpiece(150pt, rgb(\"#1f4d4a\"), band: \"palmettes\")
+#v(6pt)
+#fleurones.frieze(150pt, rgb(\"#1f4d4a\"), rgb(\"#6b8f8c\"), height: 24pt)")
+
+=== Viñetas y cortes de sección
+
+`ornament(nombre, alto, color)` es un glifo suelto, a su proporción natural. Los primeros de la lista son de un
+golpe (marcan, separan, cierran); los últimos (`acanthus`, `candelabrum`, `clasp`…) son apaisados y sirven solos
+como cabecera o pie de un bloque.
+
+#ejemplo-bloque("#grid(columns: 6, gutter: 8pt, align: center + horizon,
+  ..fleurones.ornaments.keys().slice(0, 11)
+    .map(n => fleurones.ornament(n, 16pt, rgb(\"#b3412e\"))))
+#v(6pt)
+#grid(columns: 2, gutter: 8pt, align: center + horizon,
+  ..(\"acanthus\", \"candelabrum\", \"clasp\", \"trefoil\")
+    .map(n => fleurones.ornament(n, 14pt, rgb(\"#b3412e\"))))")
+
+Con las viñetas se arman los cortes que la imprenta usaba entre secciones. Todos aceptan `ornament:` para elegir
+la viñeta:
+
+#tabla(cols: (3cm, 1fr), [*Composición*], [*Qué dibuja*],
+  n("separator"), [Filete, viñeta, filete: el corte más simple.],
+  n("divider"), [Filete, florón grande, filete; el florón es fijo.],
+  n("asterism"), [Tres viñetas en triángulo (⁂).],
+  n("tailpiece"), [Remate (_cul-de-lampe_): viñetas en triángulo invertido que cierran un texto; `rows:` fija cuántas hay en cada fila.],
+)
+
+#ejemplo-bloque("#let c = rgb(\"#4a3b8f\")
+#fleurones.separator(150pt, c, ornament: \"flower\")
+#v(8pt)
+#fleurones.divider(150pt, 14pt, c, c.lighten(40%))
+#v(8pt)
+#align(center, fleurones.asterism(30pt, c, ornament: \"rose\"))
+#v(8pt)
+#align(center, fleurones.tailpiece(40pt, c, ornament: \"cross\", rows: (4, 3, 2, 1)))")
+
+=== Rosetas
+
+`rosette(lado, color, kind: ...)` multiplica un glifo alrededor de un centro: en espejo (`mirror`) o girado 90°
+(`rotate`). La roseta por defecto, `pinwheel`, son cuatro molinetes de FLOWERS 2 en cruz; `medallion(lado, color)`
+es atajo de `kind: "medallion"`.
+
+#ejemplo-bloque("#for k in fleurones.rosettes {
+  box(inset: 2pt, fleurones.rosette(34pt, rgb(\"#1f4d4a\"), kind: k))
+}")
+
+=== Ornamentos de un carácter: `orn`
+
+Para un remate discreto (una sola marca al final de una cita o de un párrafo) está `orn`, que no usa las fuentes
+Fell sino fleurones Unicode. Cuatro nombres resuelven a un glifo verificado: `close` (❧), `open` (☙), `flower` (❦)
+y `pilcrow` (❡). Cualquier otro texto pasa por la fuente Orments, donde cada letra es una floritura distinta.
+
+#ejemplo-bloque("#for k in (\"close\", \"open\", \"flower\", \"pilcrow\") {
+  fleurones.orn(k, size: 20pt, fill: rgb(\"#b3412e\"))
+  h(8pt)
+}
+#h(1fr)
+#fleurones.orn(\"e\", size: 20pt, fill: rgb(\"#b3412e\"))")
+
+=== En una lámina
+
+Las piezas se componen con `place` como cualquier contenido. Lo habitual es un marco de fondo, una guarda como
+cabecera y un corte antes de la firma; las medidas por defecto están pensadas para lienzos de unos 1080 px de lado.
+
+#ejemplo("#frame(preset: \"plain\", artboard: \"square\")[
+  #place(center + horizon, fleurones.border(\"ogees\", 1000pt, 1000pt, rgb(\"#7a2e1d\")))
+  #place(top + center, dy: 120pt, fleurones.headpiece(560pt, rgb(\"#7a2e1d\"), band: \"garland\"))
+  #place(center + horizon, text(size: 90pt, weight: 700)[Soli Deo])
+  #place(bottom + center, dy: -120pt, fleurones.asterism(70pt, rgb(\"#7a2e1d\"), ornament: \"rose\"))
+]", w: 1080, h: 1080, ancho: 4.4cm)
+
+#aparte[*Crédito.* Los fleurones usan IM Fell Flowers 1 y 2, registradas en `typography`. La licencia exige que toda
+publicación que las incluya lleve la nota de `fleurones.credit`, y que se avise a la diseñadora o al diseñador de dónde
+se usaron. El paquete no la estampa en las piezas, porque el lugar depende del medio: la página de créditos de un
+libro, el pie de una publicación en redes, la última lámina de una serie.]
+
+== `calendar` y `clock`
+
+`month` (de `calendar`) dibuja un mes en cuadrícula; `clock` incluye la esfera (`dial`), el cielo según la hora
+y el reloj. Ninguno consulta el tema: reciben colores y `font` (función de nombre a fuente) como argumentos,
+además de una unidad `k` en pt que escala todas las medidas.
+
+#ejemplo-bloque("#import \"/src/modules/calendar/calendar.typ\" as cal
+#cal.month((year: 2026, month: 12, marks: (25,), week: \"lunes\"), 0.34pt,
+  ink: rgb(\"#1b1b1f\"), accent: rgb(\"#b3412e\"), paper: white)")
+
+#ejemplo-bloque("#import \"/src/modules/calendar/calendar.typ\" as cal
+#import \"/src/modules/clock/clock.typ\" as clk
+#cal.month((year: 2026, month: 12, today: 3), 0.2pt)
+#h(1fr)
+#clk.dial(10, 10, 60pt, accent: rgb(\"#b3412e\"))")
+
+`clock.sky("HH:MM")` devuelve los colores del cielo para esa hora en cuatro franjas (amanecer, día, tarde,
+noche); `clock.readout` compone hora y fecha, y el preset `timepiece` combina ambos. Los nombres de meses y días
+proceden de `i18n` (actualmente solo `es`).
+
+// ═══════════════════════════════════════════════════════════
+= Tu propio preset <cap-preset>
+
+`frame` acepta una función en `preset:`. Un preset se construye como `plain` más un conjunto de reglas:
+`scaffold` realiza las operaciones comunes (medir la lámina, resolver tema y fuentes, leer elementos) y las
+reglas producen el contenido.
 
 #codigo("#import \"/src/lib.typ\": frame, main
 #import \"/src/plain/scaffold.typ\": scaffold
@@ -398,17 +894,17 @@ la lámina, resuelve el tema y las fuentes, lee los elementos) y las reglas devu
 
 #frame(preset: mi-preset)[#main[Hola]]")
 
-#aparte[El `scaffold` es la interfaz interna de los presets del paquete: sirve para escribir uno propio, pero no
-tiene la estabilidad de `frame` y los elementos. Lo que haga un preset tuyo es cosa tuya; el contrato (los
-elementos, el tema, el artboard) es lo que mantiene el paquete.]
+#aparte[`scaffold` es la interfaz interna de los presets del paquete. Puede usarse para escribir un preset propio,
+pero no ofrece la estabilidad de `frame` ni de los elementos. El comportamiento de un preset externo queda
+fuera del contrato del paquete; el contrato cubre los elementos, el tema y el `artboard`.]
 
 // ═══════════════════════════════════════════════════════════
-= Lo que falta
+= Trabajo pendiente <cap-pendiente>
 
-Esta rama es la v2 en construcción. Está anotado en `DEUDA.md`; lo principal:
+La v2 está en desarrollo. Las tareas pendientes se registran en `DEUDA.md`; las principales:
 
-- Un fondo continuo entre láminas (`repeat`), que espera a `topography`.
+- Fondo continuo entre láminas (`repeat`): depende de `topography`.
 - Los recursos `initials`, `rubric`, `quote-mark`, `grain` y `medallion`.
-- La plantilla editorial y la escena de mesa (`showcase/articulo`, `showcase/mesa`), que necesitan reescribir sus
+- Plantilla editorial y escena de mesa (`showcase/articulo`, `showcase/mesa`): requieren actualizar sus
   importaciones.
-- Esta referencia de presets está escrita a mano desde las cabeceras; la idea es generarla del código.
+- La referencia de presets se mantiene a mano a partir de las cabeceras; está previsto generarla desde el código.
