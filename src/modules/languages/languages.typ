@@ -7,11 +7,11 @@
 //
 //    latín   → EB Garamond (cursiva, como se cita en teología y filosofía)
 //    griego  → GFS Didot (auténtico) o Libertinus Serif (consistente)
-//    hebreo  → Libertinus Serif, la única del proyecto con cobertura de hebreo con niqqud
+//    hebreo  → Libertinus Serif (embebida en Typst; niqqud, sin taamim) o, con `cantillation: true`, Noto Serif Hebrew
 //
 //    lat(body)                          latín, en cursiva
 //    gr(body, authentic: false)         griego; `authentic: true` usa GFS Didot
-//    he(body)                           hebreo, con `dir: rtl`
+//    he(body, cantillation: false)      hebreo, con `dir: rtl`; `cantillation: true` usa Noto Serif Hebrew (taamim)
 //    translit(body, color: none)        transliteración, en cursiva (convención SBL)
 //    interlinear(words, language:, …)   original + transliteración + glosa, palabra por palabra
 //
@@ -36,7 +36,13 @@
 )[#body]
 
 // Hebreo, con niqqud. Fuerza dir: rtl — Typst no lo infiere solo de `lang:`.
-#let he(body) = text(font: family("libertinus-serif"), lang: "he", dir: rtl)[#body]
+// Libertinus Serif (embebida en Typst, sin instalar nada) tiene niqqud pero NO los acentos de
+// cantilación (taamim): salen como cuadros vacíos. Con `cantillation: true` usa Noto Serif Hebrew
+// (de Fonts/, hay que tenerla instalada), que sí los dibuja.
+#let he(body, cantillation: false) = text(
+  font: if cantillation { family("noto-serif-hebrew") } else { family("libertinus-serif") },
+  lang: "he", dir: rtl,
+)[#body]
 
 // Transliteración (texto romanizado) — cursiva, convención académica/SBL
 // para distinguirla del cuerpo normal. `color:` opcional para que resalte
