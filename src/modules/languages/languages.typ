@@ -10,8 +10,8 @@
 //    hebreo  → Libertinus Serif (embebida en Typst; niqqud, sin taamim) o, con `cantillation: true`, Noto Serif Hebrew
 //
 //    lat(body)                          latín, en cursiva
-//    gr(body, authentic: false)         griego; `authentic: true` usa GFS Didot
-//    he(body, cantillation: false)      hebreo, con `dir: rtl`; `cantillation: true` usa Noto Serif Hebrew (taamim)
+//    gr(body, authentic: false, fonts: auto)   griego; `authentic: true` usa GFS Didot; `fonts:` = una pareja (nombre o `ctx.fonts`)
+//    he(body, cantillation: false, fonts: auto)   hebreo, con `dir: rtl`; `cantillation: true` usa Noto Serif Hebrew (taamim)
 //    translit(body, color: none)        transliteración, en cursiva (convención SBL)
 //    interlinear(words, language:, …)   original + transliteración + glosa, palabra por palabra
 //
@@ -23,24 +23,34 @@
 // ─────────────────────────────────────────────────────────────
 
 #import "/src/modules/typography/font-tokens.typ": family
+#import "/src/modules/typography/fonts.typ": resolve-fonts
 
 // Latín — cursiva, EB Garamond.
 #let lat(body) = text(font: family("eb-garamond"), style: "italic", lang: "la")[#body]
 
-// Griego politónico. `authentic: true` usa GFS Didot (revival de un Didot
-// griego auténtico, más expresivo); por defecto usa Libertinus Serif,
-// más consistente si el documento también mezcla hebreo.
-#let gr(body, authentic: false) = text(
-  font: if authentic { "GFS Didot" } else { family("libertinus-serif") },
+// La fuente de una escritura: `fonts: auto` es la de siempre; `fonts` puede ser el diccionario de una pareja
+// ya resuelta (`ctx.fonts` dentro de un preset) o el nombre de una pareja ("scholarly"), y se toma su rol
+// `greek` o `hebrew`.
+#let _font(fonts, role, otherwise) = {
+  if fonts == auto { otherwise }
+  else if type(fonts) == str { resolve-fonts(fonts, fonts).at(role) }
+  else { fonts.at(role, default: otherwise) }
+}
+
+// Griego politónico. `authentic: true` usa GFS Didot (revival de un Didot griego auténtico, más
+// expresivo); por defecto usa Libertinus Serif (embebida en Typst), más consistente si el documento
+// también mezcla hebreo. Con `fonts:` manda el rol `greek` de la pareja.
+#let gr(body, authentic: false, fonts: auto) = text(
+  font: _font(fonts, "greek", if authentic { "GFS Didot" } else { family("libertinus-serif") }),
   lang: "el",
 )[#body]
 
 // Hebreo, con niqqud. Fuerza dir: rtl — Typst no lo infiere solo de `lang:`.
-// Libertinus Serif (embebida en Typst, sin instalar nada) tiene niqqud pero NO los acentos de
-// cantilación (taamim): salen como cuadros vacíos. Con `cantillation: true` usa Noto Serif Hebrew
-// (de Fonts/, hay que tenerla instalada), que sí los dibuja.
-#let he(body, cantillation: false) = text(
-  font: if cantillation { family("noto-serif-hebrew") } else { family("libertinus-serif") },
+// Libertinus Serif (embebida en Typst, sin instalar nada) tiene niqqud pero NO los acentos de cantilación
+// (taamim): salen como cuadros vacíos. Con `cantillation: true` usa Noto Serif Hebrew (de Fonts/, hay que
+// tenerla instalada), que sí los dibuja. Con `fonts:` manda el rol `hebrew` de la pareja.
+#let he(body, cantillation: false, fonts: auto) = text(
+  font: _font(fonts, "hebrew", if cantillation { family("noto-serif-hebrew") } else { family("libertinus-serif") }),
   lang: "he", dir: rtl,
 )[#body]
 

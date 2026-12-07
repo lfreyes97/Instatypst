@@ -9,6 +9,7 @@ Comprueba:
   ERROR  una familia de un token que Typst no ve (nombre mal escrito o fuente sin instalar)
   ERROR  un token declara `scripts` con una escritura que la fuente no cubre (cobertura de glifos, fc-scan)
   AVISO  una fuente cubre una escritura completa y el token no la declara
+  ERROR  un rol `greek` o `hebrew` de una pareja que apunta a una fuente que no declara o no cubre esa escritura
   AVISO  una carpeta de Fonts/ sin archivo de licencia
 
 Cobertura: monotónico = 47 letras y tonos griegos; politónico = bloque U+1F00-1FFF; hebreo = 27 letras,
@@ -136,6 +137,19 @@ def main():
         if not any(f.name.upper().startswith(LICENCIAS) for f in carpeta.iterdir()):
             avisos.append(f"Fonts/{carpeta.name}: sin archivo de licencia")
 
+    # un rol `greek` o `hebrew` de una pareja debe apuntar a una fuente que cubra esa escritura
+    for nombre, p in parejas.items():
+        for rol, escritura in (("greek", "greek"), ("hebrew", "hebrew")):
+            clave = p.get(rol)
+            if clave is None:
+                continue
+            if clave not in tokens:
+                errores.append(f"pareja {nombre}: el rol {rol} apunta a {clave!r}, que no es un token")
+            elif escritura not in tokens[clave].get("scripts", ["latin"]):
+                errores.append(f"pareja {nombre}: el rol {rol} apunta a {clave}, que no declara {escritura}")
+            elif clave in niveles and niveles[clave][0 if rol == "greek" else 1] in ("no", "letras"):
+                errores.append(f"pareja {nombre}: el rol {rol} apunta a {clave}, que no lo cubre")
+
     if a.tabla:
         print("| Token | Familia | Griego | Hebreo |\n|---|---|---|---|")
         gr_t = {"poli": "politónico", "mono": "monotónico", "no": "—"}
@@ -147,10 +161,18 @@ def main():
 
     if a.tabla:
         marca = {"poli": "politónico", "mono": "monotónico", "no": "—", "cantilación": "cantilación", "niqqud": "niqqud", "letras": "letras"}
-        print("| Pareja | display: griego / hebreo | body: griego / hebreo |\n|---|---|---|")
+        orden = {"no": 0, "letras": 1, "mono": 1, "niqqud": 2, "poli": 3, "cantilación": 3}
+        mejor = lambda claves, i: max((niveles[c][i] for c in claves if c in niveles), key=lambda x: orden[x], default="no")
+        print("| Pareja | display: griego / hebreo | texto (body + greek + hebrew): griego / hebreo |\n|---|---|---|")
         for nombre, p in parejas.items():
-            celda = lambda rol: " / ".join(marca[x] for x in niveles.get(p.get(rol), ("no", "no"))) if p.get(rol) in niveles else "sin medir"
-            print(f"| `{nombre}` | {celda('display')} | {celda('body')} |")
+            d = niveles.get(p.get("display"))
+            dcel = " / ".join(marca[x] for x in d) if d else "sin medir"
+            texto = [p[r] for r in ("body", "greek", "hebrew") if r in p]
+            if any(c not in niveles for c in texto):
+                tcel = "sin medir"
+            else:
+                tcel = f"{marca[mejor(texto, 0)]} / {marca[mejor(texto, 1)]}"
+            print(f"| `{nombre}` | {dcel} | {tcel} |")
         print()
 
     for e in errores:

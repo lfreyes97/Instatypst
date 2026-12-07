@@ -37,6 +37,14 @@
   let r = resolve-fonts(name, name)
   assert(r.keys().all(k => type(r.at(k)) == str), message: "pareja " + name + ": una familia resuelta no es texto")
   assert("annotation" in r and "main" in r and r.main == r.body, message: "pareja " + name + ": annotation y main siempre existen")
+  // el griego y el hebreo siempre existen: el rol de la pareja o, si no lo da, el body
+  assert("greek" in r and "hebrew" in r, message: "pareja " + name + ": greek y hebrew siempre existen")
+  assert(r.greek == (if "greek" in p { family(p.greek) } else { r.body }), message: "pareja " + name + ": greek es su rol o el body")
+  assert(r.hebrew == (if "hebrew" in p { family(p.hebrew) } else { r.body }), message: "pareja " + name + ": hebrew es su rol o el body")
+  // un rol por escritura debe apuntar a una fuente que declara esa escritura
+  for (role, script) in (greek: "greek", hebrew: "hebrew") {
+    if role in p { assert(script in token(p.at(role)).at("scripts", default: ()), message: "pareja " + name + ": " + role + " apunta a " + p.at(role) + ", que no declara " + script) }
+  }
 }
 
 // ── resolve-fonts ──
@@ -46,6 +54,9 @@
 #assert(over.body == "Inter" and over.main == "Inter" and over.display == base.display, message: "fonts: una familia suelta sustituye el body")
 #assert(resolve-fonts("scholarly", "swiss").body == family("gentium-book-plus"), message: "fonts: una pareja por nombre")
 #assert(resolve-font("display", base) == base.display and resolve-font("eb-garamond", base) == family("eb-garamond"), message: "resolve-font: rol y token")
+
+#assert(resolve-fonts("scholarly", "swiss").hebrew == family("noto-serif-hebrew"), message: "scholarly: el hebreo lo pone Noto Serif Hebrew")
+#assert(resolve-fonts((hebrew: "Cardo"), "swiss").hebrew == "Cardo" and resolve-fonts((greek: "GFS Didot"), "swiss").greek == "GFS Didot", message: "fonts: greek y hebrew se pueden dar sueltos")
 
 // ── griego y hebreo declarados ──
 #assert("gfs-didot" in by-script("greek") and "gentium-book-plus" in by-script("greek"), message: "by-script: griego")

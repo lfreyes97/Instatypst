@@ -8,6 +8,9 @@
 //    mono, hand  los de font-pairings
 //    annotation  etiquetas, índices y pies (por defecto = mono, o body)
 //    main        alias de body (nombres-resueltos.toml: «rol de fuente principal»)
+//    greek, hebrew   la fuente de esa escritura, para el texto que lleva griego o hebreo dentro de un
+//                cuerpo escrito en otra (el scaffold fija la lista body, greek, hebrew y Typst toma, glifo a
+//                glifo, la primera que lo tiene). Opcionales: si la pareja no los da, valen lo que `body`.
 //
 //  `fonts:` es un nombre de pareja o un diccionario rol → clave de font-tokens.
 //  En el camino Typst (permisivo) se admite además un nombre de familia suelto;
@@ -18,7 +21,7 @@
 #import "font-tokens.typ": tokens as font-tokens
 #import "font-pairings.typ": library as pairings
 
-#let font-roles = ("display", "body", "mono", "hand", "annotation", "main")
+#let font-roles = ("display", "body", "mono", "hand", "annotation", "main", "greek", "hebrew")
 
 #let _family(v, role, fn) = {
   expect(v, str, "fonts." + role, fn: fn)
@@ -49,6 +52,8 @@
   let out = keys.pairs().map(((r, k)) => (r, _family(k, r, fn))).to-dict()
   if "annotation" not in out { out.insert("annotation", out.at("mono", default: out.body)) }
   out.insert("main", out.body)
+  // el griego y el hebreo, si la pareja no los da, caen en el body
+  for r in ("greek", "hebrew") { if r not in out { out.insert(r, out.body) } }
   out
 }
 

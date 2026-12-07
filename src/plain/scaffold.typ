@@ -83,6 +83,16 @@
   }
 }
 
+// La fuente del texto: `body` y, tras ella, las de griego y hebreo si la pareja las distingue; Typst toma de
+// la lista, glifo a glifo, la primera que lo tiene. Con una sola familia, el texto es la familia (no una lista).
+#let _text-font(fs) = {
+  let lista = (fs.body,)
+  for r in ("greek", "hebrew") {
+    if r in fs and fs.at(r) not in lista { lista.push(fs.at(r)) }
+  }
+  if lista.len() == 1 { lista.first() } else { lista }
+}
+
 #let scaffold(
   body,
   artboard: (1080, 1350),
@@ -146,7 +156,7 @@
   let taken = if pg != none and known != auto and "next" not in known { ("pager", "next") } else { ("pager",) }
   canvas(artboard, tm, margin: page-margin, hide: taken, flow: flow, background: if page-background != none { page-background(tm) }, {
     set text(fill: tm.ink)
-    set text(font: fs.body) if "body" in fs
+    set text(font: _text-font(fs)) if "body" in fs
     rules(ctx)
   }, foreground: if pg != none {
     pager-layer(width, height, u, paper: tm.paper, ink: tm.ink, accent: if tm.accent == none { tm.ink } else { tm.accent },

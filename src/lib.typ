@@ -18,7 +18,7 @@
 //  ya puesto.
 //  Elementos: los 26 de elements.typ (`quote` y `list` son los de Typst). `vs` y `ch`
 //  (versículo en superíndice, capítulo grande) son del preset `passage`.
-//  Recursos públicos (nombres de v1): `fleurones`, `superbg`, `topography`,
+//  Recursos públicos (nombres de v1): `fleurones`, `superbg`, `topography`, `languages` (`gr`, `he`, `lat`…),
 //  `palettes`, `pairings`, `dropcap`, `ornate-dropcap`, `ornate-initial`.
 //
 //  lib es el único que conoce todos los presets: aquí está la tabla de nombres.
@@ -32,6 +32,7 @@
 #import "/src/modules/fleurones/fleurones.typ" as fleurones
 #import "/src/modules/superbg/lib.typ" as superbg
 #import "/src/modules/topography/topography.typ" as topography
+#import "/src/modules/languages/languages.typ" as languages
 #import "/src/modules/color/palettes.typ": palettes
 #import "/src/modules/typography/typography.typ": pairings
 #import "/src/resources/dropcaps/dropcaps.typ": dropcap, ornate-dropcap, ornate-initial

@@ -21,6 +21,7 @@
   "revival-vintage": (display: "im-fell-english", body: "cormorant-garamond", mono: "adwaitamono-nerd"),
   "versatile-sans": (display: "syne", body: "urbanist", mono: "dm-mono"),
   "editorial-reading": (display: "bodoni-moda", body: "literata", mono: "googlesanscode-nf"),
-  // Para texto con griego politónico (y, en `mono`, también): display y body lo cubren; `annotation` también.
-  "scholarly": (display: "noto-serif-display", body: "gentium-book-plus", mono: "adwaitamono-nerd", annotation: "inter"),
+  // Para texto con griego politónico y hebreo con cantilación: display, body y annotation cubren el griego; Gentium no
+  // tiene hebreo y lo pone `hebrew` (Noto Serif Hebrew).
+  "scholarly": (display: "noto-serif-display", body: "gentium-book-plus", mono: "adwaitamono-nerd", annotation: "inter", hebrew: "noto-serif-hebrew"),
 )
