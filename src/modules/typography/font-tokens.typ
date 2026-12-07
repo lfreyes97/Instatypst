@@ -24,6 +24,11 @@
     scripts: ("latin", "greek"),
     note: "compilación de Iosevka (Belleve Invis) con otros ajustes; es la mono del proyecto (47 MB). Sustituyó a Iosevka NF (1,2 GB) y ZedMono NF (705 MB), que eran la misma base. Griego politónico completo (cobertura y compilando)",
   ),
+  "arimo": (
+    family: "Arimo", category: "body", variable: true, axes: (wght: (400, 700)),
+    scripts: ("latin", "greek", "hebrew"),
+    note: "Google Fonts (OFL), sans con métricas de Arial. Griego politónico y hebreo completo (20 puntos y 31 taamim), verificado por cobertura y compilando; el eje es el de su METADATA, no se comprobó compilando",
+  ),
   "baskervville": (family: "Baskervville", category: "body", variable: true, axes: (wght: (400, 700))),
   "bebas-neue": (family: "Bebas Neue", category: "display", variable: false),
   "bodoni-moda": (family: "Bodoni Moda", category: "display", variable: true, axes: (wght: (400, 900), opsz: (6, 96))),
@@ -87,7 +92,7 @@
   "libertinus-serif": (
     family: "Libertinus Serif", category: "body", variable: false,
     scripts: ("latin", "greek", "hebrew"),
-    note: "única fuente del proyecto verificada con cobertura de hebreo (con niqqud) — ver src/idiomas.typ",
+    note: "hebreo con niqqud (17 de 20 puntos) pero SIN taamim: la cantilación sale como cuadros vacíos. Para hebreo bíblico con cantilación, ver noto-serif-hebrew, cardo o tinos",
   ),
   "libre-baskerville": (family: "Libre Baskerville", category: "body", variable: true, axes: (wght: (400, 700))),
   "literata": (family: "Literata", category: "body", variable: true, axes: (wght: (200, 900), opsz: (7, 72))),
@@ -97,6 +102,16 @@
     family: "Noto Serif Display", category: "display", variable: true, axes: (wght: (100, 900), wdth: (62.5, 100)),
     scripts: ("latin", "greek"),
     note: "Google Fonts (OFL). Display con griego politónico completo (verificado por cobertura y compilando); los ejes son los de su METADATA, no se comprobaron compilando",
+  ),
+  "noto-sans-hebrew": (
+    family: "Noto Sans Hebrew", category: "body", variable: true, axes: (wght: (100, 900), wdth: (62.5, 100)),
+    scripts: ("latin", "hebrew"),
+    note: "Google Fonts (OFL). Hebreo completo (20 puntos y 31 taamim), verificado por cobertura y compilando. NO tiene griego: cae a otra fuente sin avisar. Los ejes son los de su METADATA, no se comprobaron compilando",
+  ),
+  "noto-serif-hebrew": (
+    family: "Noto Serif Hebrew", category: "body", variable: true, axes: (wght: (100, 900), wdth: (62.5, 100)),
+    scripts: ("latin", "hebrew"),
+    note: "Google Fonts (OFL). La mejor serif para hebreo bíblico entre las probadas: 20 puntos y 31 taamim, bien colocados (verificado por cobertura y compilando). NO tiene griego: cae a otra fuente sin avisar. Los ejes son los de su METADATA, no se comprobaron compilando",
   ),
   "orments": (
     family: "Orments", category: "ornament", variable: false,
@@ -109,6 +124,11 @@
   "public-sans": (family: "Public Sans", category: "body", variable: false),
   "readex-pro": (family: "Readex Pro", category: "body", variable: true, axes: (wght: (160, 700))),
   "syne": (family: "Syne", category: "display", variable: true, axes: (wght: (400, 800))),
+  "tinos": (
+    family: "Tinos", category: "body", variable: false,
+    scripts: ("latin", "greek", "hebrew"),
+    note: "Google Fonts (OFL según su METADATA; el repo no trae OFL.txt), serif con métricas de Times New Roman. Griego politónico y hebreo completo (20 puntos y 31 taamim), verificado por cobertura y compilando",
+  ),
   "urbanist": (family: "Urbanist", category: "body", variable: true, axes: (wght: (100, 900))),
   "ysabeau": (family: "Ysabeau", category: "body", variable: true, axes: (wght: (100, 900))),
   "ysabeau-infant": (family: "Ysabeau Infant", category: "body", variable: true, axes: (wght: (100, 900))),
