@@ -22,12 +22,14 @@ REPO = Path(__file__).resolve().parent.parent
 FUENTES = REPO / "Fonts"
 SALIDA = REPO / "salida" / "mcp"
 
-# Formatos de Instagram: (ancho, alto) en pt; con --ppi 72, 1 pt = 1 px.
+# Atajos de formato de Instagram → artboard de v2 (los nombres reales salen de
+# src/core/artboard.typ: `formats`, ver `listar_plantillas`).
 FORMATOS = {
-    "feed-4x5": (1080, 1350),
-    "feed-1x1": (1080, 1080),
-    "story": (1080, 1920),
+    "feed-4x5": "portrait",
+    "feed-1x1": "square",
+    "story": "story",
 }
+IMPORT = '#import "/src/lib.typ": *\n'  # con --root = REPO
 
 mcp = FastMCP("instatypst")
 
@@ -82,32 +84,78 @@ def ayuda() -> str:
     return (REPO / "SKILL.md").read_text(encoding="utf-8")
 
 
+def _eval_json(codigo: str, expr: str):
+    """Evalúa `expr` (una expresión Typst que devuelve datos) tras `codigo` y la lee como JSON."""
+    import json
+    SALIDA.mkdir(parents=True, exist_ok=True)  # dentro del repo: Typst exige el archivo bajo --root
+    f = SALIDA / "_consulta.typ"
+    f.write_text(codigo + f"\n#metadata({expr}) <q>\n", encoding="utf-8")
+    r = _typst("query", "--root", str(REPO), str(f), "<q>", "--field", "value", "--one", "--format", "json")
+    if r.returncode != 0:
+        raise RuntimeError("\n".join(l for l in r.stderr.splitlines() if l.strip()))
+    return json.loads(r.stdout)
+
+
 @mcp.tool()
 def listar_paletas() -> str:
-    """Paletas disponibles en src/palettes.typ y los tokens de color de cada una."""
-    src = (REPO / "src" / "palettes.typ").read_text(encoding="utf-8")
-    bloque = re.search(r"#let library = \((.*?)\n\)", src, re.S)
-    if not bloque:
-        return "No pude leer `library` en src/palettes.typ."
-    filas = re.findall(r'"([^"]+)":\s*\((.*?)\)', bloque.group(1))
-    return "\n".join(f"{n}: {t}" for n, t in filas)
+    """Temas de color (roles paper/ink/quiet/accent/guide) y catálogo de paletas (tw4, rx, oc).
+
+    Un color se pide por texto en cualquier campo: "tw4-blue-600", "rx-tomato-9-dark", "oc-teal-6".
+    """
+    try:
+        d = _eval_json(
+            '#import "/src/modules/color/color.typ": themes\n'
+            '#import "/src/modules/color/palettes.typ": palettes\n',
+            "(themes: themes.pairs().map(((k, t)) => (k, t.pairs().map(((r, c)) => (r, c.to-hex())).to-dict())).to-dict(),"
+            " catalog: palettes.providers().map(p => (p, (families: palettes.families(p), steps: palettes.steps(p)))).to-dict())",
+        )
+    except RuntimeError as e:
+        return f"ERROR de Typst:\n{e}"
+    out = ["Temas:"]
+    for n, roles in d["themes"].items():
+        out.append(f"  {n}: " + ", ".join(f"{r} {c}" for r, c in roles.items()))
+    out.append("Catálogo (prefijo-familia-paso[-variante]):")
+    for p, c in d["catalog"].items():
+        out.append(f"  {p}: {len(c['families'])} familias ({', '.join(c['families'])}); pasos {', '.join(c['steps'])}")
+    return "\n".join(out)
 
 
 @mcp.tool()
 def listar_plantillas() -> str:
-    """Presets de carteles y ejemplos disponibles (archivos .typ mínimos para copiar)."""
-    pres = sorted(p.stem for p in (REPO / "examples-v1" / "presets").glob("*.typ"))
-    ej = sorted(p.stem for p in (REPO / "examples-v1").glob("*.typ"))
-    return f"examples-v1/presets/: {', '.join(pres)}\nexamples-v1/: {', '.join(ej)}"
+    """Presets de v2 (src/presets/), formatos de lámina y ejemplos mínimos (tests/*.typ)."""
+    pres = sorted(p.name for p in (REPO / "src" / "presets").iterdir() if p.is_dir())
+    try:
+        fm = _eval_json(
+            '#import "/src/core/artboard.typ": formats\n', "formats"
+        )
+        formatos = ", ".join(f"{k} {v[0]}×{v[1]}" for k, v in fm.items())
+    except RuntimeError as e:
+        formatos = f"(no pude leerlos: {e})"
+    ej = sorted(p.stem for p in (REPO / "tests").glob("*.typ"))
+    return (
+        f"Presets (frame(preset: \"…\")): plain, {', '.join(pres)}\n"
+        f"Formatos (artboard:): {formatos}\n"
+        f"Ejemplos en tests/: {', '.join(ej)}"
+    )
 
 
 @mcp.tool()
 def ver_plantilla(nombre: str) -> str:
-    """Devuelve el código de un preset o ejemplo (ej. 'liso', 'suizo') para copiarlo."""
-    for base in (REPO / "examples-v1" / "presets", REPO / "examples-v1"):
-        p = base / f"{_slug(nombre)}.typ"
-        if p.exists():
-            return p.read_text(encoding="utf-8")
+    """Código de un ejemplo mínimo (tests/<nombre>.typ, ej. 'swiss') o, si no hay, la cabecera
+    documentada del preset (src/presets/<nombre>/<nombre>.typ) con sus elementos y opciones."""
+    n = _slug(nombre)
+    p = REPO / "tests" / f"{n}.typ"
+    if p.exists():
+        return p.read_text(encoding="utf-8")
+    for q in (REPO / "src" / "presets" / n / f"{n}.typ", REPO / "src" / n / f"{n}.typ"):
+        if q.exists():
+            cab = []
+            for l in q.read_text(encoding="utf-8").splitlines():
+                if l.startswith("//"):
+                    cab.append(l)
+                elif cab:
+                    break
+            return "\n".join(cab)
     return f"No existe '{nombre}'. Usa listar_plantillas."
 
 
@@ -166,7 +214,7 @@ def compilar(archivo: str, salida: str = "", ppi: float = 72) -> str:
 
 @mcp.tool()
 def renderizar(codigo: str, nombre: str = "pieza", ppi: float = 72) -> str:
-    """Compila código Typst (con `#import "@local/instatypst:0.1.0": *`) a PNG.
+    """Compila código Typst (con `#import "/src/lib.typ": *`, el paquete del repo) a PNG.
 
     Escribe en salida/mcp/<nombre>.typ y .png dentro del repo (ignorado por git).
     """
@@ -181,29 +229,33 @@ def tarjeta_texto(
     texto: str,
     fondo: str = "#691322",
     formato: str = "feed-4x5",
-    fuente: str = "EB Garamond 12",
+    fuente: str = "EB Garamond",
     peso: int = 500,
     autor: str = "",
     nombre: str = "tarjeta",
 ) -> str:
-    """Tarjeta de texto sobre fondo liso con `carteles.liso` (tamaño y tinta automáticos).
+    """Tarjeta de texto sobre fondo liso: `frame(preset: "plain", variant: "post")`, texto ajustado.
 
-    `formato`: feed-4x5 (1080×1350, por defecto), feed-1x1 o story.
-    `fondo`: #RRGGBB. La tinta se elige sola para que sea legible.
+    `formato`: feed-4x5 (portrait 1080×1350, por defecto), feed-1x1 (square), story, o cualquier
+    nombre de `formats` (twitter, linkedin…). `fondo`: #RRGGBB; la tinta (blanco o negro) se elige
+    sola para que sea legible. `fuente`: una familia o una pareja tipográfica.
     """
-    if formato not in FORMATOS:
-        return f"Formato inválido. Usa: {', '.join(FORMATOS)}"
+    from json import dumps
+
+    artboard = FORMATOS.get(formato, formato)
     if not re.fullmatch(r"#[0-9a-fA-F]{6}", fondo):
         return "ERROR: fondo debe ser #RRGGBB"
-    w, h = FORMATOS[formato]
-    esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')
-    cuerpo = f'#carteles.liso(eval("{esc(texto)}", mode: "markup"), formato: ({w}, {h}), ' \
-             f'fondo: rgb("{fondo}"), fuente: "{esc(fuente)}", peso: {peso}'
+    tinta = "#ffffff" if _lum(fondo) < 0.18 else "#000000"
+    q = lambda v: dumps(v, ensure_ascii=False)  # cadena Typst válida
+    cuerpo = (
+        f'#frame(preset: "plain", variant: "post", artboard: {q(artboard)},\n'
+        f'  theme: (paper: rgb({q(fondo)}), ink: rgb({q(tinta)})), fonts: {q(fuente)})[\n'
+        f'  #main(size: auto, weight: {peso})[#eval({q(texto)}, mode: "markup")]\n'
+    )
     if autor:
-        cuerpo += f', autor: "{esc(autor)}"'
-    cuerpo += ")\n"
-    codigo = '#import "@local/instatypst:0.1.0": *\n' + cuerpo
-    return renderizar(codigo, nombre)
+        cuerpo += f"  #author[#eval({q(autor)}, mode: \"markup\")]\n"
+    cuerpo += "]\n"
+    return renderizar(IMPORT + cuerpo, nombre)
 
 
 # ── desarrollo del paquete (solo lectura / compilación) ──────
@@ -222,10 +274,10 @@ def _compilar_pdf(typ: Path, tmp: Path) -> tuple[Path, bool, str]:
 
 
 @mcp.tool()
-def verificar(carpeta: str = "examples-v1", filtro: str = "") -> str:
+def verificar(carpeta: str = "tests", filtro: str = "") -> str:
     """Prueba de regresión: compila los .typ de una carpeta del repo y reporta cuáles fallan.
 
-    `carpeta`: relativa al repo (por defecto `examples-v1`; incluye `examples-v1/presets`).
+    `carpeta`: relativa al repo (por defecto `tests`, los casos de v2; también `showcase`, `demo`, `docs`).
     `filtro`: texto que debe contener el nombre del archivo. Los PDF van a un
     directorio temporal, no al repo. Las láminas pesadas pueden tardar minutos.
     """
@@ -251,52 +303,27 @@ def verificar(carpeta: str = "examples-v1", filtro: str = "") -> str:
 
 
 @mcp.tool()
-def auditar_paletas(minimo: float = 4.5, minimo_acento: float = 3.0) -> str:
-    """Audita el contraste de los roles de cada paleta (`auto-roles`, como las usa el tema).
+def auditar_paletas(medio: str = "screen") -> str:
+    """Audita el contraste de cada tema (`themes`) con los verificadores de `palettes.verify`.
 
-    Marca: (1) paletas cuyo par oscuro/claro no llega a `minimo`:1, el que se usa
-    para texto sobre fondo; (2) roles primary/secondary/accent que no alcanzan
-    `minimo_acento`:1 contra ninguno de los dos (ni el oscuro ni el claro).
+    Revisa ink/paper, quiet/paper, accent/paper y guide/paper con el umbral de su nivel
+    (body, large, line) para el `medio`: screen, wallpaper o print. Informa solo lo que no pasa.
     Resuelve con Typst, así que refleja el estado real de src/.
     """
-    import json
-    import tempfile
-
-    nombres = [l.split(":")[0] for l in listar_paletas().splitlines() if ":" in l]
-    if not nombres:
-        return "No pude leer las paletas."
-    cuerpo = [
-        '#import "@local/instatypst:0.1.0": palettes',
-        "#let roles(n) = {",
-        "  let r = (palettes.auto-roles)((palettes.get)(n))",
-        "  (dark: r.dark.to-hex(), light: r.light.to-hex(), primary: r.primary.to-hex(),",
-        "   secondary: r.secondary.to-hex(), accent: r.accent.to-hex())",
-        "}",
-        "#metadata((",
-    ]
-    for n in nombres:
-        cuerpo.append(f'  "{n}": roles("{n}"),')
-    cuerpo.append(")) <paletas>")
-    with tempfile.TemporaryDirectory() as t:
-        f = Path(t) / "paletas.typ"
-        f.write_text("\n".join(cuerpo), encoding="utf-8")
-        r = _typst("eval", "--root", "/", "query(<paletas>).first().value", "--in", str(f), "--format", "json")
-    if r.returncode != 0:
-        return "ERROR de Typst:\n" + "\n".join(
-            l for l in r.stderr.splitlines() if not l.startswith("instatypst:")
+    try:
+        d = _eval_json(
+            '#import "/src/modules/color/color.typ": themes\n'
+            '#import "/src/modules/color/palettes.typ": palettes\n',
+            f'themes.pairs().map(((k, t)) => (k, palettes.verify.theme(t, medium: "{medio}"))).to-dict()',
         )
-    ratio = lambda a, b: (max(_lum(a), _lum(b)) + 0.05) / (min(_lum(a), _lum(b)) + 0.05)
-    data = json.loads(r.stdout)
+    except RuntimeError as e:
+        return f"ERROR de Typst:\n{e}"
     avisos = []
-    for nombre, roles in data.items():
-        base = ratio(roles["dark"], roles["light"])
-        if base < minimo:
-            avisos.append(f"{nombre}: oscuro/claro {base:.1f}:1 (< {minimo})")
-        for rol in ("primary", "secondary", "accent"):
-            mejor = max(ratio(roles[rol], roles["dark"]), ratio(roles[rol], roles["light"]))
-            if mejor < minimo_acento:
-                avisos.append(f"{nombre}: {rol} {roles[rol]} máx {mejor:.1f}:1 (< {minimo_acento})")
-    cab = f"{len(data)} paletas auditadas; {len(avisos)} avisos."
+    for nombre, filas in d.items():
+        for r in filas:
+            if r["pass"] is False:
+                avisos.append(f"{nombre}: {r['pair']} ({r['level']}) {r['name']} {r['value']:.2f} {r['unit']} (mín. {r['min']})")
+    cab = f"{len(d)} temas auditados para {medio}; {len(avisos)} avisos."
     return "\n".join([cab, *avisos])
 
 
@@ -321,16 +348,33 @@ def _publicas(src: Path) -> list[dict]:
     return out
 
 
+def _fuentes_src() -> list[Path]:
+    """Los .typ de src/ (sin el enlace simbólico `src/src`, que es un bucle)."""
+    base = REPO / "src"
+    out = []
+    for p in sorted(base.rglob("*.typ")):
+        rel = p.relative_to(base)
+        if rel.parts[0] in ("src", "carteles") or "vendors" in rel.parts or "theme-v1" in rel.parts:
+            continue
+        out.append(p)
+    return out
+
+
+def _mod(p: Path) -> str:
+    return p.relative_to(REPO / "src").with_suffix("").as_posix()
+
+
 @mcp.tool()
 def api(modulo: str = "") -> str:
     """Funciones públicas de src/ con su firma real, línea y comentario previo.
 
-    `modulo`: nombre del archivo sin extensión (ej. `carteles`). Vacío = resumen de todos.
+    `modulo`: ruta sin extensión relativa a src/ (ej. `modules/fleurones/fleurones`, `frame`) o
+    solo el nombre del archivo (`fleurones`). Vacío = resumen de todos.
     Úsala para escribir o revisar documentación sin inventar parámetros.
     """
-    archivos = sorted((REPO / "src").glob("*.typ"))
+    archivos = _fuentes_src()
     if modulo:
-        archivos = [p for p in archivos if p.stem == modulo]
+        archivos = [p for p in archivos if _mod(p) == modulo or p.stem == modulo]
         if not archivos:
             return f"No existe src/{modulo}.typ"
     out = []
@@ -339,13 +383,13 @@ def api(modulo: str = "") -> str:
         if not fs:
             continue
         if modulo:
-            out.append(f"## {p.stem}")
+            out.append(f"## {_mod(p)}")
             for f in fs:
-                out.append(f"- {f['nombre']}({f['firma']})  [src/{p.name}:{f['linea']}]")
+                out.append(f"- {f['nombre']}({f['firma']})  [src/{_mod(p)}.typ:{f['linea']}]")
                 if f["doc"]:
                     out.append(f"    {f['doc'][:240]}")
         else:
-            out.append(f"{p.stem}: {', '.join(f['nombre'] for f in fs)}")
+            out.append(f"{_mod(p)}: {', '.join(f['nombre'] for f in fs)}")
     return "\n".join(out)
 
 
@@ -353,20 +397,20 @@ def api(modulo: str = "") -> str:
 def cobertura_manual() -> str:
     """Compara docs/manual.typ con src/: qué funciones públicas no se mencionan en el manual.
 
-    Una función cuenta como documentada si su nombre aparece en el manual. Agrupa por módulo.
+    Una función cuenta como documentada si su nombre aparece en el manual. Agrupa por archivo.
+    Las funciones con nombre de una sola letra o interno (`_`) no cuentan.
     """
     manual = (REPO / "docs" / "manual.typ").read_text(encoding="utf-8")
     falta, total, hechas = [], 0, 0
-    for p in sorted((REPO / "src").glob("*.typ")):
-        fs = _publicas(p)
+    for p in _fuentes_src():
+        fs = [f for f in _publicas(p) if len(f["nombre"]) > 1]
         if not fs:
             continue
         sin = [f["nombre"] for f in fs if not re.search(r"(?<![\w-])" + re.escape(f["nombre"]) + r"(?![\w-])", manual)]
         total += len(fs)
         hechas += len(fs) - len(sin)
-        mod_mencionado = bool(re.search(r"\b" + re.escape(p.stem) + r"\b", manual))
         if sin:
-            falta.append(f"{p.stem}{'' if mod_mencionado else ' [módulo no mencionado]'}: {', '.join(sin)}")
+            falta.append(f"{_mod(p)}: {', '.join(sin)}")
     cab = f"{hechas}/{total} funciones públicas aparecen en el manual."
     return "\n".join([cab, *falta])
 

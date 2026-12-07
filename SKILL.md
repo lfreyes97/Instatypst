@@ -1,104 +1,179 @@
 ---
 name: instatypst
-description: Crear posts, carruseles, citas, carteles y láminas para redes con el paquete Typst Instatypst. Usar siempre que el usuario pida una imagen o pieza para Instagram, una cita sobre fondo de color, un cartel tipográfico, un carrusel, una capitular o un bloque de pasaje bíblico, o trabaje con archivos .typ de este repo, aunque no nombre el paquete.
+description: Crear láminas para Instagram y pantallas (posts, carruseles, citas, carteles, portadas de capítulo, pasajes, anuncios) con el paquete Typst Instatypst v2. Usar siempre que el usuario pida una imagen o pieza para Instagram, una cita sobre fondo de color, un cartel tipográfico, un carrusel, una capitular, un bloque de citas o trabaje con archivos .typ de este repo, aunque no nombre el paquete.
 ---
 
-# Instatypst: hacer piezas con el paquete
+# Instatypst v2: hacer piezas con el paquete
 
 Esta skill es para **usar** el paquete, no para desarrollar `src/`. El contenido es en español; no lo cambies salvo que se pida.
 
-## 1 · Formato de Instagram (decidir esto primero)
+Atención: la rama `feat-v2` rompió la API de v1. No escribas `carteles.liso`, `quote-post`, `announce-post`, `pasaje(...)`, `formato:` ni `lamina()`: usa `frame` o su atajo (`swiss`, `plain`, …) con `artboard:`. Lo que hay en `examples-v1/` es referencia histórica y no compila contra esta rama.
 
-| Destino | Formato | Nota |
+## 1 · Formato (decidir esto primero)
+
+`artboard:` admite un nombre de `formats`, un par `(ancho, alto)` en px o `auto` (= `portrait`).
+
+| Destino | `artboard:` | px |
 |---|---|---|
-| Post de feed (el más común) | **1080×1350** (4:5) | El de los carruseles de este repo |
-| Post de feed cuadrado | 1080×1080 (1:1) | `sizes.instagram` |
-| Stories / Reels | 1080×1920 (9:16) | `sizes.story`. **No se puede subir al feed.** |
+| Post de feed (el habitual) | `portrait` (por defecto) | 1080×1350 (4:5) |
+| Post cuadrado | `square` / `instagram` | 1080×1080 |
+| Stories / Reels | `story` | 1080×1920 (9:16). No se puede subir al feed |
+| Banner / X | `twitter` | 1600×900 |
+| LinkedIn | `linkedin` | 1200×1200 |
 
-`sizes` no tiene entrada para 4:5: usa `formato: (1080, 1350)` explícito.
-Si el usuario no dice el destino, asume feed 4:5.
+Si el usuario no dice el destino, asume `portrait`.
 
-## 2 · Qué quiero hacer → qué usar
+La unidad `u` es el lado corto dividido entre 1080. En la API, un **número** son unidades `u` (`margin: 96` escala con la lámina); una **longitud** de Typst es absoluta (`margin: 96pt`). En `square` y `story`, `u` vale 1pt.
+
+## 2 · La pieza mínima
+
+```typst
+#import "/src/lib.typ": *
+
+#swiss(artboard: "portrait")[
+  #tag[DEL ENSAYO]
+  #main[El calvinismo es simplemente la religión en su]
+  #conclusion[PUREZA.]
+]
+```
+
+`frame(preset:, variant:, artboard:, theme:, accent:, brand:, pager:, ..opciones)[…]` es la entrada. Cada preset se exporta también como función con el preset ya fijo: `#swiss(...)` equivale a `#frame(preset: "swiss", ...)`. Hay 26 presets. Cada `frame` produce una página: cuatro llamadas dan un PDF de cuatro páginas.
+
+`variant:` elige una opción dentro del preset (`plain` → `post`, `inscription` → `luto`, `social-quote` → `classic`…). Si el preset no la tiene, falla con la lista. Un nombre de elemento mal escrito (`autor:` por `author:`) falla con una sugerencia.
+
+## 3 · Qué quiero hacer → qué preset
 
 | Quiero… | Usa |
 |---|---|
-| Un párrafo o frase sobre fondo liso | `carteles.liso(texto, fondo:, fuente:, marca:)`. Ajusta solo el tamaño y elige tinta legible |
-| Cita corta con autor y marca | `quote-post([cita], "Autor", "@marca")` |
-| Frase + remate, estilo editorial | `carteles.suizo(frase, remate, formato:, papel:, tinta:, acento:)` |
-| Anuncio, dato, testimonio, consejo | `announce-post`, `stat-card`, `testimonial-post`, `tip-card` |
-| Carrusel | `carousel-cover` + `carousel-slide`, o un preset de `carteles` envuelto en `lamina()` |
-| Cita con aspecto de red social (publicación, mensaje, editorial…) | `carteles.cita-social(cita, nombre, estilo:)` (antes `quote-social`) |
-| Epígrafe con 15 estilos | `carteles.epigrafe(cita, autor:, obra:, estilo:)` |
-| Cita con cabecera de marca, título, y una ilustración al fondo (serie de una cuenta) | `carteles.franjas(cita, titulo:, marca:, imagen:, pie:)` |
-| Portada geométrica | `carteles.bauhaus`, `carteles.mosaico`, `carteles.teselas`, `carteles.hojas` |
-| Hoja fotografiada sobre una mesa | `mesa.hoja-vertical[…]`, `mesa.vertical` |
-| Pasaje bíblico | `pasaje("Salmo 23", version: "RVR1960")[...]` |
-| Letra capital | `capitular(cuerpo, alto: 3)` o `capitular-ornamentada(...)` |
-| Fondo con capas | `superbg.superbg("neon-aura", size: ...)` (22 presets) |
+| Lámina base sobre color liso | `plain` (variante `post`) |
+| Frase jerárquica: etiqueta, texto y cierre | `swiss`, `bauhaus`, `tiles`, `mosaic` |
+| Cita o epígrafe | `inscription`, `bordered-quote`, `social-quote` |
+| Cita sobre imagen | `bands` |
+| Anuncio con fecha y llamada a la acción | `event`, `tip`, `obituary` |
+| Pasaje bíblico | `passage` (referencia en `headline`, versión en `tag`, `vs` y `ch`) |
+| Demostración o contraste de dos textos | `proof`, `contrast` |
+| Página de libro, plano, glosa | `folio`, `blueprint` |
+| Línea de tiempo | `timeline` |
+| Pregunta con pista, portada de capítulo | `bordered-question`, `bordered-chapter` |
+| Cuerpo con notas, pivote o peldaños | `hinge`, `stairs`, `leaves` |
+| Calendario o reloj | `timepiece` |
+| Texto en capas / composición protagonista | `anaglyph`, `tableau` |
 
-**Antes de escribir una página a mano, revisa `examples/presets/` y `src/carteles.typ`.** Casi siempre ya hay un preset: `liso`, `suizo`, `demostracion`, `plano`, `rayar`, `escalera`, `gozne`, `linea-tiempo`, `esquela`, `folio`, `cita-social`, `epigrafe`, `bauhaus`, `mosaico`, `teselas`, `hojas`, `franjas`. Casi todos toman `tema:` (un nombre de `carteles.temas-lamina`, un diccionario de roles `fondo`/`tinta`/`suave`/`acento` o `carteles.tema-desde-theme(theme.base)`).
+Antes de escribir una lámina a mano, **copia un ejemplo de `demo/muestras.json`**: hay una muestra mínima por preset y variante con su código y su tamaño. La referencia completa (elementos, opciones, formato por defecto y variantes) está en `docs/manual.typ`, capítulo «Presets».
 
-Los ejemplos mínimos de cada uno están en `examples/presets/<nombre>.typ`: copia de ahí.
+## 4 · Elementos
 
-## 3 · Compilar
+El contenido se escribe en elementos con nombre; el preset decide cómo se ven. Los comunes:
 
-Fuera del repo (ej. `~/Proyectos/Post`), usa un `env.sh` que fije las fuentes y úsalo así:
+| Elemento | Para qué |
+|---|---|
+| `tag` | Línea breve de apertura: de qué trata la pieza |
+| `headline`, `subhead` | Encabezado y bajada |
+| `main`, `prose` | El texto principal; el desarrollo corrido |
+| `conclusion`, `coda` | Lo que cierra o remata |
+| `quote`, `epigraph`, `verse` | Cita (la de Typst), cita de apertura, verso |
+| `author`, `work`, `dates` | Atribución, procedencia y años |
+| `numeral`, `date`, `call` | Número destacado, fecha y llamada a la acción |
+| `brand`, `footer` | Quién emite y qué va al pie |
+
+Un elemento también puede pasarse como argumento: `#swiss(author: [B. B. Warfield])[#main[…]]`. Si aparece en las dos formas, gana el del cuerpo. Cada preset reconoce solo un subconjunto; lo que no reconoce se dibuja con el cuerpo del elemento, sin estilos. Hay elementos propios de un preset (`hint`, `gloss`, `pivot`, `handle`, `calendar`, `clock`, `glyph`, `ruler`, `vs`, `ch`): el vocabulario completo está en `spec/vocabulario.md`.
+
+## 5 · Compilar
+
+Fuera del repo, con un `env.sh` que fije fuentes y raíz:
 
 ```sh
-source env.sh        # fija TYPST_ROOT y TYPST_FONT_PATHS=…/Instatypst/Fonts
+source env.sh        # TYPST_ROOT y TYPST_FONT_PATHS=…/Instatypst/Fonts
 typst compile pieza.typ pieza.png --ppi 72
 ```
 
+Dentro del repo: `#import "../src/lib.typ": *` y `typst compile --root . --font-path Fonts pieza.typ`. Con Nix (`nix develop` o `direnv allow`) no hace falta ningún flag.
+
 - **Para Instagram, `--ppi 72`**: un lienzo de 1080pt sale a 1080px. No uses 144 salvo que se pida el doble de resolución.
 - **Varias páginas**: usa `"salida/nombre-{p}.png"`. Con una sola ruta, Typst falla con `cannot export multiple images without a page number template`.
-- **Ese mismo error en una pieza de una sola página significa que el texto se desbordó**: el contenido pasó a una 2.ª página. Baja el tamaño o los márgenes. Cuidado: tras el error el PNG anterior sigue en disco sin cambios y parece que nada cambió.
-- Dentro del repo, importa relativo y compila con `--root .`: `#import "../src/lib.typ": *`.
+- **Ese mismo error en una pieza de una sola página significa desbordamiento**: el contenido pasó a una 2.ª página. Baja el tamaño o los márgenes. Tras el error, el PNG anterior sigue en disco sin cambios.
 - Las láminas pesadas (SVG por capas) tardan minutos: lánzalas en segundo plano.
-- Para mostrar una pieza **dentro de otro documento** (un manual, una hoja de pruebas), no la renderices aparte: `#en-caja(0.15, carteles.liso([…]))` la escala y la recorta como bloque. Los presets llaman `pliego(...)` en vez de `page(...)` justo para eso; si escribes uno nuevo, haz lo mismo.
-- `*.pdf`, `salida/` y los `.png` están en `.gitignore`: no se commitean renders, solo fuentes.
+- Para mostrar una pieza **dentro de otro documento**, no la renderices aparte: `#en-caja(k, swiss(...))` (`src/core/pliego.typ`) la escala y la recorta como bloque.
+- No commitees renders: `*.pdf`, `out/` y `salida/` están en `.gitignore`; los `.png` sueltos **no**, así que limpia los temporales.
 
 Para ver el resultado, **abre la imagen**; compilar sin errores no garantiza que se vea bien.
 
-## 4 · Color y contraste
+## 6 · Color y contraste
 
-- Texto sobre fondo de color: no lo elijas a ojo. Usa `readable-on(fondo, white, black)`, `auto-pair(fondo)` o `contrast(a, b)` (todos exportados desde `lib.typ`; ver `src/contrast.typ`).
-- Mínimos WCAG: **4.5:1** texto normal (`is-aa`), 7:1 ideal (`is-aaa`).
-- Los rojos de la paleta `granates` son oscuros-medios: con texto casi negro dan entre 1,6 y 4,1:1. Para fondo rojo usa **texto crema sobre `wine`** (~10:1), o un rojo claro (`#ff6a4d`, ~7:1) con texto casi negro.
-- Con fuentes finas (EB Garamond) sobre fondo oscuro, `weight: 500` mejora la legibilidad sin cambiar el tamaño.
-
-## 5 · Tema y paletas
-
-Los estilos se derivan, no se reasignan:
+Un *tema* tiene cinco roles: `paper` (fondo), `ink` (texto), `quiet` (secundario), `accent` (destacado) y `guide` (guías). Si faltan `quiet` o `guide`, se derivan de `paper` e `ink` (62 % y 12 %). `theme:` acepta un nombre (`swiss`, `sheet`, `night`) o un diccionario parcial; los roles no dados conservan los del preset. `accent:` cambia solo ese rol.
 
 ```typst
-#let marca = theme.define("marca", colors: (primary: rgb("#0EA5E9")))
-#announce-post("…", [...], [...], "@handle", theme: marca)
+#swiss(theme: "night", accent: "tw4-blue-500")[...]
+#swiss(theme: (paper: rgb("#f3ece2"), accent: rgb("#c8102e")))[...]
 ```
 
-- Reasignar `palette` o `fonts` después de importar **se ignora en silencio**. Pasa `theme:` explícito.
-- `palettes.get` y `palettes.names` son funciones guardadas en un diccionario. Llamadas solas funcionan (`palettes.get("granates")`), pero para encadenar métodos hay que envolverlas: `(palettes.get)("granates").at(0)`. Sin los paréntesis falla con `cannot directly call dictionary keys`.
-- Nombre de paleta inválido: Typst falla y muestra la lista completa. `(palettes.names)()` las enumera.
-- `color-tokens`, `font-tokens` y `formas` se importan **con espacio de nombres**, nunca `import: *` (chocan en `tokens`).
+Los colores aceptan un valor de Typst, una clave del registro (`mandarina`) o una referencia al catálogo: `tw4-blue-500`, `rx-tomato-9-dark`, `oc-grape-5` (prefijo-familia-paso[-variante]). El separador `/` de v1 ya no vale. `theme:` reasignado después de importar se ignoraba en v1; aquí pásalo siempre en la llamada.
 
-## 6 · Fuentes
+Contraste: `contrast(a, b)`, `is-aa` (≥ 4.5:1), `is-aaa` (≥ 7:1), `readable-on(fondo, white, black)` y `auto-pair(fondo)` viven en `src/modules/color/palettes/contrast.typ`; `wcag` y `lc` en `color-math.typ` (`lc` es luminosidad perceptual, solo pantallas). Importa desde el módulo, no desde `lib.typ`. Con fuentes finas sobre fondo oscuro, sube `weight` a 500.
 
-- El paquete no trae fuentes: viven en `Fonts/` del repo y las apunta `TYPST_FONT_PATHS`.
-- Antes de usar una familia, comprueba el nombre con `typst fonts`: los nombres visibles difieren de los de archivo (`"EB Garamond 12"`, `"EB Garamond 12 All SC"`, `"IM FELL English"`).
-- Un nombre mal escrito puede caer a otra fuente sin avisar. Revisa el render.
-- `blockquote-hand` usa Caveat, que necesita `Fonts/`.
+## 7 · Fuentes
 
-## 7 · Reglas del oficio
+`fonts:` acepta el nombre de una pareja o un diccionario de roles (`display`, `body`, `mono`, `hand`, `annotation`):
 
-- **Una idea visual por lámina.** En carruseles, firma solo en portada y cierre; contador `n / total` en las interiores.
-- Texto largo en un post: es mejor un párrafo más pequeño que partirlo. Si no cabe, baja el tamaño en pasos de 2pt hasta que no haya desborde.
-- Para tarjetas de texto en feed, márgenes de ~84 a 96pt. Las Stories reservan ~220pt arriba y abajo para la interfaz de Instagram.
+```typst
+#swiss(fonts: "editorial-classic")[...]
+#swiss(fonts: (display: "Bebas Neue", body: "Inter"))[...]
+```
 
-## 8 · Referencias (leer antes de trabajos grandes)
+Parejas: `swiss`, `editorial-classic`, `editorial-expressive`, `modern-geometric`, `brutalist`, `warm-script`, `revival-vintage`, `versatile-sans`, `editorial-reading`. Un nombre que no figure se toma como familia de Typst.
 
-- `src/lib.typ` (comentario de cabecera): lista autoritativa de exports.
-- `demo.typ`: catálogo visual de todo.
-- `docs/manual.typ`: manual narrativo (tema, paletas, tipografía, editorial).
-- `examples/presets/*.typ`: un archivo mínimo por preset.
-- `scripts/nueva-plantilla.py --listar`: genera una plantilla `.typ` lista (`--paleta`, `--tipografia`, `--campo k=v`, `--compilar`).
-- `trabajos/README.md`: convenciones de las series terminadas.
-- Instalación como paquete local (enlaces simbólicos a `src/` y `typst.toml` en `~/.local/share/typst/packages/local/instatypst/0.1.0/`): ver `README.md`. En Windows, una *junction* de `src` evita pedir permisos de administrador.
+- El paquete no trae fuentes: están en `Fonts/` y las apunta `TYPST_FONT_PATHS`. Comprueba los nombres con `typst fonts`: los visibles difieren de los de archivo (`"EB Garamond 12"`, `"IM FELL English"`).
+- `brutalist` y `editorial-expressive` usan Nerd Fonts que **no viajan con el repo**: sin instalarlas, la fuente cae a otra sin avisar. Revisa el render.
+
+## 8 · Series y paginador
+
+Varias láminas seguidas forman una serie. `pager:` dibuja `3 / 8` y, salvo en la última, el `next` («Desliza →»):
+
+```typst
+#swiss(artboard: "square", pager: (index: 3, total: 8))[
+  #main[Tercera de ocho]
+  #next[Desliza →]
+]
+```
+
+`pager: true` cuenta solo las láminas del documento que declaran `pager`. `style:` elige el formato: `fraction`, `padded`, `of`, `quiet`, `dot`, `line`, `bar`. `reset: true` abre una serie nueva. Para aplicarlo a todo: `#let lamina = frame.with(pager: true)`.
+
+## 9 · Reglas del oficio
+
+- **Una idea visual por lámina.** En carruseles, firma solo en portada y cierre; contador en las interiores.
+- Texto largo: mejor un párrafo más pequeño que partirlo. Si no cabe, baja el tamaño en pasos de 2pt.
+- Márgenes de ~84 a 96pt en feed; las Stories reservan ~220pt arriba y abajo para la interfaz de Instagram.
+- Revisa siempre el render: una fuente mal resuelta o un `theme:` ignorado no dan error.
+
+## 10 · Fuera de `frame`
+
+Módulos independientes, con su propia API:
+
+- `blockquotes` — doce estilos de cita de ancho completo (`editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`, `poetry`, `callout`, `timeline`, `parallel`; `grid` para varias tarjetas).
+- `languages` — `lat`, `gr`, `he`, `translit`, `interlinear`.
+- `dropcap` (y `ornate-dropcap`, `ornate-initial`) y `fleurones` (`border`, `band`, `ornament`, `rosette`; conserva `fleurones.credit` al publicar).
+- `superbg` — fondos por nombre, constructores `bg-*` y capas; `topography` — `field`, `window`, `panorama`; `calendar.month`, `clock.dial`, `clock.sky`, `clock.readout`.
+- `color` (temas, paletas, `anchored-ramp`) y `typography` (parejas, `glitcher`, ajuste de texto). `i18n` solo tiene `es`.
+
+## 11 · Si vienes de v1
+
+| Antes | Ahora |
+|---|---|
+| `carteles.liso(...)` | `plain` o `swiss` + `theme:` |
+| `quote-post`, `quote-social` | `social-quote`, `inscription`, `bordered-quote` |
+| `announce-post` | `event` |
+| `pasaje("Salmo 23", version: …)[…]` | `passage` con `headline`, `tag`, `vs`, `ch` |
+| `formato: (1080, 1350)` | `artboard: "portrait"` |
+| `lamina(...)` + su contador | `frame(...)` + `pager:` |
+| `theme.define(...)`, `palette:` | `theme:` con roles `paper`/`ink`/`quiet`/`accent`/`guide` |
+| `capitular(...)` | `dropcap` |
+| `scripts/nueva-plantilla.py` | Sigue generando v1: no lo uses todavía |
+
+## 12 · Referencias (leer antes de trabajos grandes)
+
+- `docs/manual.typ` / `docs/manual.pdf`: manual de la v2, ejemplos evaluados al compilar.
+- `demo.typ` + `demo/muestras.json`: catálogo visual y muestras mínimas por preset y variante.
+- `src/lib.typ`: tabla autoritativa de presets y exports públicos.
+- `spec/vocabulario.md`: todos los elementos y su historial.
+- `README.md`: instalación como paquete local y fuentes.
+- `DEUDA.md`: lo que aún no está (`repeat`, recursos `initials`/`rubric`/`quote-mark`/`grain`/`medallion`, `showcase/articulo` y `showcase/mesa` sin portar, alias en español pendientes).
