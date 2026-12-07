@@ -3,9 +3,9 @@
 //
 //    frame(preset:, variant:, artboard:, theme:, accent:, brand:, ..options, body)
 //
-//  Presets, por nombre (entre paréntesis, el nombre en v1): 22, todos los de
+//  Presets, por nombre (entre paréntesis, el nombre en v1): 23, todos los de
 //  carteles menos lamina, `passage` (scripture) y 3 de WallTypst (`timepiece`, `anaglyph`, `tableau`; nombres
-//  provisionales, DEUDA.md).
+//  provisionales, DEUDA.md); `tableboard` (mesa) es la hoja sobre la mesa de madera.
 //    "plain" (el lienzo; su variante "post" es liso), "swiss" (suizo),
 //    "inscription" (epigrafe; 15 variantes de v1 y 5 de WallTypst), "bauhaus", "blueprint" (plano),
 //    "bands" (franjas), "proof" (demostracion), "mosaic" (mosaico), "tiles"
@@ -60,6 +60,8 @@
 #import "/src/presets/timepiece/timepiece.typ": timepiece, preset as _timepiece
 #import "/src/presets/anaglyph/anaglyph.typ": anaglyph, preset as _anaglyph
 #import "/src/presets/tableau/tableau.typ": tableau, preset as _tableau
+#import "/src/presets/tableboard/tableboard.typ": tableboard, preset as _tableboard
+#import "/src/resources/tabletop/scene.typ" as tabletop
 #import "/src/presets/passage/passage.typ": passage, vs, ch, preset as _passage
 
 #let _presets = (
@@ -89,6 +91,7 @@
   anaglyph: _anaglyph,
   tableau: _tableau,
   passage: _passage,
+  tableboard: _tableboard,
 )
 
 // El frame público: el genérico, con los nombres resueltos. `preset: auto` es plain.

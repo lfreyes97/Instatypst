@@ -768,6 +768,27 @@
   ]
  },
  {
+  "id": "tableboard",
+  "seccion": "Presets",
+  "titulo": "tableboard",
+  "desc": "Una hoja de papel fotografiada sobre una mesa de madera; la variante `fluid` deja fluir el texto por varias láminas.",
+  "modulo": false,
+  "muestras": [
+   {
+    "nombre": "tableboard",
+    "codigo": "#tableboard[\n  = Soli Deo gloria\n  Todo lo que hay, hay por gracia.\n]",
+    "w": 1080,
+    "h": 1350
+   },
+   {
+    "nombre": "tableboard · cover",
+    "codigo": "#tableboard(variant: \"cover\", headline: [Mi libro], subhead: [una hoja sobre la mesa], author: [Luis Reyes])[Portada de prueba.]",
+    "w": 1080,
+    "h": 1350
+   }
+  ]
+ },
+ {
   "id": "blockquotes",
   "seccion": "Módulos",
   "titulo": "blockquotes",

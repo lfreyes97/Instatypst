@@ -9,7 +9,7 @@
 //
 //    scaffold(body, artboard:, theme:, accent:, brand:, fonts:,
 //             default-theme:, default-fonts:, extra-roles:, known:,
-//             elements:, page-margin:, default-pager:, fn:, rules: ctx => contenido)
+//             elements:, page-margin:, flow:, page-background:, default-pager:, fn:, rules: ctx => contenido)
 //
 //  default-pager  (style: …) lo que el preset o la variante fija para el paginador cuando
 //                 `frame(pager:)` lo enciende; lo que el usuario da en `pager:` gana. No lo
@@ -97,6 +97,8 @@
   default-pager: (:),
   elements: (:),
   page-margin: 0pt,
+  flow: false,
+  page-background: none,
   fn: "preset",
   rules: ctx => ctx.body,
 ) = {
@@ -142,7 +144,7 @@
   )
   // si el paginador tomó `next`, no se dibuja otra vez en el cuerpo
   let taken = if pg != none and known != auto and "next" not in known { ("pager", "next") } else { ("pager",) }
-  canvas(artboard, tm, margin: page-margin, hide: taken, {
+  canvas(artboard, tm, margin: page-margin, hide: taken, flow: flow, background: if page-background != none { page-background(tm) }, {
     set text(fill: tm.ink)
     set text(font: fs.body) if "body" in fs
     rules(ctx)
