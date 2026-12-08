@@ -60,7 +60,7 @@ La única vía sin crash es pasar `letra:` explícito, que evita `_extraer` por 
 ### 4. El bug de luminancia ya arreglado en `theme.typ` sigue vivo en `palettes.typ`
 **[src/palettes.typ:61-67](../src/palettes.typ#L61-L67)**
 
-El commit `a7e344f` arregló `_chan()`/`luminance()`/`contrast()` en `theme.typ` (dividían por
+El commit `d4a7145` arregló `_chan()`/`luminance()`/`contrast()` en `theme.typ` (dividían por
 `100` en vez de por `100%`, aplastando el canal dos veces — blanco puro daba luminancia ~0.01 en
 vez de 1.0). `palettes.typ` tiene su **propia copia independiente** de `luminance()` que nunca se
 tocó y arrastra el mismo bug:

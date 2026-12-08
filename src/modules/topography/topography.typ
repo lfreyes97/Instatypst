@@ -18,7 +18,7 @@
 //
 //  Dibujo nativo (curve/polygon), no SVG: el SVG armado con str()
 //  escribe los negativos con «−» (U+2212) y el visor descarta esas
-//  curvas (ver 7c548a8).
+//  curvas (ver 99a0bab).
 //
 //  Familias (tipo):
 //    "topo"       curvas de nivel de un terreno con varias cumbres

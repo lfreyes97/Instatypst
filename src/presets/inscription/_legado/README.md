@@ -9,7 +9,7 @@ Piezas de v1 que hoy solo usan los 15 estilos de `inscription`
 - `_temas.typ` — los temas de lámina de v1 (roles `fondo`, `tinta`…); se retira
   cuando los estilos usen `modules/color`.
 
-Procedencia: `Instatypst-rework`, commit `09e5fff` —la misma referencia fija
+Procedencia: `Instatypst-rework`, commit `09e5fff` (aquí `3b3e03c`) —la misma referencia fija
 con la que se midió la paridad—, antes en `src/engine/carteles/`. En la mudanza del 26 nov
 2026 solo cambiaron las rutas de los imports.
 
