@@ -54,7 +54,7 @@ La unidad `u` es el lado corto dividido entre 1080. En la API, un **número** so
 | Cita o epígrafe | `inscription`, `bordered-quote`, `social-quote` |
 | Cita sobre imagen | `bands` |
 | Anuncio con fecha y llamada a la acción | `event`, `tip`, `obituary` |
-| Pasaje bíblico | `passage` (referencia en `headline`, versión en `tag`, `vs` y `ch`) |
+| Pasaje bíblico | `passage` (referencia en `headline`, versión en `tag`, `vs` y `ch`; `dir: rtl` para hebreo, con `lang: "he"`) |
 | Demostración o contraste de dos textos | `proof`, `contrast` |
 | Página de libro, plano, glosa | `folio`, `blueprint` |
 | Línea de tiempo | `timeline` |
@@ -126,6 +126,8 @@ Contraste: `contrast(a, b)`, `is-aa` (≥ 4.5:1), `is-aaa` (≥ 7:1), `readable-
 ```
 
 Parejas: `swiss`, `editorial-classic`, `editorial-expressive`, `modern-geometric`, `brutalist`, `warm-script`, `revival-vintage`, `versatile-sans`, `editorial-reading`, `scholarly`. Un nombre que no figure se toma como familia de Typst.
+
+**Cortes y características:** un estilo admite `style`, `numbers` (`oldstyle`), `figures` (`tabular`), `ligatures`, `caps` (`small`) y `features` (etiquetas OpenType). Typst no avisa si la fuente no tiene el peso, la cursiva o la característica: `typography.style-support(estilo, fonts)` y `typography.support(token, …)` lo dicen, con datos de `font-faces.typ` (`scripts/medir-fuentes.py`).
 
 **Griego y hebreo:** las parejas dan los roles `greek` y `hebrew` (si faltan, valen `body`); el scaffold fija la lista `body, greek, hebrew` y Typst usa, glifo a glifo, la primera fuente que lo tiene, así que el texto con griego o hebreo sale con la fuente correcta sin `gr()` ni `he()` (que siguen haciendo falta para `lang` y `dir: rtl`). Todas las parejas cubren griego politónico y hebreo con cantilación en el texto; el `display` solo en `scholarly` y `scholarly-sans`. En `languages`: `he-strip`, `gr-plain`, `gr-monotonic`, `gr-upper`, `gr-sigma`, `translit-gr` y `he-block`; el griego usa `lang: "el"`, que sí separa el politónico por sílabas. `scripts/auditar-fuentes.py --tabla --render` imprime el soporte medido.
 

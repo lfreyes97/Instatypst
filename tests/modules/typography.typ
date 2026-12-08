@@ -85,3 +85,31 @@
 #import "/src/lib.typ": typography as _pub
 #assert(_pub.family("inter") == family("inter"), message: "typography.family: el módulo público lo exporta")
 #assert(_pub.resolve-font("inter", (:)) == resolve-font("inter", (:)), message: "typography.resolve-font: el módulo público lo exporta")
+
+// ── cortes y características (font-faces.typ, medido por scripts/medir-fuentes.py) ──
+#import "/src/modules/typography/font-support.typ": faces, token-of, has-style, has-weight, has-feature, nearest-weight, support, weight-value
+#import "/src/modules/typography/typography.typ": style-support, check-style
+
+// todo token del registro está medido, con al menos un estilo y un peso o rango
+#for k in tokens.keys() {
+  let f = faces(k)
+  assert("normal" in f.styles or "italic" in f.styles, message: k + ": sin estilos medidos")
+  assert(f.features == none or type(f.features) == array, message: k + ": features mal formadas")
+}
+#assert(token-of("Inter") == "inter" and token-of("no existe") == none, message: "token-of")
+#assert(weight-value("bold") == 700 and weight-value(450) == 450, message: "weight-value")
+// estática: pesos exactos; variable: dentro del rango
+#assert(has-weight("cardo", 700) and not has-weight("cardo", 500), message: "Cardo es estática: 400 y 700")
+#assert(has-weight("inter", 350) and not has-weight("inter", 950), message: "Inter es variable 100-900")
+#assert(has-style("inter", "italic") and not has-style("bebas-neue", "italic"), message: "Bebas Neue no tiene cursiva")
+#assert(nearest-weight("cardo", 500) in (400, 700) and nearest-weight("abel", 700) == 400, message: "nearest-weight")
+#assert(has-feature("cardo", "smcp") == true and has-feature("abel", "onum") == false, message: "has-feature")
+#assert(support("inter", weight: "bold", features: ("tnum",)).len() == 0, message: "support: Inter trae bold y tnum")
+#assert(support("abel", weight: "bold").len() == 1 and support("bebas-neue", style: "italic").len() == 1, message: "support: lo que falta se dice")
+#assert(support("abel", features: ("onum",)).first().contains("onum"), message: "support: característica ausente")
+// un estilo del camino Typst con las claves nuevas
+#assert(check-style((numbers: "oldstyle", figures: "tabular", caps: "small", ligatures: false, style: "italic", features: ("ss01",)), "s").numbers == "oldstyle", message: "check-style: claves de composición")
+#assert(style-support((font: "body", weight: "bold"), (body: "Abel")).len() == 1, message: "style-support: Abel no tiene bold")
+#assert(style-support((font: "body", numbers: "oldstyle"), (body: "Cardo")).len() == 0, message: "style-support: Cardo trae onum")
+#assert(style-support((font: "body"), (body: "Una familia suelta")).len() == 0, message: "style-support: familia fuera del registro no se juzga")
+#assert(type(typeset((font: "body", numbers: "oldstyle", figures: "tabular", caps: "small", style: "italic", features: ("ss01",)), [Año 1984], (unit: 1pt, colors: (ink: black, quiet: gray), fonts: (body: "Cardo")))) == content, message: "typeset con claves de composición")

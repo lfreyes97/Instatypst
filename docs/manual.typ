@@ -424,7 +424,7 @@ Cada ficha registra los elementos que lee el preset, sus opciones además de las
   ("hinge", "Frase con notas, pivote y lista alrededor de un eje.", "quote, list, pivot, author, work, brand", "angles, positions", "twitter = (1600, 900)"),
   ("stairs", "Líneas escalonadas, cada una con su peso y tamaño.", "main, conclusion, coda, author, work, brand, y list (los peldaños)", "step, margin, summit", "story"),
   ("social-quote", "Cita de red social con autor y usuario.", "main, author, handle, date, tag, brand (la cita es el quote)", "variant (\"classic\"), style, initials, photo, quote-mark, note-left, note-right, area, anchor, verified, metrics, reply", "portrait"),
-  ("passage", "Un pasaje bíblico con filete, capitular y versículos (vs, ch).", "headline (la referencia), tag (la versión), verse, brand", "margin (88pt), size, drop (2)", "portrait"),
+  ("passage", "Un pasaje bíblico con filete, capitular y versículos (vs, ch).", "headline (la referencia), tag (la versión), verse, brand", "margin (88pt), size, drop (2; ninguna con `dir: rtl`), dir (ltr | rtl, para hebreo), lang", "portrait"),
   ("timepiece", "Calendarios y relojes.", "calendar, clock, verse, work, brand", "variant (\"month\"), margin (120)", "(1920, 1080) (sin nombre)"),
   ("anaglyph", "Texto en capas de tinta; la semilla controla el desplazamiento.", "main, epigraph, verse, author, work, glyph, tag, subhead, brand", "variant (\"triple\"), seed (1)", "(1920, 1080) (sin nombre)"),
   ("tableau", "Composición libre en la que el elemento visual ocupa el lugar principal y el texto se adapta a él.", "tag, main, subhead, verse, work, brand", "variant (\"eclipse\"), seed (1)", "(1920, 1080) (sin nombre)"),
@@ -723,7 +723,7 @@ fracciones. Siete alias dan nombre a los grupos habituales.
   ).map(((k, uso)) => (n(k), str(escala.at(k)), str(calc.round(16 * calc.pow(1.25, escala.at(k)), digits: 0)), uso)).flatten())
 
 Un *estilo* es un diccionario con `font` (rol o clave), `step` (o `size`), `weight`, `tracking`, `fill` y, en los
-presets, `leading` y `case`. `tracking` admite longitudes o los nombres #typography.tracking-names.keys().map(n).join[, ]. Los presets definen diez roles de texto con valores por defecto, que cada uno puede
+presets, `leading` y `case`. Además, para la composición: `style` (`normal`, `italic`, `oblique`), `numbers` (`lining`, `oldstyle`), `figures` (`tabular`, `proportional`), `ligatures` (`true`/`false`), `caps` (`small`, `all-small`: versalitas) y `features` (etiquetas OpenType: `("ss01",)` o `(ss01: 2)`). Son opcionales: sin ellas el texto sale como antes. `tracking` admite longitudes o los nombres #typography.tracking-names.keys().map(n).join[, ]. Los presets definen diez roles de texto con valores por defecto, que cada uno puede
 sobrescribir:
 
 #tabla(cols: (2.4cm, 2.4cm, 1.6cm, 1fr), [*Rol*], [*Fuente*], [*Paso*], [*Resto*],
@@ -744,6 +744,27 @@ las fuentes ya resueltas. Se usa dentro del preset propio (cap. @cap-preset), pe
   typography.typeset(e, [Soli Deo gloria], ctx)
   linebreak()
 }")
+
+=== Cortes y características OpenType
+
+Typst no avisa si pides un peso, una cursiva o una característica que la fuente no tiene: usa el peso más cercano, la
+romana o ignora la característica, sin decir nada. `scripts/medir-fuentes.py` mide lo que Typst ve en `Fonts/` (estilos y
+pesos, o el rango del eje `wght`) y las características de compostura que trae cada archivo (`onum`, `smcp`, `tnum`,
+`ss01`…), y lo guarda en `font-faces.typ`. `typography` lo expone:
+
+#tabla(cols: (4.2cm, 1fr), [*Función*], [*Qué da*],
+  [#n("faces(k)")], [Los cortes y características del token `k`.],
+  [#n("has-style(k, \"italic\")"), #n("has-weight(k, 700, style:)")], [Si existe ese estilo o peso (en una estática, exacto; en una variable, dentro del rango).],
+  [#n("has-feature(k, \"onum\")")], [Si la trae; `none` si no se midió (la que va dentro de Typst).],
+  [#n("nearest-weight(k, w)")], [El peso que Typst usará de verdad.],
+  [#n("support(k, weight:, style:, features:)")], [Los problemas de un pedido, como lista de textos; vacía = todo existe.],
+  [#n("style-support(estilo, fonts)")], [Lo mismo para un estilo con las fuentes ya resueltas; solo juzga familias del registro.],
+)
+
+#ejemplo-bloque("#let ctx = (unit: 1pt, colors: themes.swiss, fonts: (body: \"Cardo\"))
+#let e = (font: \"body\", step: \"reading\", numbers: \"oldstyle\", caps: \"small\", features: (\"ss01\",))
+#typography.typeset(e, [Año 1984], ctx)
+#typography.style-support(e, ctx.fonts)")
 
 === Ajuste de texto: `glitcher`
 

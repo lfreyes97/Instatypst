@@ -59,11 +59,11 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 - `fluid` cuenta como varias páginas para el paginador de `frame`; no se ha comprobado `pager:` con él.
 
 ## Tipografía
-- Licencias: carpetas de `Fonts/` sin archivo de licencia (`scripts/auditar-fuentes.py` las lista). `Fonts/Orments/Orments.otf` (usada por `fleurones`) no trae ningún aviso de autoría ni de licencia dentro del archivo: averiguar de dónde viene. Los 12 archivos de Liga SFMono Nerd Font (derivados de SF Mono de Apple, no libres) se quitaron del árbol, pero siguen en el historial de git; purgarlo exige reescribir la historia y no se ha hecho.
+- Licencias: carpetas de `Fonts/` sin archivo de licencia (`scripts/auditar-fuentes.py` las lista). `Fonts/Orments/Orments.otf` (usada por `fleurones`) no trae ningún aviso de autoría ni de licencia dentro del archivo: averiguar de dónde viene. Los 12 archivos de Liga SFMono Nerd Font (derivados de SF Mono de Apple, no libres) se quitaron del árbol, y también se purgaron del historial (se reescribió y se publicó a la fuerza el 7 dic 2026); GitHub puede conservar los commits viejos por su hash hasta que su soporte los limpie.
 - Transliteración del hebreo al latín (SBL): no está; el griego sí (`translit-gr`). La convención de la iota suscrita y los casos raros (ρρ interno, diéresis) no se probaron contra el SBL Handbook.
-- `he-block` no tiene versión en `passage`: un pasaje hebreo con números de versículo en bloque aún se compone a mano.
 - `auditar-fuentes.py --render` no ha cazado todavía ninguna fuente que falle (todas dan la misma imagen con griego precompuesto y combinante): no se probó contra una fuente con las marcas mal colocadas.
 - El `display` de las parejas, salvo `scholarly` y `scholarly-sans`, no cubre griego ni hebreo (lo fija cada estilo y no usa la lista).
-- Sin API de características OpenType (números de estilo antiguo, versalitas, ligaduras, tabulares) por rol.
-- Los tokens no declaran estilos ni pesos disponibles (cursiva, SemiBold…); `Fonts/Libertinus_Serif/` (2,9 MB) es casi redundante con la embebida en Typst (solo añade SemiBold).
+- Las características OpenType y los cortes se miden y se piden por estilo (`numbers`, `figures`, `caps`, `features`, `style`; `style-support` avisa de lo que falta), pero no hay valores por defecto por rol de una pareja: una pareja no puede decir «el body lleva números de estilo antiguo». Falta decidir dónde vive (la pareja da claves de token; añadir un diccionario aparte rompe `resolve-fonts`). Los presets del paquete tampoco piden características todavía.
+- `Fonts/Libertinus_Serif/` (2,9 MB) es casi redundante con la embebida en Typst (solo añade SemiBold); decisión pendiente. Sus características se midieron de la copia de `Fonts/`, no de la embebida.
+- `font-faces.typ` se regenera con `scripts/medir-fuentes.py` al cambiar `Fonts/` o `font-tokens.typ`; `auditar-fuentes.py` avisa si queda desfasado. Con un eje `slnt` (Google Sans Flex) Typst no lo cuenta como cursiva: el token solo declara `normal`.
 - El código de lengua (`lang`) lo fija el usuario; los presets aún fijan `lang: "es"` cada uno por su cuenta.

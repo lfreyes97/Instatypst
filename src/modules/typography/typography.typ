@@ -65,7 +65,8 @@
 )
 
 /// Claves de un estilo. Las cinco primeras son las que puede emitir un writer.
-#let style-keys = ("step", "weight", "tracking", "font", "fill", "size", "leading", "case")
+#let style-keys = ("step", "weight", "tracking", "font", "fill", "size", "leading", "case",
+  "style", "numbers", "figures", "ligatures", "caps", "features")
 
 /// Tamaño (unidades de referencia) del paso `n` o de un alias.
 #let step-size(n, fn: "swiss") = {
@@ -98,6 +99,18 @@
   }
   if "font" in s { expect(s.font, str, where + ".font", fn: fn) }
   if "case" in s { expect-one-of(s.case, (none, "upper", "lower"), where + ".case", fn: fn) }
+  // composición: cursiva y características OpenType (Typst las ignora si la fuente no las trae; `style-support` lo dice)
+  if "style" in s { expect-one-of(s.style, ("normal", "italic", "oblique"), where + ".style", fn: fn) }
+  if "numbers" in s { expect-one-of(s.numbers, ("lining", "oldstyle"), where + ".numbers", fn: fn) }
+  if "figures" in s { expect-one-of(s.figures, ("tabular", "proportional"), where + ".figures", fn: fn) }
+  if "ligatures" in s { expect(s.ligatures, bool, where + ".ligatures", fn: fn) }
+  if "caps" in s { expect-one-of(s.caps, ("small", "all-small"), where + ".caps", fn: fn) }
+  if "features" in s {
+    expect(s.features, (array, dictionary), where + ".features", fn: fn)
+    for t in (if type(s.features) == dictionary { s.features.keys() } else { s.features }) {
+      assert(type(t) == str and t.len() == 4, message: fn + ": `" + where + ".features` lleva etiquetas OpenType de 4 letras (\"onum\", \"ss01\"), no " + repr(t))
+    }
+  }
   s
 }
 
@@ -122,6 +135,7 @@
   let tr = s.at("tracking", default: 0em)
   let tr = if type(tr) == str { tracking-names.at(tr) } else { tr }
   let b = if s.at("case", default: none) == "upper" { upper(body) } else if s.at("case", default: none) == "lower" { lower(body) } else { body }
+  let b = if s.at("caps", default: none) == "small" { smallcaps(b) } else if s.at("caps", default: none) == "all-small" { smallcaps(all: true, b) } else { b }
   let args = (
     font: resolve-font(s.at("font", default: "body"), ctx.fonts, fn: fn),
     size: sz * ctx.unit,
@@ -129,10 +143,36 @@
     tracking: tr,
     fill: resolve-fill(s.at("fill", default: "ink"), ctx.colors, fn: fn),
   )
+  // solo se pasa lo que el estilo pide: sin claves, el texto sale como antes
+  if "style" in s { args.insert("style", s.style) }
+  if "numbers" in s { args.insert("number-type", if s.numbers == "oldstyle" { "old-style" } else { "lining" }) }
+  if "figures" in s { args.insert("number-width", s.figures) }
+  if "ligatures" in s { args.insert("ligatures", s.ligatures) }
+  if "features" in s { args.insert("features", s.features) }
   if "leading" in s {
     set par(leading: s.leading)
     std.text(..args, b)
   } else { std.text(..args, b) }
+}
+
+// Cursiva, pesos y características OpenType que una fuente tiene de verdad (font-support.typ, datos de font-faces.typ).
+#import "font-support.typ": faces, token-of, weight-value, has-style, has-weight, has-feature, nearest-weight, support
+
+/// Los problemas de un estilo con las fuentes ya resueltas (`ctx.fonts`): pesos o cursivas que la fuente no tiene y
+/// características que no trae. Lista vacía = el estilo se dibuja como se pide. Solo juzga familias del registro.
+#let style-support(s, fonts, fn: "typography") = {
+  let f = resolve-font(s.at("font", default: "body"), fonts, fn: fn)
+  let key = token-of(f)
+  if key == none { return () }
+  let feats = s.at("features", default: ())
+  let feats = if type(feats) == dictionary { feats.keys() } else { feats }
+  if s.at("numbers", default: none) == "oldstyle" { feats.push("onum") }
+  if s.at("numbers", default: none) == "lining" { feats.push("lnum") }
+  if s.at("figures", default: none) == "tabular" { feats.push("tnum") }
+  if s.at("figures", default: none) == "proportional" { feats.push("pnum") }
+  if s.at("caps", default: none) == "small" { feats.push("smcp") }
+  if s.at("caps", default: none) == "all-small" { feats += ("smcp", "c2sc") }
+  support(key, weight: s.at("weight", default: auto), style: s.at("style", default: "normal"), features: feats)
 }
 
 // El motor de pasadas de tinta y ajuste de texto, expuesto con el módulo.

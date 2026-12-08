@@ -12,6 +12,7 @@ Comprueba:
   AVISO  una fuente cubre una escritura completa y el token no la declara
   ERROR  un rol `greek` o `hebrew` de una pareja que apunta a una fuente que no declara o no cubre esa escritura
   AVISO  una carpeta de Fonts/ sin archivo de licencia
+  AVISO  un token sin medir en font-faces.typ, o con un eje wght declarado que no es el que Typst ve
   AVISO  (--render) una fuente que dibuja distinto dos textos Unicode equivalentes: el griego precompuesto y el
          descompuesto, el hebreo con las marcas en otro orden, y las formas de presentación (U+FB2A…) frente a
          letra + punto. Cobertura de glifos no garantiza que las marcas combinantes se coloquen bien.
@@ -53,7 +54,8 @@ def registro():
     """tokens y parejas, leídos de Typst (sin analizar el .typ a mano)."""
     fuente = ('#import "/src/modules/typography/font-tokens.typ": tokens\n'
               '#import "/src/modules/typography/font-pairings.typ": library\n'
-              '#metadata((tokens: tokens, pairings: library)) <q>\n')
+              '#import "/src/modules/typography/font-faces.typ": faces\n'
+              '#metadata((tokens: tokens, pairings: library, faces: faces)) <q>\n')
     with tempfile.NamedTemporaryFile("w", suffix=".typ", dir=RAIZ, prefix=".auditoria-", delete=False) as f:
         f.write(fuente)
         ruta = f.name
@@ -160,10 +162,26 @@ def main():
 
     reg = registro()
     tokens, parejas = reg["tokens"], reg["pairings"]
+    cortes = reg["faces"]
     visibles = {l.strip() for l in run("typst", "fonts", "--font-path", a.fonts).stdout.splitlines()}
     cob = cobertura(a.fonts)
     errores, avisos = [], []
     niveles = {}
+
+    # font-faces.typ (scripts/medir-fuentes.py) al día con el registro, y los ejes declarados contra lo medido
+    for clave, t in tokens.items():
+        if clave not in cortes:
+            avisos.append(f"{clave}: sin medir en font-faces.typ (correr scripts/medir-fuentes.py)")
+            continue
+        rango = (cortes[clave]["styles"].get("normal") or {}).get("range")
+        declarado = t.get("axes", {}).get("wght")
+        if declarado and rango and tuple(declarado) != tuple(rango):
+            avisos.append(f"{clave}: el token declara wght {tuple(declarado)} y Typst ve {tuple(rango)}")
+        elif declarado and not rango:
+            avisos.append(f"{clave}: el token declara un eje wght y Typst no ve ninguno en la fuente")
+    for clave in cortes:
+        if clave not in tokens:
+            avisos.append(f"{clave}: está en font-faces.typ y ya no en font-tokens.typ (regenerar)")
 
     for clave, t in tokens.items():
         fam = t["family"]
