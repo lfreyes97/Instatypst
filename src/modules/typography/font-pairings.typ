@@ -12,16 +12,21 @@
 // ─────────────────────────────────────────────────────────────
 
 #let library = (
-  "swiss": (display: "bebas-neue", body: "hanken-grotesk", mono: "dm-mono", annotation: "inter"),
-  "editorial-classic": (display: "cormorant", body: "eb-garamond", mono: "dm-mono"),
-  "editorial-expressive": (display: "fraunces", body: "bricolage-grotesque", mono: "adwaitamono-nerd"),
-  "modern-geometric": (display: "outfit", body: "inter", mono: "googlesanscode-nf"),
-  "brutalist": (display: "bebas-neue", body: "hanken-grotesk", mono: "adwaitamono-nerd"),
-  "warm-script": (display: "dm-serif-display", body: "libre-baskerville", hand: "caveat"),
-  "revival-vintage": (display: "im-fell-english", body: "cormorant-garamond", mono: "adwaitamono-nerd"),
-  "versatile-sans": (display: "syne", body: "urbanist", mono: "dm-mono"),
-  "editorial-reading": (display: "bodoni-moda", body: "literata", mono: "googlesanscode-nf"),
-  // Para texto con griego politónico y hebreo con cantilación: display, body y annotation cubren el griego; Gentium no
+  "swiss": (display: "bebas-neue", body: "hanken-grotesk", mono: "dm-mono", annotation: "inter", greek: "inter", hebrew: "noto-sans-hebrew"),
+  "editorial-classic": (display: "cormorant", body: "eb-garamond", mono: "dm-mono", hebrew: "noto-serif-hebrew"),
+  "editorial-expressive": (display: "fraunces", body: "bricolage-grotesque", mono: "adwaitamono-nerd", greek: "inter", hebrew: "noto-sans-hebrew"),
+  "modern-geometric": (display: "outfit", body: "inter", mono: "googlesanscode-nf", hebrew: "noto-sans-hebrew"),
+  "brutalist": (display: "bebas-neue", body: "hanken-grotesk", mono: "adwaitamono-nerd", greek: "inter", hebrew: "noto-sans-hebrew"),
+  "warm-script": (display: "dm-serif-display", body: "libre-baskerville", hand: "caveat", greek: "noto-serif", hebrew: "noto-serif-hebrew"),
+  "revival-vintage": (display: "im-fell-english", body: "cormorant-garamond", mono: "adwaitamono-nerd", greek: "cardo", hebrew: "cardo"),
+  "versatile-sans": (display: "syne", body: "urbanist", mono: "dm-mono", greek: "inter", hebrew: "noto-sans-hebrew"),
+  "editorial-reading": (display: "bodoni-moda", body: "literata", mono: "googlesanscode-nf", hebrew: "noto-serif-hebrew"),
+  // Los roles `greek` y `hebrew` de las demás parejas dan, al texto que lleva esas escrituras dentro de un cuerpo en otra,
+// una fuente con la misma intención (sans con sans, serif con serif); el `display` no los usa (lo fija cada estilo).
+// Para texto con griego politónico y hebreo con cantilación: display, body y annotation cubren el griego; Gentium no
   // tiene hebreo y lo pone `hebrew` (Noto Serif Hebrew).
+  // La versión sans: Arimo cubre las tres escrituras (griego politónico y hebreo con cantilación) y Noto Sans Hebrew
+  // dibuja el hebreo.
+  "scholarly-sans": (display: "arimo", body: "arimo", mono: "adwaitamono-nerd", annotation: "inter", greek: "arimo", hebrew: "noto-sans-hebrew"),
   "scholarly": (display: "noto-serif-display", body: "gentium-book-plus", mono: "adwaitamono-nerd", annotation: "inter", hebrew: "noto-serif-hebrew"),
 )

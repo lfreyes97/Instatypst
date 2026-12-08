@@ -3,6 +3,7 @@
 
     python3 scripts/auditar-fuentes.py            # problemas; sale con 1 si hay errores
     python3 scripts/auditar-fuentes.py --tabla    # además, las tablas de soporte de griego y hebreo (fuentes y parejas)
+    python3 scripts/auditar-fuentes.py --render   # además, compara el DIBUJO de textos equivalentes por fuente
     python3 scripts/auditar-fuentes.py --fonts RUTA   # otra carpeta de fuentes (por defecto Fonts/)
 
 Comprueba:
@@ -11,6 +12,9 @@ Comprueba:
   AVISO  una fuente cubre una escritura completa y el token no la declara
   ERROR  un rol `greek` o `hebrew` de una pareja que apunta a una fuente que no declara o no cubre esa escritura
   AVISO  una carpeta de Fonts/ sin archivo de licencia
+  AVISO  (--render) una fuente que dibuja distinto dos textos Unicode equivalentes: el griego precompuesto y el
+         descompuesto, el hebreo con las marcas en otro orden, y las formas de presentación (U+FB2A…) frente a
+         letra + punto. Cobertura de glifos no garantiza que las marcas combinantes se coloquen bien.
 
 Cobertura: monotónico = 47 letras y tonos griegos; politónico = bloque U+1F00-1FFF; hebreo = 27 letras,
 20 puntos (niqqud, dagesh, shin/sin, rafe) y 31 taamim. Mide glifos, no el dibujo ni el posicionamiento
@@ -22,7 +26,9 @@ import json
 import os
 import subprocess
 import sys
+import shutil
 import tempfile
+import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -84,6 +90,52 @@ def cobertura(carpeta):
     return out
 
 
+# Pares de textos Unicode equivalentes: una fuente que los dibuja distinto falla con alguna de las dos formas.
+GRIEGO = "ὑποτάσσω Χριστῷ Ἰησοῦ ἀγάπη ᾄδω ἅγιος ῥῆμα ΐ"
+PARES = {
+    "griego": [("precompuesto", unicodedata.normalize("NFC", GRIEGO)), ("combinante", unicodedata.normalize("NFD", GRIEGO))],
+    "hebreo-dagesh-shin": [("dagesh, punto, vocal", "\u05E9\u05BC\u05C1\u05B8"), ("punto, dagesh, vocal", "\u05E9\u05C1\u05BC\u05B8")],
+    "hebreo-vocal-taam": [("vocal, taam", "\u05D1\u05B0\u0596 \u05D1\u05B8\u0591"), ("taam, vocal", "\u05D1\u0596\u05B0 \u05D1\u0591\u05B8")],
+    "hebreo-presentacion": [("forma de presentación", "\uFB2A\uFB2B\uFB49"), ("letra + punto", "\u05E9\u05C1\u05E9\u05C2\u05E9\u05BC")],
+}
+
+
+def diferencia(a, b):
+    """Cuánto difieren dos imágenes: RMSE normalizado (0 = idénticas, 1 = opuestas), con ImageMagick."""
+    r = run("compare", "-metric", "RMSE", str(a), str(b), "null:")
+    m = r.stderr.strip().split("(")
+    try:
+        return float(m[1].rstrip(")"))
+    except (IndexError, ValueError):
+        return None
+
+
+def render_pares(familia, escrituras, fonts):
+    """{prueba: diferencia RMSE entre las dos formas} para una familia."""
+    pruebas = [k for k in PARES if k == "griego" and "greek" in escrituras or k.startswith("hebreo") and "hebrew" in escrituras]
+    tmp = Path(tempfile.mkdtemp(dir=RAIZ, prefix=".auditoria-render-"))
+    out = {}
+    try:
+        for k in pruebas:
+            (a_n, a), (b_n, b) = PARES[k]
+            esc = lambda t: "".join(c if ord(c) < 0x80 else f"\\u{{{ord(c):x}}}" for c in t)
+            lang = "el" if k == "griego" else "he"
+            direc = ", dir: rtl" if k != "griego" else ""
+            fuente = (f'#set page(width: 1500pt, height: auto, margin: 12pt)\n'
+                      f'#set text(font: "{familia}", size: 40pt, lang: "{lang}"{direc})\n'
+                      f'#"{esc(a)}"\n#pagebreak()\n#"{esc(b)}"\n')
+            f = tmp / f"{k}.typ"
+            f.write_text(fuente, encoding="utf-8")
+            r = run("typst", "compile", "--root", str(RAIZ), "--font-path", fonts, str(f), str(tmp / f"{k}-{{p}}.png"), "--ppi", "72")
+            if r.returncode != 0:
+                out[k] = None
+                continue
+            out[k] = diferencia(tmp / f"{k}-1.png", tmp / f"{k}-2.png")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return out
+
+
 def nivel(g):
     """(griego, hebreo): 'poli' | 'mono' | 'no' ; 'cantilación' | 'niqqud' | 'letras' | 'no'."""
     griego = "poli" if len(g & GRIEGO_POLI) >= 0.9 * len(GRIEGO_POLI) and len(g & GRIEGO_MONO) >= 0.95 * len(GRIEGO_MONO) \
@@ -102,6 +154,7 @@ def nivel(g):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tabla", action="store_true", help="imprime la tabla de soporte de griego y hebreo")
+    ap.add_argument("--render", action="store_true", help="compara el dibujo de textos Unicode equivalentes")
     ap.add_argument("--fonts", default=str(RAIZ / "Fonts"), help="carpeta de fuentes")
     a = ap.parse_args()
 
@@ -150,6 +203,26 @@ def main():
             elif clave in niveles and niveles[clave][0 if rol == "greek" else 1] in ("no", "letras"):
                 errores.append(f"pareja {nombre}: el rol {rol} apunta a {clave}, que no lo cubre")
 
+    if a.render:
+        print("Dibujo de textos equivalentes (diferencia entre las dos formas):")
+        print("| Token | griego | hebreo: dagesh/punto | hebreo: vocal/taam | hebreo: presentación |\n|---|---|---|---|---|")
+        # RMSE normalizado: < 0,002 igual; < 0,05 leve (la colocación de una marca; se ve igual de bien); más, algo falla
+        def marca(v):
+            return "error" if v is None else "igual" if v < 0.002 else f"leve ({v:.3f})" if v < 0.05 else f"DISTINTO ({v:.3f})"
+        for clave, t in tokens.items():
+            esc = set(t.get("scripts", ["latin"])) & {"greek", "hebrew"}
+            if not esc or t["family"] not in visibles:
+                continue
+            r = render_pares(t["family"], esc, a.fonts)
+            celdas = [marca(r[k]) if k in r else "—" for k in ("griego", "hebreo-dagesh-shin", "hebreo-vocal-taam", "hebreo-presentacion")]
+            print(f"| `{clave}` | " + " | ".join(celdas) + " |")
+            for k, v in r.items():
+                if v is not None and v >= 0.05:
+                    avisos.append(f"{clave}: dibuja distinto dos formas equivalentes ({k}, diferencia {v:.3f})")
+                elif v is None:
+                    avisos.append(f"{clave}: no pude compilar la prueba de dibujo ({k})")
+        print()
+
     if a.tabla:
         print("| Token | Familia | Griego | Hebreo |\n|---|---|---|---|")
         gr_t = {"poli": "politónico", "mono": "monotónico", "no": "—"}
@@ -168,7 +241,8 @@ def main():
             d = niveles.get(p.get("display"))
             dcel = " / ".join(marca[x] for x in d) if d else "sin medir"
             texto = [p[r] for r in ("body", "greek", "hebrew") if r in p]
-            if any(c not in niveles for c in texto):
+            texto = [c for c in texto if c in niveles]
+            if not texto:
                 tcel = "sin medir"
             else:
                 tcel = f"{marca[mejor(texto, 0)]} / {marca[mejor(texto, 1)]}"
