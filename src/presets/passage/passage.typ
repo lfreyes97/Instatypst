@@ -15,7 +15,10 @@
 //
 //    margin  el margen del lienzo
 //    size    el cuerpo del texto (auto = el mayor que cabe, hasta 44 pt)
-//    drop    líneas de la capitular (v1 `capitular-alto`, 2); none la quita
+//    drop    líneas de la capitular (v1 `capitular-alto`, 2); none la quita. auto = 2, y ninguna con `dir: rtl`
+//    dir     ltr (por defecto) | rtl: un pasaje en hebreo va de derecha a izquierda (filete a la derecha, número del
+//            versículo por la derecha); no lo infiere del texto
+//    lang    auto | un código ("he", "el"…): el idioma del texto, para guionado y formas; es del usuario
 //
 //  Escala: pt absolutos, como en v1 (no usa `k`).
 //  Fuentes: Public Sans (referencia y texto), EB Garamond para el versículo, por
@@ -61,7 +64,8 @@
 
 #let _known = ("headline", "tag", "verse", "brand")
 
-#let _rules(ctx, margin, size, drop) = {
+#let _rules(ctx, margin, size, drop, dir, lang) = {
+  let rtl = dir == rtl
   let part(k) = ctx.parts.at(k, default: none)
   let body-of(k) = { let p = part(k); if p == none { none } else { p.body } }
   let (width, height, tm) = (ctx.width, ctx.height, ctx.tm)
@@ -103,10 +107,17 @@
     place(dx: margin, dy: margin, block(
       width: useful,
       fill: tm.paper,
-      stroke: (left: 3pt + tm.accent),
+      stroke: if rtl { (right: 3pt + tm.accent) } else { (left: 3pt + tm.accent) },
       inset: (x: 24pt, y: 56pt),
       radius: 4pt,
-      { head; make(s) },
+      {
+        // hebreo (u otra escritura de derecha a izquierda): el pasaje entero va en esa dirección, así que
+        // `start` es la derecha, el filete va a la derecha y el número del versículo abre cada línea por ahí
+        set text(dir: dir)
+        if lang != auto { set text(lang: lang) }
+        head
+        make(s)
+      },
     ))
     if brand != none { place(dx: margin, dy: height - margin - h-brand, brand) }
   }
@@ -121,7 +132,9 @@
   fonts: auto,
   margin: 88pt,
   size: auto,
-  drop: 2,
+  drop: auto,
+  dir: ltr,
+  lang: auto,
   ..elements,
 ) = scaffold(
   body,
@@ -135,7 +148,7 @@
   known: _known,
   fn: "passage",
   elements: elements,
-  rules: ctx => _rules(ctx, margin, size, drop),
+  rules: ctx => _rules(ctx, margin, size, if drop == auto { if dir == rtl { none } else { 2 } } else { drop }, dir, lang),
 )
 
 #let preset = (name: "passage", make: make, variants: ())

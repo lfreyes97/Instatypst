@@ -15,3 +15,10 @@
 #passage(headline: [Salmo 1], theme: "night", drop: none, artboard: "square")[#salmo]
 // 3 — el elemento verse y un capítulo grande
 #passage[#headline[Génesis]#verse[#ch[1] En el principio creó Dios los cielos y la tierra. #vs[2] Y la tierra estaba desordenada y vacía.]]
+// 4 — hebreo: `dir: rtl` (filete y número de versículo por la derecha, sin capitular), con `lang` del usuario
+#passage(headline: [בְּרֵאשִׁית א], tag: [WLC], dir: rtl, lang: "he")[
+  #vs[1] בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃ #vs[2] וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ
+]
+// 5 — `drop: auto` es la capitular de siempre en ltr; en rtl no hay capitular, pero se puede pedir
+#passage(headline: [Salmo 1], drop: auto)[#salmo]
+#passage(headline: [בְּרֵאשִׁית א], dir: rtl, drop: 2)[בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים]
