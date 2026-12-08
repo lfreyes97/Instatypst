@@ -15,17 +15,22 @@
 //   typst compile --root . --font-path Fonts ornamentos/ornamentos.typ ornamentos/ornamentos.pdf
 // ─────────────────────────────────────────────────────────────
 
-#import "../src/lib.typ": *
+#import "/src/modules/color/color-tokens.typ": tokens as color-tokens
+
+// La tipografía y los colores de este catálogo (eran los del tema base de la v1, que ya no existe).
+#let fuente-cuerpo = ("Inter", "DM Sans", "Public Sans", "Liberation Sans")
+#let fuente-titulo = ("Poppins", "Urbanist", "Outfit")
+#let tinta = color-tokens.at("grafito")
+#let prim = color-tokens.at("índigo")
+#let acso = color-tokens.at("ámbar")
 
 #set page(paper: "a4", margin: 1.3cm, fill: rgb("#fafafa"))
-#set text(font: theme.base.fonts.body, size: 9pt, fill: theme.base.colors.dark, lang: "es")
+#set text(font: fuente-cuerpo, size: 9pt, fill: tinta, lang: "es")
 #set par(justify: false, leading: 0.9em)
 #set heading(numbering: none)
 
 #let datos = json("ornamentos.json")
 
-#let prim = theme.base.colors.primary
-#let acso = theme.base.colors.accent
 
 // ── Presentación de categorías ──
 #let cat-color = (
@@ -73,7 +78,7 @@
   "Inter", "Literata", "Noto_Serif", "Zen_Old_Mincho",
   "IM_Fell_English", "IM_Fell_English_SC", "IM_Fell_Double_Pica",
   "IM_Fell_Double_Pica_SC", "IM_Fell_Great_Primer", "IM_Fell_Great_Primer_SC",
-  "IM_Fell_French_Canon_SC", "IM_Fell_DW_Pica_SC", "LigaSF",
+  "IM_Fell_French_Canon_SC", "IM_Fell_DW_Pica_SC", "Orments",
   "GoogleSansCode_Nerd_Font", "ZedMono_Nerd_Font",
   "AdwaitaMono_Nerd_Font", "Iosevka_Nerd_Font",
 )
@@ -209,7 +214,7 @@
   let encabezado = grid(
     columns: (auto, 1fr, auto), align: (start, end, start), column-gutter: 8pt,
     box(fill: prim.transparentize(85%), radius: 4pt, inset: (x: 6pt, y: 3pt))[
-      #text(font: theme.base.fonts.display, size: 9pt, weight: 800, fill: prim, upper(f.carpeta))
+      #text(font: fuente-titulo, size: 9pt, weight: 800, fill: prim, upper(f.carpeta))
     ],
     text(size: 6.5pt, fill: luma(45%), f.glifos.map(g => cat-nombre.at(g.categoria)).dedup().join(" · ")),
     adorno(f),
@@ -263,7 +268,7 @@
 //  PORTADA
 // ═══════════════════════════════════════════════════════════════
 #align(center + horizon)[
-  #text(font: theme.base.fonts.display, size: 34pt, weight: 900, fill: prim)[Catálogo de ornamentos]
+  #text(font: fuente-titulo, size: 34pt, weight: 900, fill: prim)[Catálogo de ornamentos]
   #v(6pt)
   #text(size: 11.5pt, fill: luma(35%))[Fleurons, giraldillas y florituras en las tipografías de `Fonts/`]
   #v(18pt)
@@ -302,7 +307,7 @@
 // ═══════════════════════════════════════════════════════════════
 //  ÍNDICE
 // ═══════════════════════════════════════════════════════════════
-#text(font: theme.base.fonts.display, size: 17pt, weight: 900, fill: prim)[Índice]
+#text(font: fuente-titulo, size: 17pt, weight: 900, fill: prim)[Índice]
 #v(3pt)
 #text(size: 8pt, fill: luma(45%))[#total-archivos archivos de fuente en #ordenadas.len() secciones (variantes idénticas fusionadas) · ordenadas de más a menos útiles para florituras editoriales]
 #v(8pt)
@@ -316,7 +321,7 @@
   )[
     #grid(
       columns: (1fr, auto), align: (start, center), column-gutter: 6pt,
-      text(font: theme.base.fonts.display, size: 7.5pt, weight: 800, fill: luma(20%), f.carpeta),
+      text(font: fuente-titulo, size: 7.5pt, weight: 800, fill: luma(20%), f.carpeta),
       text(size: 8pt, weight: 800, fill: prim)[#(f.glifos.len())],
     )
     #v(2pt)
@@ -335,7 +340,7 @@
 
 #set page(paper: "a4", margin: 1.3cm)
 #align(center + horizon)[
-  #text(font: theme.base.fonts.display, size: 14pt, weight: 800, fill: prim)[Fin del catálogo]
+  #text(font: fuente-titulo, size: 14pt, weight: 800, fill: prim)[Fin del catálogo]
   #v(6pt)
   #text(size: 7.5pt, fill: luma(50%))[USO: `#text(font: "Cormorant")[❦]` — texto con la cara que verificó el glifo]
   #v(8pt)

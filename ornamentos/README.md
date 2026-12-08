@@ -80,10 +80,10 @@ catálogo—, elegidos a ojo sobre la hoja de pruebas:
 
 | uso | función | presets |
 |---|---|---|
-| marcos (4 lados) | `fleurones.orla(nombre, ancho, alto, color)` | `fleurones.cadenas`: 20 (las 5 de Magnalia + celosía, trenza, damasco, lises, corazones, margaritas…) |
-| guardas (solo horizontal) | `fleurones.guarda(nombre, largo, color)` | `fleurones.guardas`: 14 (guirnalda, crestería, hojarasca, vaivén…) |
-| viñetas sueltas | `fleurones.vineta(nombre, alto, color)` | `fleurones.vinetas`: 18 (cruz, flor, lis, mano, acanto…) |
-| rosetas | `fleurones.roseta(lado, color, tipo:)` | `fleurones.rosetas`: 9 |
+| marcos (4 lados) | `fleurones.border(name, width, height, color)` | `fleurones.chains`: 20 (las 5 de Magnalia + celosía, trenza, damasco, lises, corazones, margaritas…) |
+| guardas (solo horizontal) | `fleurones.band(name, length, color)` | `fleurones.bands`: 14 (guirnalda, crestería, hojarasca, vaivén…) |
+| viñetas sueltas | `fleurones.ornament(name, height, color)` | `fleurones.ornaments`: 18 (cruz, flor, lis, mano, acanto…) |
+| rosetas | `fleurones.rosette(side, color, kind:)` | `fleurones.rosettes`: 9 |
 | composiciones | `cabecera`, `separador`, `asterismo`, `remate` | toman una guarda o una viñeta por nombre |
 
 Cada preset fija glifo, esquina, grosor y aire para lienzos de ~1080 px.

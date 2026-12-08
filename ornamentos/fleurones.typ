@@ -18,7 +18,7 @@
 // www.iginomarini.com
 // ─────────────────────────────────────────────────────────────
 
-#import "../src/fleurones.typ" as fl
+#import "/src/modules/fleurones/fleurones.typ" as fl
 
 #let datos = json("fleurones.json")
 #let tinta = rgb("#2b1916")
@@ -39,20 +39,20 @@
 
 // Glifo a su proporción natural, con la caja de tinta en filete fino.
 #let muestra(f, c, alto, color: tinta) = {
-  let w = fl.ancho-natural(f, c, alto)
-  box(width: w, height: alto, stroke: 0.3pt + rojo.transparentize(50%), fl.caja(f, c, w, alto, color))
+  let w = fl.natural-width(f, c, alto)
+  box(width: w, height: alto, stroke: 0.3pt + rojo.transparentize(50%), fl.glyph-box(f, c, w, alto, color))
 }
 
 // ── Portada ──
 #align(center)[
   #v(2.2cm)
-  #fl.banda(fl.f1, "RS", 12cm, 0.9cm, rojo)
+  #fl.glyph-band(fl.f1, "RS", 12cm, 0.9cm, rojo)
   #v(0.8cm)
   #text(font: "IM FELL English SC", size: 26pt, tracking: 0.12em)[Fleurones]
   #v(0.2cm)
   #text(size: 13pt, style: "italic")[IM FELL FLOWERS 1 y 2 — catálogo y hoja de pruebas]
   #v(0.8cm)
-  #fl.banda(fl.f1, "RS", 12cm, 0.9cm, rojo)
+  #fl.glyph-band(fl.f1, "RS", 12cm, 0.9cm, rojo)
 ]
 #v(1cm)
 #block(width: 100%, inset: (x: 1.2cm))[
@@ -86,49 +86,49 @@
 
 #pagebreak()
 #heading(level: 1, text(font: "IM FELL English SC", size: 16pt, tracking: 0.08em)[Presets · marcos])
-#dato[`fleurones.orla(nombre, ancho, alto, color)` — cadenas que aguantan los cuatro lados. Grosor y aire vienen dados; los marcos van aquí a la mitad.]
+#dato[`fleurones.border(name, width, height, color)` — cadenas que aguantan los cuatro lados. Grosor y aire vienen dados; los marcos van aquí a la mitad.]
 #v(6pt)
 #grid(
   columns: (1fr,) * 4, column-gutter: 10pt, row-gutter: 12pt,
-  ..fl.cadenas.pairs().map(((n, c)) => align(center, {
-    fl.orla(n, 4cm, 2.9cm, tinta, grosor: c.grosor / 2)
+  ..fl.chains.pairs().map(((n, c)) => align(center, {
+    fl.border(n, 4cm, 2.9cm, tinta, thickness: c.thickness / 2)
     v(3pt)
     nom(n)
     linebreak()
-    pie[#desc(..c.motivo) · esq. #desc(..c.esquina)]
+    pie[#desc(..c.motif) · esq. #desc(..c.corner)]
   })),
 )
 
 #pagebreak()
 #heading(level: 1, text(font: "IM FELL English SC", size: 16pt, tracking: 0.08em)[Presets · guardas])
-#dato[`fleurones.guarda(nombre, largo, color)` — tienen arriba y abajo: solo en horizontal (cabeceras, pies, separadores).]
+#dato[`fleurones.band(name, length, color)` — tienen arriba y abajo: solo en horizontal (cabeceras, pies, separadores).]
 #v(6pt)
-#for (n, g) in fl.guardas.pairs() {
+#for (n, g) in fl.bands.pairs() {
   grid(columns: (2.6cm, 1fr), align: horizon,
-    [#nom(n) \ #pie(desc(..g.motivo))],
-    fl.guarda(n, 15.4cm, tinta, alto: g.alto * 0.7))
+    [#nom(n) \ #pie(desc(..g.motif))],
+    fl.band(n, 15.4cm, tinta, height: g.height * 0.7))
   v(5pt)
 }
 
 #pagebreak()
 #heading(level: 1, text(font: "IM FELL English SC", size: 16pt, tracking: 0.08em)[Presets · viñetas y rosetas])
-#dato[`fleurones.vineta(nombre, alto, color)` — sueltas; las apaisadas sirven solas de cabecera o pie.]
+#dato[`fleurones.ornament(name, height, color)` — sueltas; las apaisadas sirven solas de cabecera o pie.]
 #v(6pt)
 #grid(
   columns: (1fr,) * 6, column-gutter: 8pt, row-gutter: 14pt,
-  ..fl.vinetas.pairs().map(((n, g)) => align(center, {
-    box(height: 1.3cm, align(horizon, fl.vineta(n, if fl.ancho-natural(..g, 1cm) > 1.6cm { 0.75cm } else { 1cm }, tinta)))
+  ..fl.ornaments.pairs().map(((n, g)) => align(center, {
+    box(height: 1.3cm, align(horizon, fl.ornament(n, if fl.natural-width(..g, 1cm) > 1.6cm { 0.75cm } else { 1cm }, tinta)))
     v(2pt)
     nom(n)
   })),
 )
 #v(12pt)
-#dato[`fleurones.roseta(lado, color, tipo: nombre)` — un glifo cuatro veces, en espejo o por giro.]
+#dato[`fleurones.rosette(side, color, kind: name)` — un glifo cuatro veces, en espejo o por giro.]
 #v(6pt)
 #grid(
   columns: (1fr,) * 5, column-gutter: 8pt, row-gutter: 14pt,
-  ..fl.rosetas.map(n => align(center, {
-    fl.roseta(2.2cm, rojo, tipo: n)
+  ..fl.rosettes.map(n => align(center, {
+    fl.rosette(2.2cm, rojo, kind: n)
     v(2pt)
     nom(n)
   })),
@@ -140,18 +140,18 @@
 #let muestra-comp(titulo, codigo, cuerpo) = block(breakable: false, below: 16pt, grid(
   columns: (5.2cm, 1fr), align: (left + horizon, center + horizon),
   [#nom(titulo) \ #pie(raw(codigo))], cuerpo))
-#muestra-comp("cabecera", "cabecera(ancho, color, guarda: …)", stack(spacing: 10pt,
-  fl.cabecera(11cm, tinta, linea: rojo),
-  fl.cabecera(11cm, rojo, guarda: "cresteria", linea: tinta),
-  fl.cabecera(11cm, tinta, guarda: "hojarasca", linea: rojo)))
-#muestra-comp("separador", "separador(ancho, color, vineta: …)", stack(spacing: 12pt,
-  fl.separador(9cm, rojo, linea: tinta),
-  fl.separador(9cm, tinta, vineta: "acanto", alto: 26pt, linea: rojo),
-  fl.separador(9cm, tinta, vineta: "lis", alto: 22pt, grosor: 0.6pt)))
-#muestra-comp("asterismo", "asterismo(alto, color, vineta: …)", stack(dir: ltr, spacing: 30pt,
-  fl.asterismo(1.2cm, tinta), fl.asterismo(1.2cm, rojo, vineta: "flor"), fl.asterismo(1.2cm, tinta, vineta: "lis")))
-#muestra-comp("remate", "remate(alto, color, vineta: …, filas: …)", stack(dir: ltr, spacing: 30pt,
-  fl.remate(2cm, tinta), fl.remate(2.4cm, rojo, vineta: "flor", filas: (5, 3, 1)), fl.remate(2cm, tinta, vineta: "lis", filas: (4, 3, 2, 1))))
+#muestra-comp("cabecera", "headpiece(width, color, band: …)", stack(spacing: 10pt,
+  fl.headpiece(11cm, tinta, rule: rojo),
+  fl.headpiece(11cm, rojo, band: "cresting", rule: tinta),
+  fl.headpiece(11cm, tinta, band: "leaf-litter", rule: rojo)))
+#muestra-comp("separador", "separator(width, color, ornament: …)", stack(spacing: 12pt,
+  fl.separator(9cm, rojo, rule: tinta),
+  fl.separator(9cm, tinta, ornament: "acanthus", height: 26pt, rule: rojo),
+  fl.separator(9cm, tinta, ornament: "fleur-de-lis", height: 22pt, thickness: 0.6pt)))
+#muestra-comp("asterismo", "asterism(height, color, ornament: …)", stack(dir: ltr, spacing: 30pt,
+  fl.asterism(1.2cm, tinta), fl.asterism(1.2cm, rojo, ornament: "flower"), fl.asterism(1.2cm, tinta, ornament: "fleur-de-lis")))
+#muestra-comp("remate", "tailpiece(height, color, ornament: …, rows: …)", stack(dir: ltr, spacing: 30pt,
+  fl.tailpiece(2cm, tinta), fl.tailpiece(2.4cm, rojo, ornament: "flower", rows: (5, 3, 1)), fl.tailpiece(2cm, tinta, ornament: "fleur-de-lis", rows: (4, 3, 2, 1))))
 
 // ── Fichas ──
 #for f in (fl.f1, fl.f2) {
@@ -193,11 +193,11 @@
     column-gutter: 8pt,
     align: (left + horizon,) + (center + horizon,) * 5,
     etiqueta(f, c),
-    fl.banda(f, c, 4.2cm, h * 0.8, tinta),
-    fl.alternar(f, c, 4.2cm, h * 0.8, rojo),
+    fl.glyph-band(f, c, 4.2cm, h * 0.8, tinta),
+    fl.alternate(f, c, 4.2cm, h * 0.8, rojo),
     fl.mirror4(f, c, 1.5cm, tinta),
     fl.rotate4(f, c, 1.5cm, rojo),
-    fl.marco(2cm, 1.5cm, 0.42cm, f, c, f, c, tinta),
+    fl.glyph-frame(2cm, 1.5cm, 0.42cm, f, c, f, c, tinta),
   )
 }
 
