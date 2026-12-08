@@ -7,17 +7,17 @@ redes sociales, letras capitulares y bloques de cita bíblica.
 
 - **`demo.pdf`** — hoja de contacto de la v2: las láminas de cada preset, variante y pieza de `showcase/`, casi todo imagen, agrupadas por uso. Cada lámina se evalúa en vivo desde su código (`demo.typ` + `demo/muestras.json`).
 - **`docs/manual.pdf`** — manual de la v2: primeros pasos, los conceptos (elementos, formatos, tema, fuentes, paginador), la referencia de los 26 presets, los módulos que se usan fuera de `frame` y cómo escribir un preset propio. Fuente: `docs/manual.typ`. El demo y el manual de v1 quedaron en `examples-v1/` y ya no compilan contra esta rama.
-- **`ornamentos/ornamentos.pdf`** — catálogo de ornamentos tipográficos (fleurons, estrellas, manos, flechas, la floritura-alfabeto de Orments…) presentes en `Fonts/`. Todo el subsistema vive junto en `ornamentos/`: fuente `ornamentos.typ`, datos `ornamentos.json`, escáner `catalogar-ornamentos.py` — ver `ornamentos/README.md`.
+- **`docs/fleurones/galeria.pdf`** — galería de `fleurones`: los 80 glifos de IM Fell Flowers 1 y 2 clasificados, todos los nombres de marcos, guardas, viñetas y rosetas dibujados, las composiciones y la hoja de Orments (una letra, una floritura). Fuente `galeria.typ`, datos `clasificacion.json`, clasificador `clasificar.py` — ver `docs/fleurones/README.md`.
 
 Compilar cualquiera de ellos:
 
 ```bash
-typst compile --root . --font-path Fonts ornamentos/ornamentos.typ
+typst compile --root . --font-path Fonts docs/fleurones/galeria.typ
 ```
 
 Con el entorno de Nix (ver abajo) no hace falta `--root`/`--font-path`:
 ya quedan fijos por variable de entorno, así que basta
-`typst compile ornamentos/ornamentos.typ`.
+`typst compile docs/fleurones/galeria.typ`.
 
 ## Entorno de desarrollo con Nix
 
@@ -36,7 +36,7 @@ direnv allow       # entra sola cada vez que hagas `cd` al repo (usa .envrc)
 ```
 
 Adentro, `TYPST_ROOT`/`TYPST_FONT_PATHS` ya apuntan a este repo y a
-`Fonts/`, así que `typst compile ornamentos/ornamentos.typ` funciona sin flags. Nota: no
+`Fonts/`, así que `typst compile docs/fleurones/galeria.typ` funciona sin flags. Nota: no
 se probó `nix develop` en este repo todavía.
 
 ## Instalar las fuentes en el sistema
@@ -91,7 +91,6 @@ src/                  código del paquete (entrypoint: src/lib.typ)
 spec/                 vocabulario de elementos, decisiones, protocolo y spec del MCP
 tests/                pruebas de los módulos y del núcleo
 examples-v1/          demos, manual y ejemplos de v1 (no compilan contra esta rama)
-ornamentos/           catálogo de ornamentos de Fonts/ (no forma parte del paquete)
 Fonts/                fuentes usadas por el proyecto (no forman parte del paquete)
 DEUDA.md              lo que falta
 ```

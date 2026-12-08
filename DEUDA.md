@@ -51,7 +51,7 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 
 ## Migración
 - Proyectos sobre v1 (`Post`, `Kuyper`, `unotypst`, `presets`, `grammata`, `CoverBook`): migrar sintaxis; sin equivalente `rayar`, `hoja`, `lienzo-orlado`, `temas-orla`, `reticula`, `cuerpo-al-ancho`, `theme`.
-- `ornamentos/` (¿`tools/`?), scripts que usan v1, `examples-v1/`, `docs/`, `mcp/server.py`, `README.md` y `SKILL.md` describen v1.
+- scripts que usan v1, `examples-v1/`, `docs/`, `mcp/server.py`, `README.md` y `SKILL.md` describen v1.
 - Antes de borrar `laboratorios`: fijar `09e5fff` con una etiqueta; `Instatypst-rework` tiene `preset-swiss/` sin versionar.
 
 ## `tableboard`

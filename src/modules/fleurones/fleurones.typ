@@ -8,7 +8,7 @@
 //  costuras. Nada de glifos sueltos ni `repeat` con clip.
 //
 //  Namespace (`fleurones.banda`, `fleurones.marco`…), como `formas`. No
-//  se llama `ornamentos` porque así se llama el catálogo de la raíz.
+//  se llama `ornamentos` para no confundirlo con otros nombres del repo.
 //
 //  Las medidas de cada glifo (avance, ymin, ymax en 1/1000 em) salen de
 //  assets/fleurones.json, que genera scripts/medir-fleurones.py desde
@@ -143,7 +143,7 @@
 //  lises, copas) se ve mal de costado en un marco; uno denso y sin
 //  dirección (celosía, trenza) sí aguanta los cuatro lados. Las tablas
 //  que siguen fijan glifo, esquina, grosor y aire de cada uso, elegidos
-//  a ojo sobre la hoja de pruebas (ornamentos/fleurones.pdf). Las
+//  a ojo sobre la hoja de pruebas (docs/fleurones/galeria.pdf). Las
 //  medidas están pensadas para lienzos de ~1080 px de lado.
 // ═════════════════════════════════════════════════════════════
 

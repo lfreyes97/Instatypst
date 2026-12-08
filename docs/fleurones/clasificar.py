@@ -1,5 +1,5 @@
 # Clasifica los 80 glifos de IM FELL FLOWERS 1 y 2 para el catálogo
-# ornamentos/fleurones.typ. Rasteriza cada glifo (FreeType vía PIL) y
+# docs/fleurones/galeria.typ. Rasteriza cada glifo (FreeType vía PIL) y
 # mide, sobre la tinta:
 #   simetria   "vertical" (espejo izquierda/derecha), "horizontal"
 #              (arriba/abajo), "giro" (180°), varias o ninguna
@@ -11,9 +11,9 @@
 #   encadena   la tinta toca los dos costados de su avance: pieza
 #              dibujada para unirse con la siguiente en una banda
 #   proporcion ancho/alto de la tinta (apaisada, cuadrada, alta)
-# Las medidas (avance, ymin, ymax) son las de src/assets/fleurones.json.
+# Las medidas (avance, ymin, ymax) son las de src/modules/fleurones/assets/fleurones.json.
 #
-# Uso (desde la raíz del repo): python3 ornamentos/clasificar-fleurones.py
+# Uso (desde la raíz del repo): python3 docs/fleurones/clasificar.py
 import json
 import numpy as np
 from PIL import Image, ImageFont
@@ -24,7 +24,7 @@ FUENTES = {
     'IM FELL FLOWERS 1': 'Fonts/IM_Fell_Flowers/IMFeFlow1.otf',
     'IM FELL FLOWERS 2': 'Fonts/IM_Fell_Flowers/IMFeFlow2.otf',
 }
-SALIDA = 'ornamentos/fleurones.json'
+SALIDA = 'docs/fleurones/clasificacion.json'
 # IoU mínimo para dar por iguales dos siluetas. Son grabados de imprenta
 # digitalizados: ni las simetrías son exactas (una pieza simétrica da
 # 0,8–0,9, una que no lo es, menos de 0,7), ni los pares (0,85–1,00).

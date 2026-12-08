@@ -1,18 +1,19 @@
 // ─────────────────────────────────────────────────────────────
-// fleurones.typ — Catálogo de IM FELL FLOWERS 1 y 2
+// galeria.typ — Galería de `fleurones`: IM FELL FLOWERS 1 y 2, sus piezas y Orments
 //
 // Los 80 glifos con tinta de las dos fuentes de flores de Igino Marini,
-// cada uno en su caja de tinta exacta (src/fleurones.typ), con lo que
+// cada uno en su caja de tinta exacta (src/modules/fleurones/fleurones.typ), con lo que
 // el clasificador midió de su forma: simetrías, el glifo que es su giro
 // de 180° o de 90°, y si encadena (su tinta toca los dos costados).
 // Después, la hoja de pruebas: cada glifo como banda, como banda
 // alternada con su giro, como roseta en espejo y por giro, y como marco.
-// Sirve para ELEGIR: qué funciona como orla, qué como viñeta suelta.
+// Sirve para ELEGIR: qué funciona como orla, qué como viñeta suelta. Al final, Orments: una
+// letra, una floritura (`orn[e]`).
 //
-// Datos: ornamentos/fleurones.json, generado por
-//   python3 ornamentos/clasificar-fleurones.py
+// Datos: docs/fleurones/clasificacion.json, generado por
+//   python3 docs/fleurones/clasificar.py        (necesita numpy, PIL y fontTools)
 // Compilar (desde la raíz del repo):
-//   typst compile --root . --font-path Fonts ornamentos/fleurones.typ ornamentos/fleurones.pdf
+//   typst compile --root . --font-path Fonts docs/fleurones/galeria.typ docs/fleurones/galeria.pdf
 //
 // The Fell Types are digitally reproduced by Igino Marini.
 // www.iginomarini.com
@@ -20,7 +21,7 @@
 
 #import "/src/modules/fleurones/fleurones.typ" as fl
 
-#let datos = json("fleurones.json")
+#let datos = json("clasificacion.json")
 #let tinta = rgb("#2b1916")
 #let rojo = rgb("#8e3b3b")
 #let gris = rgb("#8a817c")
@@ -217,3 +218,26 @@
     line(length: 100%, stroke: 0.3pt + gris.transparentize(70%))
   }
 }
+
+// ── Orments: una letra, una floritura ──
+// `orn[e]` pasa la letra por Orments (Fonts/Orments/Orments.otf): cada letra a-z, A-Z y dígito 0-9 es un motivo
+// distinto, no texto legible. Esta hoja dice cuál es cuál.
+#pagebreak()
+#heading(level: 1, text(font: "IM FELL English SC", size: 16pt, tracking: 0.08em)[Orments · una letra, una floritura])
+#v(2pt)
+#dato[`orn[letra]`, `orn(size:, fill:)[letra]` — el glifo, a su tamaño natural, bajo la letra que lo pide. Además, `orn[close]`, `orn[open]`, `orn[flower]` y `orn[pilcrow]` dan cuatro fleurons Unicode sueltos.]
+#v(8pt)
+#let etiqueta-letra(l) = text(font: "IM FELL English", size: 10pt, fill: gris)[#l]
+#let orments(letras) = grid(
+  columns: (1fr,) * 8, column-gutter: 4pt, row-gutter: 9pt,
+  ..letras.clusters().map(l => align(center, {
+    box(height: 1.2cm, align(horizon, fl.orn(size: 20pt, fill: tinta)[#l]))
+    v(1pt)
+    etiqueta-letra(l)
+  })),
+)
+#orments("abcdefghijklmnopqrstuvwxyz")
+#v(10pt)
+#orments("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+#v(10pt)
+#orments("0123456789")
