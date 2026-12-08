@@ -59,7 +59,7 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 - `fluid` cuenta como varias páginas para el paginador de `frame`; no se ha comprobado `pager:` con él.
 
 ## Tipografía
-- Licencias: 8 carpetas de `Fonts/` sin archivo de licencia (`scripts/auditar-fuentes.py` las lista). `LigaSF` tiene 12 archivos de SF Mono (Apple, no libre; 51 MB) sin uso en el código, más `Orments.otf` (498 KB), que `fleurones` sí usa. Decidir si quitar los 12 y mover `Orments.otf` a su carpeta; seguirían en el historial.
+- Licencias: carpetas de `Fonts/` sin archivo de licencia (`scripts/auditar-fuentes.py` las lista). `Fonts/Orments/Orments.otf` (usada por `fleurones`) no trae ningún aviso de autoría ni de licencia dentro del archivo: averiguar de dónde viene. Los 12 archivos de Liga SFMono Nerd Font (derivados de SF Mono de Apple, no libres) se quitaron del árbol, pero siguen en el historial de git; purgarlo exige reescribir la historia y no se ha hecho.
 - Transliteración del hebreo al latín (SBL): no está; el griego sí (`translit-gr`). La convención de la iota suscrita y los casos raros (ρρ interno, diéresis) no se probaron contra el SBL Handbook.
 - `he-block` no tiene versión en `passage`: un pasaje hebreo con números de versículo en bloque aún se compone a mano.
 - `auditar-fuentes.py --render` no ha cazado todavía ninguna fuente que falle (todas dan la misma imagen con griego precompuesto y combinante): no se probó contra una fuente con las marcas mal colocadas.

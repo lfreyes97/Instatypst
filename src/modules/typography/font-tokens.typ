@@ -88,7 +88,6 @@
     note: "griego politónico completo (cobertura y compilando)",
   ),
   "jost": (family: "Jost", category: "display", variable: true, axes: (wght: (100, 900))),
-  "liga-sfmono-nerd": (family: "Liga SFMono Nerd Font", category: "mono", variable: false),
   "libertinus-serif": (
     family: "Libertinus Serif", category: "body", variable: false,
     scripts: ("latin", "greek", "hebrew"),

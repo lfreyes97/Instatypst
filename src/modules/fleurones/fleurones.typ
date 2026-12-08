@@ -352,7 +352,7 @@
 // usaba la fuente "Orments" (dingbats: cada letra del alfabeto mapea a una
 // floritura horizontal distinta, no a texto legible — confirmado
 // renderizando el alfabeto completo). Esa fuente SÍ está en el proyecto
-// (`Fonts/LigaSF/Orments.otf`, registrada como token "orments" en
+// (`Fonts/Orments/Orments.otf`, registrada como token "orments" en
 // font-tokens.typ), así que cualquier letra suelta cae directo a ella —
 // úsala tal como en el diseño original: #orn[e], #orn[s].
 //

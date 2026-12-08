@@ -115,4 +115,4 @@ faltante. No se pide una fuente nueva sin que el usuario lo decida —
 esto es solo dejar constancia de la carencia para cuando haga falta un
 emoji real en algún diseño (`blockquote-callout` ya usa `icono:` como
 texto/glifo, así que un emoji ahí hoy fallaría en silencio si no está
-en Liga SFMono Nerd Font o similar).
+en una Nerd Font o similar).
