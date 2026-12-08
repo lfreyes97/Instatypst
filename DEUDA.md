@@ -59,7 +59,11 @@ Rama `feat-v2`. Solo lo que falta; lo resuelto va a `RESUELTO.md` y el contrato 
 - `fluid` cuenta como varias páginas para el paginador de `frame`; no se ha comprobado `pager:` con él.
 
 ## Tipografía
-- Licencias: 8 carpetas de `Fonts/` sin archivo de licencia (`scripts/auditar-fuentes.py` las lista). `LigaSF` (Liga SFMono Nerd Font) deriva de SF Mono de Apple, que no es OFL: revisar si puede ir en un repo público.
-- Solo `scholarly` cubre hebreo con cantilación y griego politónico en display y body; ninguna otra pareja da los roles `greek`/`hebrew`.
+- Licencias: 8 carpetas de `Fonts/` sin archivo de licencia (`scripts/auditar-fuentes.py` las lista). `LigaSF` tiene 12 archivos de SF Mono (Apple, no libre; 51 MB) sin uso en el código, más `Orments.otf` (498 KB), que `fleurones` sí usa. Decidir si quitar los 12 y mover `Orments.otf` a su carpeta; seguirían en el historial.
+- Transliteración del hebreo al latín (SBL): no está; el griego sí (`translit-gr`). La convención de la iota suscrita y los casos raros (ρρ interno, diéresis) no se probaron contra el SBL Handbook.
+- `he-block` no tiene versión en `passage`: un pasaje hebreo con números de versículo en bloque aún se compone a mano.
+- `auditar-fuentes.py --render` no ha cazado todavía ninguna fuente que falle (todas dan la misma imagen con griego precompuesto y combinante): no se probó contra una fuente con las marcas mal colocadas.
+- El `display` de las parejas, salvo `scholarly` y `scholarly-sans`, no cubre griego ni hebreo (lo fija cada estilo y no usa la lista).
 - Sin API de características OpenType (números de estilo antiguo, versalitas, ligaduras, tabulares) por rol.
 - Los tokens no declaran estilos ni pesos disponibles (cursiva, SemiBold…); `Fonts/Libertinus_Serif/` (2,9 MB) es casi redundante con la embebida en Typst (solo añade SemiBold).
+- El código de lengua (`lang`) lo fija el usuario; los presets aún fijan `lang: "es"` cada uno por su cuenta.

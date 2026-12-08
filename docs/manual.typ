@@ -18,7 +18,7 @@
 #import "../src/modules/typography/font-pairings.typ": library as pairings
 #import "../src/modules/typography/font-tokens.typ": tokens as font-tokens
 #import "../src/modules/blockquotes/blockquotes.typ" as bq
-#import "../src/modules/languages/languages.typ": lat, gr, he, translit, interlinear
+#import "../src/modules/languages/languages.typ": lat, gr, he, translit, interlinear, translit-gr, gr-monotonic, gr-upper, he-strip
 #import "../src/modules/fleurones/fleurones.typ" as fleurones
 #import "../src/modules/calendar/calendar.typ" as calendar
 #import "../src/modules/clock/clock.typ" as clock
@@ -33,6 +33,7 @@
 
 #let palettes = lib.palettes
 #let escope = dictionary(lib) + (bq: bq, lat: lat, gr: gr, he: he, translit: translit, interlinear: interlinear,
+  translit-gr: translit-gr, gr-monotonic: gr-monotonic, gr-upper: gr-upper, he-strip: he-strip,
   dropcap: dropcap, definicion: definicion, fleurones: fleurones, cal: calendar, clk: clock,
   lc: lc, wcag: wcag, anchored-ramp: anchored-ramp, themes: themes,
   resolve-theme: resolve-theme, resolve-fill: resolve-fill, typography: typography)
@@ -453,6 +454,17 @@ Estilos: `editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`
 #set text(size: 18pt)
 #lat[creatio ex nihilo] · #gr(authentic: true)[λόγος] · #he[בְּרֵאשִׁית]")
 
+Además de `gr` y `he` (con `fonts:` para tomar la fuente de una pareja y `he(cantillation: true)` para dibujar los taamim),
+trae utilidades sobre texto (`str`): `he-strip` quita la cantilación o los puntos vocales para mostrar un mismo texto
+con o sin ellos; `gr-plain`, `gr-monotonic`, `gr-upper` y `gr-sigma` normalizan el griego (`upper()` de Typst deja los
+acentos y espíritus, que en capitales no se usan); `translit-gr` transliteriza el griego al estilo académico (SBL);
+`he-block` compone un párrafo hebreo de derecha a izquierda. El griego usa `lang: "el"`: con él Typst separa el
+politónico por sílabas, y con `grc` no separa nada.
+
+#ejemplo-bloque("#import \"/src/modules/languages/languages.typ\": translit-gr, gr-monotonic, gr-upper, he-strip
+#set text(size: 18pt)
+#translit-gr(\"ἐν ἀρχῇ ἦν ὁ λόγος\") · #gr-monotonic(\"ἐν ἀρχῇ ἦν ὁ λόγος\") · #gr-upper(\"Χριστῷ\") · #he-strip(\"בְּרֵאשִׁ֖ית\")")
+
 == Capitulares y ornamentos
 
 `dropcap` amplía la letra inicial. `fleurones` define orlas, bandas y ornamentos.
@@ -631,10 +643,11 @@ Una *pareja* asigna una clave del registro a cada rol de fuente; `fonts:` la ace
 
 El scaffold fija la lista `body`, `greek`, `hebrew` y Typst toma, glifo a glifo, la primera fuente que lo tiene:
 el griego o el hebreo escrito dentro de un preset sale con la fuente de su rol sin llamar a `gr()` ni a `he()`.
-Estos siguen haciendo falta para `lang` y para `dir: rtl` (el hebreo). Solo cubren griego politónico `scholarly`
-(display y body), `editorial-classic`, `editorial-reading` y `modern-geometric` (el body); hebreo con cantilación,
-solo `scholarly`. `scripts/auditar-fuentes.py --tabla` regenera la tabla de soporte y falla si un token declara una
-escritura que la fuente no cubre.
+Estos siguen haciendo falta para `lang` y para `dir: rtl` (el hebreo). Todas las parejas dan griego politónico y
+hebreo con cantilación en el texto (sans con sans, serif con serif); solo `scholarly` y `scholarly-sans` los cubren
+también en el `display`, que cada estilo fija por su cuenta y no usa la lista. `scripts/auditar-fuentes.py --tabla`
+regenera la tabla de soporte y falla si un token declara una escritura que la fuente no cubre; con `--render` compara
+además el dibujo de textos Unicode equivalentes (griego precompuesto y combinante, hebreo con las marcas en otro orden).
 
 `pairings.names()` lista las parejas, `pairings.get(nombre)` devuelve sus claves y `pairings.resolve(nombre)`
 devuelve rol → familia lista para `fonts:`. Un diccionario parcial cambia solo esos roles y conserva los de la
