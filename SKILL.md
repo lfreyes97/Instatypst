@@ -41,6 +41,10 @@ La unidad `u` es el lado corto dividido entre 1080. En la API, un **número** so
 
 `variant:` elige una opción dentro del preset (`plain` → `post`, `inscription` → `luto`, `social-quote` → `classic`…). Si el preset no la tiene, falla con la lista. Un nombre de elemento mal escrito (`autor:` por `author:`) falla con una sugerencia.
 
+## Crear un preset propio (fuera del repo)
+
+`frame(preset:)` acepta un descriptor `(name:, make:, variants:)` o una función `make(body, artboard:, theme:, ..opciones)`. `build` (exportado por el paquete) trae `scaffold`, `canvas`, `read-parts`, `fit-down`, `fit-width`, `resolve-artboard`, `pager-layer`, `pliego`, `blocks`, `dropcap`: lo mismo con lo que están hechos los presets internos. Ejemplo mínimo: `tests/externo.typ`; `presets` (descriptores por nombre) y `build.extend(presets.swiss, name:, variants:)` añaden variantes propias a un preset del paquete sin tocarlo. Guía: `docs/manual.typ`, «Crear tu propio preset».
+
 ## 3 · Qué quiero hacer → qué preset
 
 | Quiero… | Usa |

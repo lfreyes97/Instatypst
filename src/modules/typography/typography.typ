@@ -141,7 +141,8 @@
 // Las parejas tipográficas con la forma de v1 (`pairings.names()`, `.get(n)`, `.resolve(n)`).
 // `resolve` da rol → familia, listo para `fonts:`.
 #import "font-pairings.typ": library as _pairings
-#import "fonts.typ": resolve-fonts
+#import "fonts.typ": resolve-fonts, resolve-font
+#import "font-tokens.typ": family
 #let pairings = (
   library: _pairings,
   names: () => _pairings.keys(),

@@ -26,3 +26,6 @@ examples/salidas/
 
 # Python
 __pycache__/
+
+# laboratorios de trabajo: no se versionan los nuevos (los ya versionados siguen)
+.labs/

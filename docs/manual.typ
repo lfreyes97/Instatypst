@@ -343,6 +343,54 @@ Con `pager: true`, el conteo incluye solo las láminas del documento que declara
 una serie nueva. `style:` selecciona el formato del conteo: #pager-styles.keys().map(k => n(k)).join([, ]).
 Para aplicar `pager` a todas las láminas: `#let lamina = frame.with(pager: true)`.
 
+== Crear tu propio preset <cap-propio>
+
+Un preset puede vivir fuera del paquete: `frame(preset:)` acepta un descriptor `(name:, make:, variants:)` o una función
+`make(body, artboard:, theme:, ..opciones)`. `build` reexporta con lo que están escritos los presets del paquete:
+`scaffold` (tema, fuentes, elementos, marca y paginador), `canvas`, `read-parts`, `fit-down`, `fit-width`,
+`resolve-artboard`, `pager-layer`, `pliego`/`en-caja`, `blocks` y `dropcap`. Su firma es pública: un cambio es un cambio de
+versión. El contexto que reciben las reglas está descrito en `src/plain/scaffold.typ`; un ejemplo completo y compilable
+es `tests/externo.typ`.
+
+```typ
+#import "@local/instatypst:0.2.0": frame, build, main, tag
+#let mio(body, artboard: (1080, 1350), theme: auto, accent: auto, brand: none, fonts: auto, ..elements) = build.scaffold(
+  body, artboard: artboard, theme: theme, accent: accent, brand: brand, fonts: fonts,
+  default-theme: (paper: rgb("#f4ecd8"), ink: rgb("#222222"), quiet: gray, accent: rgb("#aa3333")),
+  default-fonts: none, known: ("main", "tag"), fn: "mio", elements: elements,
+  rules: ctx => { /* ctx.parts, ctx.tm, ctx.width, ctx.fonts… */ },
+)
+#let preset = (name: "mio", make: mio, variants: ())
+#frame(preset: preset)[#main[Hola]]
+```
+
+=== Variantes propias
+
+`frame` valida `variant:` contra `variants:` del descriptor, y tu `make` la recibe: cada variante son sus reglas
+(`rules: ctx => …`) y sus elementos (`known:`), que `make` pasa a `scaffold`. Con una función suelta en vez de un descriptor,
+`frame` no valida la variante.
+
+=== Variantes para un preset del paquete
+
+`presets` trae los descriptores por nombre (`presets.swiss`, `presets.plain`…). `build.extend(base, name:, variants:)` devuelve un
+descriptor nuevo con tus variantes añadidas. Las del paquete (y la normal) siguen en el `make` original; las tuyas pasan por
+`scaffold`. Cada variante lleva `rules` y `known`, y opcionalmente `default-theme`, `default-fonts`, `extra-roles`,
+`default-pager`, `page-margin`, `flow`, `page-background` y `options: (margin: 96)`, sus opciones propias con valor por defecto,
+que llegan en `ctx.options`. Una variante nueva no puede llamarse como una del paquete. Una variante tuya no hereda las
+opciones del preset base (`margin`, `size`…): se declaran en `options`.
+
+```typ
+#import "@local/instatypst:0.2.0": frame, build, presets, main
+#let plain-marco = frame.with(preset: build.extend(presets.plain, name: "plain-marco", variants: (
+  marco: (
+    known: ("main",), options: (grosor: 4pt),
+    rules: ctx => rect(stroke: ctx.options.grosor + ctx.tm.accent, ctx.parts.main.body),
+  ),
+)))
+#plain-marco(variant: "marco", grosor: 8pt)[#main[Hola]]
+#plain-marco(variant: "post")[#main[La del paquete]]
+```
+
 // ═══════════════════════════════════════════════════════════
 = Presets <cap-presets>
 

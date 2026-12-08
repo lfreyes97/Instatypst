@@ -20,6 +20,11 @@
 //  (versículo en superíndice, capítulo grande) son del preset `passage`.
 //  Recursos públicos (nombres de v1): `fleurones`, `superbg`, `topography`, `languages` (`gr`, `he`, `lat`…),
 //  `palettes`, `pairings`, `dropcap`, `ornate-dropcap`, `ornate-initial`.
+//  Módulos completos: `colors` (no `color`, que es el tipo de Typst), `typography`, `blockquotes`,
+//  `helpers`, `calendars`, `clocks` (con s: `calendar` y `clock` ya son elementos); p. ej. `colors.themes`, `typography.family`, `typography.resolve-fonts`.
+//
+//  Crear presets fuera del repo: `presets` (los descriptores) y `build` (build.typ) reexporta `scaffold`, `canvas`, `read-parts`… y `frame(preset: …)` acepta
+//  un descriptor `(name:, make:, variants:)` o una función.
 //
 //  lib es el único que conoce todos los presets: aquí está la tabla de nombres.
 //  Ningún archivo del paquete importa lib.
@@ -28,12 +33,21 @@
 #import "frame.typ" as _frame
 #import "elements.typ": *
 #import "/src/core/artboard.typ": formats
+#import "build.typ" as build
 // La API pública de recursos, con los nombres de v1 (DEUDA.md).
 #import "/src/modules/fleurones/fleurones.typ" as fleurones
 #import "/src/modules/superbg/lib.typ" as superbg
 #import "/src/modules/topography/topography.typ" as topography
 #import "/src/modules/languages/languages.typ" as languages
 #import "/src/modules/color/palettes.typ": palettes
+// Módulos completos, con prefijo: `colors.themes`, `typography.family`, `blockquotes.editorial`…
+// `colors` y no `color`: `color` es el tipo de Typst (`color.mix`, `color.rgb`).
+#import "/src/modules/color/color.typ" as colors
+#import "/src/modules/typography/typography.typ" as typography
+#import "/src/modules/blockquotes/blockquotes.typ" as blockquotes
+#import "/src/modules/helpers/helpers.typ" as helpers
+#import "/src/modules/calendar/calendar.typ" as calendars
+#import "/src/modules/clock/clock.typ" as clocks
 #import "/src/modules/typography/typography.typ": pairings
 #import "/src/resources/dropcaps/dropcaps.typ": dropcap, ornate-dropcap, ornate-initial
 #import "/src/plain/plain.typ": plain, preset as _plain
@@ -94,6 +108,9 @@
   passage: _passage,
   tableboard: _tableboard,
 )
+
+// Los descriptores por nombre (make:, variants:): la base de `build.extend` y de los presets propios.
+#let presets = _presets
 
 // El frame público: el genérico, con los nombres resueltos. `preset: auto` es plain.
 #let frame(preset: auto, ..args) = {

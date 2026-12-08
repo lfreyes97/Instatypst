@@ -80,3 +80,8 @@
 // ── typeset ──
 #let ctx = (unit: 1pt, colors: (ink: black, quiet: gray), fonts: base)
 #assert(type(typeset(role-defaults.prose, [Soli Deo gloria], ctx)) == content, message: "typeset: devuelve contenido")
+
+// ── API pública: `typography.family` y `typography.resolve-font` (para presets fuera del paquete) ──
+#import "/src/lib.typ": typography as _pub
+#assert(_pub.family("inter") == family("inter"), message: "typography.family: el módulo público lo exporta")
+#assert(_pub.resolve-font("inter", (:)) == resolve-font("inter", (:)), message: "typography.resolve-font: el módulo público lo exporta")
