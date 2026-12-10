@@ -27,7 +27,7 @@ aprendido con `swiss`, `plain` "post" y `bauhaus`.
   `modules/color`; no hace falta darlo).
 - **Elementos como argumentos.** Todo elemento que el preset reconoce se acepta
   también como argumento (`author: […]`): `make` termina en `..elements` y lo pasa al
-  scaffold en `elements:`. `author` y `dates` son **elementos**, no opciones.
+  scaffold en `elements:`. `author` y `years` son **elementos**, no opciones.
 - **Roles propios del tema** (los que mandan a `tema:X` fuera de los cinco): se
   declaran en el scaffold con `extra-roles: (…)`, con su valor de v1 en el tema por
   defecto; las reglas los leen en `ctx.tm.X`. Pasan por `modules/color` como los cinco.
@@ -41,7 +41,8 @@ aprendido con `swiss`, `plain` "post" y `bauhaus`.
   `src/modules/typography/font-pairings.typ` trae las familias de v1, no se agrega una:
   se usan tokens o familias sueltas por `ctx.font(…)` y se anota.
 - **Nombres** semánticos en inglés, nunca en español, nunca chocando con la librería
-  estándar de Typst.
+  estándar de Typst. Esto vale también para lo interno (variables, claves, archivos) y para
+  los mensajes de error. El nombre español va en la tabla de `src/modules/i18n/i18n.typ`.
 
 ## La forma
 
@@ -82,7 +83,7 @@ a mano:
    caso y en el mismo orden, y compilarlo con las mismas opciones.
 3. Comparar cada página por su hash (`sha256sum`). Comprobar antes que dos renders
    seguidos del mismo archivo dan hashes idénticos.
-4. También se escribe `tests/azucar-<nombre>.typ`: la forma explícita
+4. También se escribe `tests/shorthand-<nombre>.typ`: la forma explícita
    (`frame(preset: "<nombre>")`) y la abreviada (`<nombre>(…)`) deben dar la misma
    página.
 5. **El formato por defecto:** si en v1 el `formato` por defecto no era portrait

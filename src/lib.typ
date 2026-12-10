@@ -4,10 +4,11 @@
 //    frame(preset:, variant:, artboard:, theme:, accent:, brand:, ..options, body)
 //
 //  Presets, por nombre (entre paréntesis, el nombre en v1): 23, todos los de
-//  carteles menos lamina, `passage` (scripture) y 3 de WallTypst (`timepiece`, `anaglyph`, `tableau`; nombres
-//  provisionales, DEUDA.md); `tableboard` (mesa) es la hoja sobre la mesa de madera.
+//  carteles menos lamina, `passage` (scripture) y 3 de WallTypst (`timepiece`, `display-type`, `tableau`;
+//  `timepiece` y `tableau` con nombre provisional, DEUDA.md); `tableboard` (mesa) es la hoja sobre la mesa de madera.
 //    "plain" (el lienzo; su variante "post" es liso), "swiss" (suizo),
-//    "inscription" (epigrafe; 15 variantes de v1 y 5 de WallTypst), "bauhaus", "blueprint" (plano),
+//    "quotation" (epigrafe; antes `inscription`: 15 variantes de v1, 8 de WallTypst y 9 de
+//    blockquotes), "bauhaus", "blueprint" (plano),
 //    "bands" (franjas), "proof" (demostracion), "mosaic" (mosaico), "tiles"
 //    (teselas), "leaves" (hojas), "obituary" (esquela), "folio",
 //    "bordered-quote", "bordered-chapter", "bordered-question" (las orlas),
@@ -26,8 +27,10 @@
 //  Crear presets fuera del repo: `presets` (los descriptores) y `build` (build.typ) reexporta `scaffold`, `canvas`, `read-parts`… y `frame(preset: …)` acepta
 //  un descriptor `(name:, make:, variants:)` o una función.
 //
+//  Nombres en español: `i18n` (las tablas) y `es` (las funciones: `es.marco`, `es.suizo`…).
+//
 //  lib es el único que conoce todos los presets: aquí está la tabla de nombres.
-//  Ningún archivo del paquete importa lib.
+//  Ningún archivo del paquete importa lib, salvo `modules/i18n/es.typ`, la capa española, que va encima.
 // ─────────────────────────────────────────────────────────────
 
 #import "frame.typ" as _frame
@@ -48,11 +51,13 @@
 #import "/src/modules/helpers/helpers.typ" as helpers
 #import "/src/modules/calendar/calendar.typ" as calendars
 #import "/src/modules/clock/clock.typ" as clocks
+// El español (y cualquier otro idioma) como capa de nombres: `i18n.translate("es", "presets", "suizo")`.
+#import "/src/modules/i18n/i18n.typ" as i18n
 #import "/src/modules/typography/typography.typ": pairings
 #import "/src/resources/dropcaps/dropcaps.typ": dropcap, ornate-dropcap, ornate-initial
 #import "/src/plain/plain.typ": plain, preset as _plain
 #import "/src/presets/swiss/swiss.typ": swiss, preset as _swiss
-#import "/src/presets/inscription/extended.typ": inscription, preset as _inscription
+#import "/src/presets/quotation/quotation.typ": quotation, preset as _quotation
 #import "/src/presets/bauhaus/bauhaus.typ": bauhaus, preset as _bauhaus
 #import "/src/presets/blueprint/blueprint.typ": blueprint, preset as _blueprint
 #import "/src/presets/bands/bands.typ": bands, preset as _bands
@@ -73,7 +78,7 @@
 #import "/src/presets/stairs/stairs.typ": stairs, preset as _stairs
 #import "/src/presets/social-quote/social-quote.typ": social-quote, preset as _social-quote
 #import "/src/presets/timepiece/timepiece.typ": timepiece, preset as _timepiece
-#import "/src/presets/anaglyph/anaglyph.typ": anaglyph, preset as _anaglyph
+#import "/src/presets/display-type/display-type.typ": display-type, preset as _display-type
 #import "/src/presets/tableau/tableau.typ": tableau, preset as _tableau
 #import "/src/presets/tableboard/tableboard.typ": tableboard, preset as _tableboard
 #import "/src/resources/tabletop/scene.typ" as tabletop
@@ -82,7 +87,7 @@
 #let _presets = (
   plain: _plain,
   swiss: _swiss,
-  inscription: _inscription,
+  quotation: _quotation,
   bauhaus: _bauhaus,
   blueprint: _blueprint,
   bands: _bands,
@@ -103,11 +108,14 @@
   stairs: _stairs,
   social-quote: _social-quote,
   timepiece: _timepiece,
-  anaglyph: _anaglyph,
+  display-type: _display-type,
   tableau: _tableau,
   passage: _passage,
   tableboard: _tableboard,
 )
+
+// Los presets renombrados: su nombre viejo da un error que dice el nuevo.
+#let _renamed = (inscription: "quotation", anaglyph: "display-type")
 
 // Los descriptores por nombre (make:, variants:): la base de `build.extend` y de los presets propios.
 #let presets = _presets
@@ -116,11 +124,22 @@
 #let frame(preset: auto, ..args) = {
   let p = if preset == auto { _presets.plain } else if type(preset) == str {
     if preset not in _presets {
-      panic("frame: preset desconocido " + repr(preset) + " (hay: " + _presets.keys().join(", ") + "; o pasa una función)")
+      panic("frame: unknown preset " + repr(preset) + (if preset in _renamed { " (renamed to " + repr(_renamed.at(preset)) + ")" }
+        else { " (available: " + _presets.keys().join(", ") + "; or pass a function)" }))
     }
     _presets.at(preset)
   } else { preset }
   _frame.frame(preset: p, ..args)
 }
+
+// Las funciones en español sobre este frame y los elementos (`es.marco`, `es.suizo`, `es.etiqueta`…).
+// Con `*`, desde el repo: `#import "/src/modules/i18n/es.typ": *` (es.typ importa lib: es la capa de encima).
+#let es = i18n.surface("es", frame: frame, presets: _presets.keys(), elements: (
+  tag: tag, subhead: subhead, headline: headline, main: main, prose: prose, conclusion: conclusion,
+  quote: quote, epigraph: epigraph, verse: verse, footer: footer, brand: brand, numeral: numeral,
+  versus: versus, list: list, date: date, author: author, years: years, occupation: occupation, work: work,
+  call: call, next: next, hint: hint, handle: handle, coda: coda, gloss: gloss, note: note, caption: caption,
+  pivot: pivot, calendar: calendar, clock: clock, glyph: glyph, ruler: ruler, pager: pager,
+))
 
 #let version = "0.2.0"

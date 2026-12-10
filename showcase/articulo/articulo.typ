@@ -29,7 +29,7 @@
 
 // Color de los títulos: el acento, si se lee sobre el papel (AA); si no, la
 // tinta. Una paleta monocromática o clara puede dar un acento casi igual al papel.
-#let color-titulo(t) = if (palettes.is-aa)(t.colors.accent, t.colors.paper) { t.colors.accent } else { t.colors.ink }
+#let title-color(t) = if (palettes.is-aa)(t.colors.accent, t.colors.paper) { t.colors.accent } else { t.colors.ink }
 
 // El tema activo se guarda en estado de documento (no en una variable #let)
 // para que `primer-parrafo` — llamado por el usuario DENTRO del cuerpo,
@@ -38,7 +38,7 @@
 // función, no al tema que `articulo()` resuelva en cada uso (mismo
 // problema de fondo que encontramos con el sombreado de palette/fonts en
 // social.typ).
-#let _tema-activo = state("articulo-tema", none)
+#let _active-theme = state("articulo-theme", none)
 
 #let articulo(
   titulo: none,
@@ -52,19 +52,19 @@
   doc,
 ) = {
   let t = make-theme(theme: theme, accent: accent, fonts: fonts)
-  _tema-activo.update(t)
+  _active-theme.update(t)
 
   set page(paper: paper, margin: 2.2cm, fill: t.colors.paper, numbering: "1", number-align: center)
   set text(font: t.fonts.body, fill: t.colors.ink, size: 11pt, lang: "es")
   set par(justify: true, leading: 0.8em, first-line-indent: 1em, spacing: 1.1em)
 
   show heading.where(level: 1): it => block(above: 1.8em, below: 1em)[
-    #set text(font: t.fonts.display, weight: 800, size: 17pt, fill: color-titulo(t))
+    #set text(font: t.fonts.display, weight: 800, size: 17pt, fill: title-color(t))
     #set par(first-line-indent: 0pt)
     #it.body
   ]
   show heading.where(level: 2): it => block(above: 1.4em, below: 0.7em)[
-    #set text(font: t.fonts.display, weight: 700, size: 13pt, fill: color-titulo(t))
+    #set text(font: t.fonts.display, weight: 700, size: 13pt, fill: title-color(t))
     #set par(first-line-indent: 0pt)
     #it.body
   ]
@@ -73,12 +73,12 @@
   if titulo != none {
     align(center)[
       #if categoria != none [
-        #box(fill: color-titulo(t).transparentize(85%), inset: (x: 8pt, y: 3pt), radius: 8pt)[
-          #text(font: t.fonts.body, size: 7.5pt, weight: 700, tracking: 0.12em, fill: color-titulo(t), upper(categoria))
+        #box(fill: title-color(t).transparentize(85%), inset: (x: 8pt, y: 3pt), radius: 8pt)[
+          #text(font: t.fonts.body, size: 7.5pt, weight: 700, tracking: 0.12em, fill: title-color(t), upper(categoria))
         ]
         #v(0.6em)
       ]
-      #text(font: t.fonts.display, weight: 900, size: 22pt, fill: color-titulo(t), titulo)
+      #text(font: t.fonts.display, weight: 900, size: 22pt, fill: title-color(t), titulo)
       #if autor != none or fecha != none [
         #v(0.5em)
         #text(font: t.fonts.body, size: 8.5pt, fill: t.colors.quiet)[
@@ -99,6 +99,6 @@
 // pasó a `articulo()` más arriba en el documento. `..args` reenvía
 // cualquier parámetro extra de dropcap() (gap, indent, depth, etc.).
 #let primer-parrafo(body, alto: 3, ..args) = context {
-  let t = _tema-activo.get()
-  dropcap(body, font: t.fonts.display, fill: color-titulo(t), height: alto, ..args)
+  let t = _active-theme.get()
+  dropcap(body, font: t.fonts.display, fill: title-color(t), height: alto, ..args)
 }

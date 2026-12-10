@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 #import "../_common.typ": *
 #import "/src/modules/color/palettes/contrast.typ": readable-on
-#import "/src/modules/superbg/azar.typ": _secuencia
+#import "/src/modules/superbg/prng.typ": _sequence
 
 #let theme = (
     paper: rgb("#e9edf2"),
@@ -25,16 +25,16 @@
   let g = geo(d)
   let L = g.L
   let F = font-of(d, ("Inter", "Liberation Sans"))
-  let (desde, hasta) = sizes-of(d, g, 72, 22)
+  let (from, to) = sizes-of(d, g, 72, 22)
   let resp = reply-of(d.reply)
-  let contenido(s) = {
+  let contents(s) = {
     set text(font: F, lang: "es", fill: c.ink)
     set par(leading: 0.5em, spacing: 0.8em)
     show highlight: it => text(fill: c.accent, weight: 600, it.body)
     let av = calc.max(L(64), calc.min(1.25 * s, L(116)))
     let tn = calc.max(L(24), 0.5 * s)
     let tm = 0.92 * tn
-    let puntos = box(width: 1.3 * tn, height: 0.5 * tn,
+    let points = box(width: 1.3 * tn, height: 0.5 * tn,
       for i in range(3) { place(dx: i * 0.5 * tn, dy: 0.16 * tn, circle(radius: 0.1 * tn, fill: c.quiet, stroke: none)) })
     grid(columns: (av, 1fr, auto), column-gutter: L(20), align: (left + horizon, left + horizon, right + top),
       avatar(d.photo, d.initials, av, c0.accent),
@@ -42,7 +42,7 @@
         text(size: tn, weight: 700, d.name)
         if d.verified { h(0.25 * tn); badge(0.86 * tn, c0.accent) }
       }, if d.handle != none { text(size: tm, fill: c.quiet, d.handle) }),
-      puntos)
+      points)
     v(L(30))
     if d.tag != none {
       block(below: L(16), text(size: tm, fill: c.quiet, d.tag))
@@ -68,7 +68,7 @@
       metrics-row(d.metrics, 1.05 * tn, c.quiet, size: tm)
     }
   }
-  sheet(d, c, "post", contenido, desde, hasta, insets: (56, 96), font: F,
+  sheet(d, c, "post", contents, from, to, insets: (56, 96), font: F,
     card: (w, h, bleed) => block(width: w, height: h, fill: c.card,
       radius: if bleed { 0pt } else { L(28) }, stroke: if bleed { none } else { L(2) + c.guide }))
 }

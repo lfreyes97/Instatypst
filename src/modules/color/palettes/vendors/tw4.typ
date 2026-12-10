@@ -162,13 +162,13 @@
 #let steps() = ("50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950")
 
 #let family(fam) = {
-  if not (fam in data) { panic("tw4: familia desconocida: " + fam + " -- disponibles: " + families().join(", ")) }
+  if not (fam in data) { panic("tw4: unknown family: " + fam + "; available: " + families().join(", ")) }
   data.at(fam)
 }
 
 #let get(fam, step) = {
   let ramp = family(fam)
   let key = str(step)
-  if not (key in ramp) { panic("tw4: paso desconocido: " + key + " -- disponibles: " + steps().join(", ")) }
+  if not (key in ramp) { panic("tw4: unknown step: " + key + "; available: " + steps().join(", ")) }
   ramp.at(key)
 }

@@ -34,7 +34,7 @@
 #let table-margin(margin) = {
   if type(margin) == length { (x: margin, y: margin) }
   else if type(margin) == dictionary { (x: margin.at("x", default: 14mm), y: margin.at("y", default: 14mm)) }
-  else { panic("margin: se esperaba una longitud o (x:, y:), no " + repr(margin)) }
+  else { panic("margin: expected a length or (x:, y:), not " + repr(margin)) }
 }
 
 // Campo de visión del sensor con esa focal.
@@ -51,7 +51,7 @@
   margin: (x: 14mm, y: 14mm),
 ) = {
   if distance <= focal-length {
-    panic("distance: la cámara (" + repr(distance) + ") debe estar más lejos que la focal (" + repr(focal-length) + ")")
+    panic("distance: the camera (" + repr(distance) + ") must be farther than the focal length (" + repr(focal-length) + ")")
   }
   let m = table-margin(margin)
   let (bw, bh) = paper

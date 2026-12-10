@@ -27,7 +27,7 @@
   for s in steps {
     let key = str(s)
     if not (key in _lightness) {
-      panic("ramp: paso sin claridad conocida: " + key)
+      panic("ramp: step with no known lightness: " + key)
     }
     let l = _lightness.at(key)
     let frac = l / 100

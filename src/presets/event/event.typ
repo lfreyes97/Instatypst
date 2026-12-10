@@ -47,10 +47,10 @@
   for c in kids {
     if repr(c.func()) in ("parbreak", "linebreak") { out.push(()) } else { out.last().push(c) }
   }
-  let blanco(c) = repr(c.func()) == "space"
+  let blank(c) = repr(c.func()) == "space"
   out.map(l => {
-    while l.len() > 0 and blanco(l.first()) { l = l.slice(1) }
-    while l.len() > 0 and blanco(l.last()) { l = l.slice(0, -1) }
+    while l.len() > 0 and blank(l.first()) { l = l.slice(1) }
+    while l.len() > 0 and blank(l.last()) { l = l.slice(0, -1) }
     l.join()
   }).filter(l => l != none)
 }
@@ -153,7 +153,7 @@
     let air(s) = 0.9 * size-detail + 0.1 * s
     let detail-height = if detail-block != none { measure(detail-block).height + air(size-headline * tall) } else { 0pt }
     let make-headline(s) = block(width: util, text(size: s, weight: 700, tracking: -0.015em, if headline == none { [] } else { headline }))
-    let s = (ctx.fit-down)(make-headline, size-headline * tall, y1 - y0 - detail-height, min: 44pt, paso: 2pt)
+    let s = (ctx.fit-down)(make-headline, size-headline * tall, y1 - y0 - detail-height, min: 44pt, step: 2pt)
     let stack = {
       make-headline(s)
       if detail-block != none {

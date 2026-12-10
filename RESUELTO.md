@@ -3,6 +3,114 @@
 Lo que fue deuda y ya se cerró, con el porqué. Hermano de `DEUDA.md`, que solo guarda lo que falta.
 Cuando algo de `DEUDA.md` se resuelve, se pasa aquí; la historia fina está en git.
 
+## `inscription` → `quotation` y `anaglyph` → `display-type` (9 dic 2026)
+
+La propuesta, las alternativas descartadas y las 17 decisiones están en `spec/propuesta-quotation-anaglyph.md`
+(«Decisiones tomadas»). En resumen:
+
+- **`quotation`** sustituye a `inscription` (un nombre viejo da un error que dice el nuevo; en español,
+  `lamina-cita`, y `inscripcion`/`epigrafe` siguen valiendo). Un solo preset sobre el scaffold: `extended.typ`,
+  `inscription.typ` y `_legacy/` se borraron. Las 15 variantes de v1 son reglas (de `sheet` propio a la lámina del
+  scaffold), con sus temas y fuentes en un descriptor por variante; `_legacy/_base.typ` pasó a
+  `quotation/_fit.typ` (sin errores) y los temas de v1 (`legacy-themes`) a cada variante. Renombradas: `vellum` →
+  `illuminated`, `headstone` → `stone`, `cartouche` → `museum-label`, `leaves` → `heavy`, `mesh` → `swiss-grid`,
+  `lines` → `bleed-rule`, `night` → `nocturne`, `dawn` → `horizon`, `psalm` → `marginalia`. Entran las tres de
+  comilla de `anaglyph` (`giant-mark`, `paired-marks`, `opening-mark`) y nueve bloques de `blockquotes` hechos
+  lámina (`editorial`, la variante por defecto, `accent-bar`, `tinted-bar`, `card`, `opening`, `pull-quote`,
+  `side-attribution`, `handwritten`, `poem`). La cita sale de una sola regla: `quote` (std) > `main` > `verse` >
+  `epigraph` > suelto; la línea de autor junta `author`, `years` y `occupation`. Sin cita se dibuja la composición;
+  si no cabe, baja hasta la mitad del mínimo y deja la marca `overflow` (`<instatypst-issue>`), que
+  `mcp/server.py` convierte en error. Arreglos: un tema parcial ya no borra el de la variante (cambia
+  `tests/i18n-es.typ`, pp. 3–4: el acento es el oro de `mourning`), `accent:` y `fonts:` llegan a todas, el
+  paginador también, y `sunrise` mide la cita con su fuente (antes con la de Typst: la banda de luz se ajusta).
+- **`display-type`** sustituye a `anaglyph`. Variantes: `three-words`, `stacked`, `stacked-outline`, `keyword`,
+  `color-bands`, `glyph`, `word`, `giant-word`, `spine`, `fade`, `initial`, `disc`, `overprint`,
+  `roman-numeral` (lee también `#numeral`), `twin-initial`, `twin-initial-sans`, `glyph-title`. Roles de tinta
+  `accent`, `accent-2`…; fuentes por rol (`display`, `body`, `annotation`, `echo`); formato `desktop`; `k` =
+  1,08 u sobre `ctx.u`; opción `effect:` (auto · none · un efecto de `typography.effects`). `glitcher` maqueta y
+  `effects.layers` pinta (añadidos aditivos a `effects.typ`: `font` en una pasada, `head` como función,
+  `recolor`). `signature`, `glyph-at` y `wall-layout` pasaron a `core/blocks.typ`.
+- Núcleo: `core/artboard` tiene `desktop` (1920 × 1080); el descriptor de un preset admite `artboards`
+  (formato por variante) y `renamed`; el scaffold acepta `default-fonts` como diccionario de roles, con roles de
+  fuente extra; `blockquotes.frame` es `panel`. `spec/contrato.md` se restauró.
+- Medido por hashes SVG (412 salidas de `tests/`, `tests/modules/`, `tests/quotation/` y `examples/walltypst/`):
+  idénticas salvo las de arriba y, por `effects`, `twin-initial*` (38–57 mil px de 3,7 M) y los contornos de
+  `stacked-outline`, `spine`, `overprint` y `paired-marks` (< 100 px, unión redonda). Las demás láminas de
+  `display-type` cambian de hash con 0 px.
+
+## El código en inglés y la capa española (9 dic 2026)
+
+El código de `src/` está en inglés: lo interno (variables, parámetros, claves, funciones privadas,
+archivos) y los mensajes de error, que describen la API actual. Los comentarios pueden seguir en
+español. Se hizo con un renombrado por diccionario sobre el código (no sobre comentarios ni
+cadenas), con guardas contra choques con Typst y con nombres ya ligados, y se midió por hashes:
+las 333 salidas SVG de `tests/`, `tests/modules/`, `tests/inscription/` y `examples/walltypst/`
+son idénticas antes y después (y las de `showcase/`).
+
+- **`inscription`**: `_legado/` → `_legacy/` (`_temas.typ` → `_themes.typ`), `variants/_comun-a/b/c.typ`
+  → `_common-a/b/c.typ`. Los roles de color de v1 son los de V2 (`fondo`, `tinta`, `suave`, `acento`,
+  `linea` → `paper`, `ink`, `quiet`, `accent`, `guide`; `hondo`, `claro`, `bruma`, `rojo`, `amarillo`,
+  `azul` → `deep`, `light`, `mist`, `crimson`, `yellow-role`, `blue-role`), así que `inscription.make`
+  ya no los traduce. Funciones: `ajustar-alto` → `fit-height`, `cuerpo-al-ancho` → `size-to-width`,
+  `escala` → `scale-factor`, `medida` → `dimensions`, `area-trabajo` → `work-area`, `encajar` → `fit-in`,
+  `temas-lamina` → `legacy-themes`, `resolver-tema` → `resolve-legacy-theme`, `_mezcla` → `_mix`. Del
+  registro de temas de v1 se quitaron los temas de otros presets (`suizo`, `vino`, `cita-*`…) y
+  `derivados-lamina`: ningún estilo los alcanzaba.
+- **Motivos** (`resources/motifs/`): `_arcos` → `_arcs`, `_curvas-de-nivel` → `_contours`
+  (`curvas-de-nivel` → `contour-lines`), `_hojas-piezas` → `_leaf-pieces` (`hoja`, `flor`, `pareja` →
+  `leaf`, `flower`, `pair`; esquinas `no`/`so` → `nw`/`sw`; diagonal `bajada`/`subida` → `falling`/`rising`),
+  `_texto` → `_text-flow` (`capa-texto` → `text-layer`, `resolver-bloque` → `resolve-block`), `_huecos` →
+  `_obstacles` (`ob-caja`… → `ob-box`, `ob-circle`, `ob-rhombus`, `ob-polygon`), `_lamina` → `_work-area`.
+- **`dropcaps`**: `_filtro-desgaste` → `_wear-filter`, `_resolver-alto` → `_resolve-height`, `_a-texto` →
+  `_to-text`, `_con-etiqueta` → `_with-label`, `_en-linea` → `_inline`, `_tinta` → `_ink`. Ya no importa
+  `theme-v1`: el estilo `"theme"` lee `accent` e `ink` de un tema de V2 (`theme: auto` da los dos colores
+  de v1), y `modules/theme-v1/` se borró. Los ids SVG `desgaste` y `calado` no se renombran (DEUDA.md).
+- **`superbg`**: `papel.typ` → `paper.typ`, `tramas.typ` → `halftone.typ`, `catalogo.typ` → `catalog.typ`,
+  `azar.typ` → `prng.typ` (`_secuencia` → `_sequence`), `_motor` → `_engine`, `_capa` → `_layer`. La
+  cabecera de `lib.typ` describía la API vieja (`bg-plano`, `angulo:`, `papel-crema`) y el error de la capa
+  pedía `nombre`/`tipo`: ahora es la API actual. Valores públicos que seguían en español: `bg-waves(anchor:)`
+  `"abajo"`/`"arriba"` → `"bottom"`/`"top"`; `bg-paper(spine:)` → `"left"`, `"right"`, `"top"`, `"bottom"`.
+- **`topography`**: las claves ya eran inglesas; quedaban las variables y la cabecera (`semilla`, `grosor`,
+  las familias en español), que describen ahora la API.
+- **`core/pliego.typ`** → `core/sheet.typ`.
+- **Scripts**: `auditar-fuentes` → `audit-fonts`, `catalogo` → `catalog`, `convertir-cafe` → `convert-coffee`,
+  `exhaustivo(-v1)` → `exhaustive(-v1)`, `foto-de-lamina` → `sheet-photo`, `generar-griego` → `generate-greek`,
+  `generar-G-T` → `generate-G-T`, `instalar-hooks` → `install-hooks`, `medir-fleurones` → `measure-fleurones`,
+  `medir-fuentes` → `measure-fonts`, `nueva-plantilla` → `new-template`, `sincronizar-rama` → `sync-branch`.
+- **Pruebas**: `azucar-*` → `shorthand-*` (`azucar-folio-glosa` → `shorthand-folio-gloss`), `leaves-sin-titulo` →
+  `leaves-untitled`, `elementos-como-argumentos` → `elements-as-arguments`, `vacio` → `empty`, `tema-catalogo` →
+  `theme-catalog`, `anidado` → `nested`, `externo` → `external`, `swiss-sin-remate` → `swiss-no-conclusion`,
+  `vocabulario` → `vocabulary`, `walltypst-registro` → `walltypst-registry`; `modules/derivadores` → `derivers`,
+  `modules/verificadores` → `verifiers`.
+- **Orlas y `fleurones`**: los colores internos (`mesh`, `stripe`, `ornament`, `rule`) y los modos de
+  `rosette` (`mirror`, `rotate`) ya estaban en inglés; solo quedaban comentarios.
+
+**Nombres públicos dudosos, decididos** (criterio: inglés semántico que diga la función; un nombre, una cosa):
+
+| Antes | Ahora | Por qué |
+|---|---|---|
+| `dates` | `years` | Se confundía con `date` (la fecha de un evento) por una letra; son años de vida o de la obra. |
+| `title-role` | `occupation` | Nadie lo usaba y no decía qué es; es lo que el autor es («pastor», «teólogo»). `role` choca con los roles de color y de fuente. |
+| `superbg-preset`, `preset-layers`, `preset-list`, capa `(kind: "preset")` | `bg-catalog`, `catalog-layers`, `catalog-names`, `(kind: "catalog")` | En Instatypst «preset» es un diseño de `frame`; en superbg es un fondo del catálogo con nombre. |
+| `pliego`, `en-caja` (de `build`) | `sheet`, `embed` | Código en inglés; `embed` dice lo que hace: meter una pieza, escalada, en otro documento. |
+| `fit-down(…, paso:)` | `fit-down(…, step:)` | El único parámetro con nombre en español de `build`. |
+| `brand` | `brand` | Se queda: es elemento (`#brand[…]`) y argumento de `frame`, que lo pasa al preset como elemento; no hace falta un recurso. |
+| `date` | `date` | Se queda: la fecha de un evento. |
+
+Los alias españoles de todos ellos están en `i18n` (`fechas`/`años`, `cargo`, `marca`, `fecha`…).
+
+**`i18n`**: además de meses y días (misma API: `month-name`, `day-name`, `day-initials`, `of-word`,
+`long-date`), `names.es` es la tabla de alias por categoría (presets, variantes por preset, elementos,
+formatos, temas, parejas, opciones y propiedades, valores de `border`/`chain`/`style`, roles de un tema en
+diccionario y el catálogo de superbg), con los nombres de v1 como alias. Se comparan sin tildes ni
+mayúsculas. `translate` da el nombre inglés (un nombre inglés pasa; uno desconocido es un error que
+lista los alias), `lookup` devuelve `none`, `translate-args` traduce una llamada entera, `check` busca
+choques (también entre opciones y elementos, que son claves de una misma llamada, y entre los nombres
+de las funciones) y se ejecuta al cargar. `surface` arma las funciones en español; `lib` exporta `i18n` y
+`es` (el diccionario de funciones) y `src/modules/i18n/es.typ` las da con `*` (es la única pieza que importa
+lib: va encima). `tests/modules/i18n.typ` prueba las tablas y `tests/i18n-es.typ` pone cada lámina en
+español junto a su par inglés: dan la misma página.
+
 ## Lo de v1 que faltaba para `main` (7 dic 2026)
 
 `scripture`/`pasaje` es el preset `passage` (`vs`, `ch`); `consejo`, `evento` y `contraste` son `tip`, `event` y
@@ -95,7 +203,7 @@ con criterio, preset por preset; `rayar`, `hoja`, `lienzo-orlado`, `temas-orla`,
 
 ## La migración aditiva (5.1)
 
-La migración es aditiva, en la rama `feat-v2`, sobre la etiqueta `v1-final`:
+La migración fue aditiva, en la rama `feat-v2` (hoy `main`), sobre la etiqueta `v1-final`:
 
 1. **Módulos** `validate`, `color` y `typography`, con sus pruebas.
 2. **`superbg` y `fleurones`.** De 17 archivos de `superbg`, 14 eran idénticos; las

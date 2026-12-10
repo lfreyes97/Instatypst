@@ -32,8 +32,8 @@
 /// Devuelve rol → familia para todos los roles que la pareja permita.
 #let resolve-fonts(fonts, default, fn: "swiss") = {
   let find(n) = {
-    assert(n in pairings, message: fn + ": pareja tipográfica desconocida " + repr(n)
-      + " (parejas: " + pairings.keys().join(", ") + ")." + suggest(n, pairings.keys()))
+    assert(n in pairings, message: fn + ": unknown font pairing " + repr(n)
+      + " (pairings: " + pairings.keys().join(", ") + ")." + suggest(n, pairings.keys()))
     pairings.at(n)
   }
   let keys = find(default)
@@ -43,7 +43,7 @@
       check-keys(fonts, font-roles, "fonts", fn: fn)
       let f = fonts
       if "main" in f {
-        assert("body" not in f or f.body == f.main, message: fn + ": `fonts.main` es alias de `fonts.body`; da uno solo")
+        assert("body" not in f or f.body == f.main, message: fn + ": `fonts.main` is an alias of `fonts.body`; give only one")
         f.insert("body", f.remove("main"))
       }
       keys = keys + f
@@ -62,7 +62,7 @@
 #let resolve-font(f, fonts, fn: "swiss") = {
   expect(f, str, "font", fn: fn)
   if f in font-roles {
-    assert(f in fonts, message: fn + ": la pareja tipográfica no define el rol de fuente `" + f + "`")
+    assert(f in fonts, message: fn + ": the font pairing does not define the font role `" + f + "`")
     fonts.at(f)
   } else if f in font-tokens { font-tokens.at(f).family } else { f }
 }

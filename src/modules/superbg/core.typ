@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
-//  superbg / core.typ — NIVEL 3: motor superbg() (dispatch de capas)
+//  superbg / core.typ — NIVEL 3: el motor de capas de superbg()
 // ─────────────────────────────────────────────────────────────
 
-#import "_util.typ": sizes, _check-size, _normalizar
+#import "_util.typ": sizes, _check-size, _normalize
 #import "solid.typ": bg-solid
 #import "gradient.typ": bg-gradient
 #import "spots.typ": bg-blob, bg-aura
@@ -12,16 +12,16 @@
 #import "mesh.typ": bg-mesh
 #import "waves.typ": bg-waves
 #import "topo.typ": bg-topo
-#import "tramas.typ": bg-halftone, bg-rays
+#import "halftone.typ": bg-halftone, bg-rays
 #import "memphis.typ": bg-memphis
-#import "papel.typ": bg-paper, bg-coffee, bg-coffee-stain
+#import "paper.typ": bg-paper, bg-coffee, bg-coffee-stain
 
 // Dibuja UNA capa dict. `size` se propaga a las capas SVG que lo
 // necesitan (aura/patrón/viñeta/frame). `theme` se reenvía para
 // defaults (puente Instatypst sin importarlo).
-#let _capa(c, size, theme) = {
+#let _layer(c, size, theme) = {
   if type(c) != dictionary or "kind" not in c {
-    panic("superbg: cada capa debe ser dict con `tipo` — recibido: " + repr(c))
+    panic("superbg: each layer is a dictionary with `kind`, got " + repr(c))
   }
   let t = c.kind
   if t == "solid" {
@@ -47,7 +47,7 @@
   } else if t == "mesh" {
     bg-mesh(c.at("colors", default: auto), size: size, points: c.at("dots", default: auto), radii: c.at("radii", default: auto), blur: c.at("blur", default: auto), background: c.at("background", default: none), seed: c.at("seed", default: 7), theme: theme)
   } else if t == "waves" {
-    bg-waves(c.at("colors", default: auto), background: c.at("background", default: white), size: size, amplitude: c.at("amplitude", default: 90), turns: c.at("turns", default: 2), phase: c.at("phase", default: 0), base: c.at("base", default: 0.62), gap: c.at("gap", default: 0.13), offset: c.at("offset", default: 0.9), anchor: c.at("anchor", default: "abajo"), layers: c.at("layers", default: auto), theme: theme)
+    bg-waves(c.at("colors", default: auto), background: c.at("background", default: white), size: size, amplitude: c.at("amplitude", default: 90), turns: c.at("turns", default: 2), phase: c.at("phase", default: 0), base: c.at("base", default: 0.62), gap: c.at("gap", default: 0.13), offset: c.at("offset", default: 0.9), anchor: c.at("anchor", default: "bottom"), layers: c.at("layers", default: auto), theme: theme)
   } else if t == "topo" {
     bg-topo(color: c.at("color", default: none), background: c.at("background", default: rgb("#fafaf9")), size: size, center: c.at("center", default: auto), rings: c.at("rings", default: 14), gap: c.at("gap", default: 46), wobble: c.at("wobble", default: 18), thickness: c.at("thickness", default: 1.6), opacity: c.at("opacity", default: 30%), seed: c.at("seed", default: 5), theme: theme)
   } else if t == "halftone" {
@@ -57,22 +57,22 @@
   } else if t == "memphis" {
     bg-memphis(colors: c.at("colors", default: auto), background: c.at("background", default: auto), size: size, density: c.at("density", default: 26), seed: c.at("seed", default: 3), thickness: c.at("thickness", default: 5), opacity: c.at("opacity", default: 85%), theme: theme)
   } else if t == "paper" {
-    bg-paper(color: c.at("color", default: rgb("#efe4c8")), stain: c.at("stain", default: rgb("#8a6a3a")), stains: c.at("stains", default: 55%), fibers: c.at("fibers", default: 30%), grain: c.at("grain", default: 35%), rust: c.at("rust", default: 9), edges: c.at("edges", default: 40%), scan: c.at("scan", default: false), spine: c.at("spine", default: "izquierda"), coffee: c.at("coffee", default: 0), coffee-color: c.at("coffee-color", default: rgb("#8a5a2b")), seed: c.at("seed", default: 11), size: size)
+    bg-paper(color: c.at("color", default: rgb("#efe4c8")), stain: c.at("stain", default: rgb("#8a6a3a")), stains: c.at("stains", default: 55%), fibers: c.at("fibers", default: 30%), grain: c.at("grain", default: 35%), rust: c.at("rust", default: 9), edges: c.at("edges", default: 40%), scan: c.at("scan", default: false), spine: c.at("spine", default: "left"), coffee: c.at("coffee", default: 0), coffee-color: c.at("coffee-color", default: rgb("#8a5a2b")), seed: c.at("seed", default: 11), size: size)
   } else if t == "coffee" {
     bg-coffee(cups: c.at("cups", default: 2), drops: c.at("drops", default: 3), color: c.at("color", default: rgb("#8a5a2b")), intensity: c.at("intensity", default: 1), radius: c.at("radius", default: auto), seed: c.at("seed", default: 3), size: size)
   } else if t == "coffee-stain" {
     bg-coffee-stain(which: c.at("which", default: "A"), x: c.at("x", default: 0.7), y: c.at("y", default: 0.25), width: c.at("width", default: 0.45), tint: c.at("tint", default: auto), opacity: c.at("opacity", default: 50%), rotation: c.at("rotation", default: 0deg), mirror: c.at("mirror", default: false), size: size)
-  } else if t == "preset" {
-    // Se resuelve en presets.typ para evitar ciclo de imports —
-    // core no conoce nombres, delega por hook dinámico.
-    panic("superbg: capa preset sin resolver — llama a superbg() desde lib.typ, no a _capa() directo")
+  } else if t == "catalog" {
+    // Se resuelve en lib.typ (catalog.typ importa core.typ: aquí no se
+    // conocen los nombres del catálogo).
+    panic("superbg: unresolved catalog layer; call superbg() from lib.typ, not _layer() directly")
   } else {
-    panic("superbg: tipo de capa desconocido \"" + t + "\" — usa plano | gradiente | blob | aura | malla | patron | vignette | ruido | halftone | rayos | olas | topo | memphis | papel | cafe | mancha-cafe | imagen | frame | vidrio")
+    panic("superbg: unknown layer kind \"" + t + "\"; use solid | gradient | blob | aura | mesh | pattern | vignette | noise | halftone | rays | waves | topo | memphis | paper | coffee | coffee-stain | image | frame | glass | catalog")
   }
 }
 
-// Motor interno (sin presets): apila capas en orden.
-#let _motor(layers, size, theme) = {
+// El motor interno (sin el catálogo): apila las capas en orden.
+#let _engine(layers, size, theme) = {
   let size = _check-size(size)
-  layers.map(c => _capa(c, size, theme)).join()
+  layers.map(c => _layer(c, size, theme)).join()
 }

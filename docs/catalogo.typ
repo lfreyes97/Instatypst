@@ -4,7 +4,7 @@
 //  nombre, la descripción de su cabecera y una llamada que lo genera.
 //  Las miniaturas y el índice (docs/catalogo/) los genera el script; no
 //  se versionan. Regenerar:
-//      python3 scripts/catalogo.py            (añade --png para PNG)
+//      python3 scripts/catalog.py            (añade --png para PNG)
 // ─────────────────────────────────────────────────────────────
 
 #let datos = json("catalogo/catalogo.json")
@@ -196,7 +196,7 @@
   Cada sección muestra todas las láminas que produce una demo, en su orden, con el formato en pt
   (= px de la imagen final). La llamada es una representativa, copiada de la demo; la demo completa
   está en el archivo indicado. Para regenerar el catálogo:
-  #h(4pt) `python3 scripts/catalogo.py` #h(4pt) (con `--png` exporta también estas páginas a PNG;
+  #h(4pt) `python3 scripts/catalog.py` #h(4pt) (con `--png` exporta también estas páginas a PNG;
   con nombres de preset, rehace solo esas miniaturas).
 ]
 #v(8pt)

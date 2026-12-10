@@ -3,7 +3,7 @@
 //
 //  bauhaus = plain (scaffold) + estas reglas.
 //  Elementos que reconoce (elements.typ): tag, subhead, main, conclusion,
-//  author, dates, brand; cada uno también como argumento (`author: […]`).
+//  author, years, brand; cada uno también como argumento (`author: […]`).
 //  Opción del preset: lowercase; el resto viaja en las propiedades de los
 //  elementos (main.size), en el tema y en `fonts`.
 //
@@ -52,14 +52,14 @@
 #let _rules(ctx, lowercase) = {
   let author = ctx.parts.at("author", default: none)
   let author = if author == none { none } else { author.body }
-  let dates = ctx.parts.at("dates", default: none)
-  let dates = if dates == none { none } else { dates.body }
+  let years = ctx.parts.at("years", default: none)
+  let years = if years == none { none } else { years.body }
   let (width, height, tm) = (ctx.width, ctx.height, ctx.tm)
   let (ink, quiet, accent) = (tm.ink, tm.quiet, tm.accent)
   let (yellow, blue) = (tm.yellow, tm.blue)
   let brand = ctx.brand
-  let formato = (width / 1pt, height / 1pt)
-  let k = calc.min(formato.at(0) / 1080, formato.at(1) / 1350)
+  let artboard = (width / 1pt, height / 1pt)
+  let k = calc.min(artboard.at(0) / 1080, artboard.at(1) / 1350)
   let m = 72pt * k // margen
   let u = calc.min(width, height)
   let text-width = width * 0.54
@@ -84,7 +84,7 @@
     set par(leading: 0.34em)
 
     // textura de papel (v1: `textura: true`, ruido muy tenue en la tinta)
-    place(superbg.bg-pattern(pattern: "noise", color: ink, opacity: 14%, size: formato))
+    place(superbg.bg-pattern(pattern: "noise", color: ink, opacity: 14%, size: artboard))
 
     // barra azul al pie, con su remate rojo
     let bar = 20pt * k
@@ -94,11 +94,11 @@
 
     context {
       // cabecera: autor en versalitas espaciadas, fechas debajo
-      let header = if author == none and dates == none { none } else {
+      let header = if author == none and years == none { none } else {
         block({
           if author != none { label(size: 32pt, weight: 700, tracking: 0.12em, author) }
-          if author != none and dates != none { v(10pt * k) }
-          if dates != none { label(size: 28pt, weight: 400, fill: quiet, dates) }
+          if author != none and years != none { v(10pt * k) }
+          if years != none { label(size: 28pt, weight: 400, fill: quiet, years) }
         })
       }
       let (hw, hh) = if header == none { (0pt, 0pt) } else {
@@ -133,7 +133,7 @@
       let gt = text-y - gap-ground
       let cap = if height > 1.5 * width { 0.40 * u } else { 0.36 * u }
       let g = 0.046 * u // grosor de la barra
-      let min-incl = 22deg
+      let min-slant = 22deg
       let air-header = 40pt * k
       let (header-right, header-bottom) = (m + hw, m + hh)
       // Para un lado L: dónde va el borde izquierdo del cuadrado (sx) y si cabe
@@ -148,9 +148,9 @@
           if dy < r { x-min = calc.max(x-min, header-right + calc.sqrt(calc.pow(r / 1pt, 2) - calc.pow(dy / 1pt, 2)) * 1pt - L) }
           if cy < header-bottom + air-header { x-min = calc.max(x-min, header-right + air-header) }
         }
-        let sx-incl = m + L / calc.tan(min-incl) - L
+        let sx-slant = m + L / calc.tan(min-slant) - L
         let sx-bleed = width - 1.8 * L
-        let sx = if sx-incl >= sx-bleed { sx-bleed } else { calc.min(sx-incl, width - m - 2 * L) }
+        let sx = if sx-slant >= sx-bleed { sx-bleed } else { calc.min(sx-slant, width - m - 2 * L) }
         let sx = calc.max(x-min, sx)
         let cx = sx + L
         let gv = g / calc.cos(calc.atan2((cx - m) / 1pt, L / 1pt))
@@ -205,7 +205,7 @@
   default-theme: _default-theme,
   default-fonts: none,
   extra-roles: ("yellow", "blue"),
-  known: ("tag", "subhead", "main", "conclusion", "author", "dates", "brand"),
+  known: ("tag", "subhead", "main", "conclusion", "author", "years", "brand"),
   fn: "bauhaus",
   elements: elements,
   rules: ctx => _rules(ctx, lowercase),

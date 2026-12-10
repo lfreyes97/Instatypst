@@ -40,9 +40,9 @@
   let inner = borders.inner-colors(ctx.tm, theme-name)
 
   borders.bordered-canvas(fl, ctx, inner, fell, border, chain, (c, w, field-height, kind) => {
-    let safe = if kind == "historia" { 200pt } else { 46pt }
+    let safe = if kind == "story" { 200pt } else { 46pt }
     let s = { let n = borders.text-length(question); if n > 160 { 46pt } else if n > 100 { 54pt } else { 62pt } }
-    let s = if kind == "historia" { s * 1.12 } else { s }
+    let s = if kind == "story" { s * 1.12 } else { s }
     box(width: w, height: field-height, inset: (x: 60pt, top: safe, bottom: safe), {
       stack(
         dir: ttb,

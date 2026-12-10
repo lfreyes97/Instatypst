@@ -138,7 +138,7 @@
   let L(v) = v * k
   let props-of(name) = { let p = part(name); if p == none { (:) } else { p.props } }
   let landscape = width > height
-  let ultra = width / height > 2
+  let is-ultrawide = width / height > 2
   let size = (width / 1pt, height / 1pt)
 
   if variant == "month" {
@@ -153,7 +153,7 @@
     place(top + left, (topography.window)(field, 0))
     place(top + left, superbg(((kind: "vignette", color: black, intensity: 45%),), size: size))
 
-    let col = if ultra { 0.74 } else if landscape { 0.69 } else { 0.14 }
+    let col = if is-ultrawide { 0.74 } else if landscape { 0.69 } else { 0.14 }
     let dy = if landscape { 100 } else { 160 }
     let cal = _calendar(ctx, props-of("calendar"), k, cell: if landscape { 48 } else { 66 }, month-size: if landscape { 50 } else { 70 },
       gap: 16, rule: false, legend: false, today-fill: ctx.tm.accent)
@@ -182,7 +182,7 @@
     place(top + left, superbg(((kind: "noise", color: black, opacity: 4%),), size: size))
     let block = _clock(ctx, props-of("clock"), k, "analog", size: 540, date-step: 5, date-min: 20, date-weight: 500,
       date-tracking: 0.2, date-color: ctx.tm.quiet, gap: 40, font: "Instrument Sans", date-font: "Instrument Sans", align-to: center)
-    let fx = if ultra { 0.76 } else if landscape { 0.72 } else { 0.5 }
+    let fx = if is-ultrawide { 0.76 } else if landscape { 0.72 } else { 0.5 }
     let fy = if landscape { 0.48 } else { 0.42 }
     context {
       let m = measure(block)
@@ -294,7 +294,7 @@
   ..elements,
 ) = {
   let variant = if variant == auto { "month" } else { variant }
-  assert(variant in variants, message: "timepiece: variante desconocida " + repr(variant) + " (hay: " + variants.join(", ") + ")")
+  assert(variant in variants, message: "timepiece: unknown variant " + repr(variant) + " (available: " + variants.join(", ") + ")")
   // el tema por defecto: fijo, o derivado de `clock` (la franja del día, el día de la semana)
   let clock = read-parts(body, known: ("clock",)).parts.at("clock", default: none)
   let clock = if clock == none { (:) } else { clock.props }

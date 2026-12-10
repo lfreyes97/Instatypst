@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
 //  tableau.typ — el preset `tableau`: composición libre, arte con texto
 //
-//  Una escena compuesta donde el **arte manda** y el texto la acompaña (a diferencia de `anaglyph`, donde la
-//  tipografía es la imagen, y de `inscription`, donde el verso es lo central). Una forma, un horizonte, una trama:
+//  Una escena compuesta donde el **arte manda** y el texto la acompaña (a diferencia de `display-type`, donde la
+//  tipografía es la imagen, y de `quotation`, donde la cita es lo central). Una forma, un horizonte, una trama:
 //  lo que cada plantilla de WallTypst dibuja con capas gráficas más un bloque de título o un verso.
 //
 //  tableau = plain (scaffold) + estas reglas. Una variante por preset de WallTypst:
@@ -171,7 +171,7 @@
   ..elements,
 ) = {
   let variant = if variant == auto { "eclipse" } else { variant }
-  assert(variant in variants, message: "tableau: variante desconocida " + repr(variant) + " (hay: " + variants.join(", ") + ")")
+  assert(variant in variants, message: "tableau: unknown variant " + repr(variant) + " (available: " + variants.join(", ") + ")")
   scaffold(
     body,
     artboard: artboard,

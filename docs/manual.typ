@@ -4,14 +4,14 @@
 //  Compilar:  typst compile --root . --font-path Fonts docs/manual.typ docs/manual.pdf
 //
 //  Cada ejemplo se evalúa al compilar: el código mostrado es el que se ejecuta, y la lámina se
-//  reduce a su sitio con `en-caja` (src/core/pliego.typ). Las listas de formatos, temas,
+//  reduce a su sitio con `embed` (src/core/sheet.typ). Las listas de formatos, temas,
 //  parejas tipográficas y variantes salen del código, no están copiadas. La referencia de
 //  presets (elementos y opciones) está escrita a mano desde la cabecera de cada preset: si un
 //  preset cambia, hay que tocarla aquí (DEUDA.md).
 // ─────────────────────────────────────────────────────────────
 
 #import "../src/lib.typ" as lib
-#import "../src/core/pliego.typ": en-caja
+#import "../src/core/sheet.typ": embed
 #import "../src/core/pager.typ": styles as pager-styles
 #import "../src/modules/color/color.typ": themes, resolve-theme, resolve-fill
 #import "../src/modules/typography/typography.typ" as typography
@@ -106,7 +106,7 @@
 // una lámina evaluada, a un ancho dado (w × h son los del artboard, en px)
 #let lamina(c, w, h, ancho) = {
   let k = ancho / (w * 1pt)
-  box(width: ancho, height: h * 1pt * k, stroke: borde, radius: 2pt, clip: true, en-caja(k, evaluar(c)))
+  box(width: ancho, height: h * 1pt * k, stroke: borde, radius: 2pt, clip: true, embed(k, evaluar(c)))
 }
 
 // código a la izquierda y lámina a la derecha
@@ -151,7 +151,7 @@
   Este paquete de Typst genera láminas para redes y pantallas: citas, anuncios, portadas de capítulo y carteles.
   El contenido se separa del estilo: se escribe el texto, se elige un preset y se declara un `artboard`.
   #v(1fr)
-  #text(size: 9pt)[Documentación de la rama `feat-v2`. Los ejemplos se evalúan al compilar este archivo.]
+  #text(size: 9pt)[Documentación de la v2 (rama `main`). Los ejemplos se evalúan al compilar este archivo.]
 ]
 
 #show outline.entry: it => {
@@ -221,7 +221,8 @@ determina su presentación. Elementos habituales:
   n("verse"), [Texto en líneas de verso.],
   n("author"), [Quién dijo o escribió el texto.],
   n("work"), [De dónde procede el texto.],
-  n("dates"), [Los años de vida o de la obra del autor.],
+  n("years"), [Los años de vida o de la obra del autor (antes `dates`).],
+  n("occupation"), [Qué es el autor: «pastor», «teólogo» (antes `title-role`).],
   n("numeral"), [Número destacado.],
   n("date"), [Día y mes de un evento.],
   n("call"), [La llamada a la acción («Inscríbete»).],
@@ -348,9 +349,9 @@ Para aplicar `pager` a todas las láminas: `#let lamina = frame.with(pager: true
 Un preset puede vivir fuera del paquete: `frame(preset:)` acepta un descriptor `(name:, make:, variants:)` o una función
 `make(body, artboard:, theme:, ..opciones)`. `build` reexporta con lo que están escritos los presets del paquete:
 `scaffold` (tema, fuentes, elementos, marca y paginador), `canvas`, `read-parts`, `fit-down`, `fit-width`,
-`resolve-artboard`, `pager-layer`, `pliego`/`en-caja`, `blocks` y `dropcap`. Su firma es pública: un cambio es un cambio de
+`resolve-artboard`, `pager-layer`, `sheet`/`embed`, `blocks` y `dropcap`. Su firma es pública: un cambio es un cambio de
 versión. El contexto que reciben las reglas está descrito en `src/plain/scaffold.typ`; un ejemplo completo y compilable
-es `tests/externo.typ`.
+es `tests/external.typ`.
 
 ```typ
 #import "@local/instatypst:0.2.0": frame, build, main, tag
@@ -403,9 +404,9 @@ Cada ficha registra los elementos que lee el preset, sus opciones además de las
 // (id, qué es, elementos, opciones, formato por defecto)
 #let fichas = (
   ("plain", "Define la lámina y su color; es la base de los demás presets. Sin variante, dibuja el contenido sin aplicar estilos a los elementos.", "ninguno propio; la variante post usa main, epigraph, author y brand", "variant, margin (96)", "portrait"),
-  ("swiss", "Disposición tipográfica jerárquica: etiqueta, subtítulo, texto principal y cierre.", "tag, subhead, main, conclusion, author, dates, brand", "—", "portrait"),
-  ("bauhaus", "Estructura de swiss con formas geométricas primarias.", "tag, subhead, main, conclusion, author, dates, brand", "lowercase (true)", "portrait"),
-  ("inscription", "Epígrafe; cada variante cambia la superficie.", "epigraph, author, work, brand", "variant (\"luto\"), guides (false)", "portrait"),
+  ("swiss", "Disposición tipográfica jerárquica: etiqueta, subtítulo, texto principal y cierre.", "tag, subhead, main, conclusion, author, years, brand", "—", "portrait"),
+  ("bauhaus", "Estructura de swiss con formas geométricas primarias.", "tag, subhead, main, conclusion, author, years, brand", "lowercase (true)", "portrait"),
+  ("quotation", "Una cita que es la lámina (antes inscription): estilos de v1, de WallTypst y bloques de blockquotes. La cita: quote > main > verse > epigraph > suelto.", "quote, main, verse, epigraph, author, years, occupation, work, brand (ruler)", "variant (\"editorial\"), seed (1), guides (false)", "portrait; desktop en las de WallTypst"),
   ("blueprint", "Cuadrícula y cotas de plano técnico, con palabras resaltadas en el texto principal.", "prose, main, author, work, brand", "highlight, step, major-every, scale, sheet, margin", "portrait"),
   ("bands", "Franjas de color que enmarcan la cita y el pie, sobre una imagen opcional.", "quote, headline, footer, brand", "image, veil, text-to, stretch, header, rule, margin, text-margin", "square"),
   ("proof", "Demostración: una lista enlaza las premisas.", "headline, author, work, brand, y en cada ítem de la lista: main, versus", "margin (84pt), rule-gap, start", "square"),
@@ -426,7 +427,7 @@ Cada ficha registra los elementos que lee el preset, sus opciones además de las
   ("social-quote", "Cita de red social con autor y usuario.", "main, author, handle, date, tag, brand (la cita es el quote)", "variant (\"classic\"), style, initials, photo, quote-mark, note-left, note-right, area, anchor, verified, metrics, reply", "portrait"),
   ("passage", "Un pasaje bíblico con filete, capitular y versículos (vs, ch).", "headline (la referencia), tag (la versión), verse, brand", "margin (88pt), size, drop (2; ninguna con `dir: rtl`), dir (ltr | rtl, para hebreo), lang", "portrait"),
   ("timepiece", "Calendarios y relojes.", "calendar, clock, verse, work, brand", "variant (\"month\"), margin (120)", "(1920, 1080) (sin nombre)"),
-  ("anaglyph", "Texto en capas de tinta; la semilla controla el desplazamiento.", "main, epigraph, verse, author, work, glyph, tag, subhead, brand", "variant (\"triple\"), seed (1)", "(1920, 1080) (sin nombre)"),
+  ("display-type", "La tipografía es la imagen (antes anaglyph): palabras en tinta y glifos protagonistas.", "main, epigraph, verse, author, work, glyph, numeral, tag, subhead, brand", "variant (\"three-words\"), seed (1), effect (auto)", "desktop = (1920, 1080)"),
   ("tableau", "Composición libre en la que el elemento visual ocupa el lugar principal y el texto se adapta a él.", "tag, main, subhead, verse, work, brand", "variant (\"eclipse\"), seed (1)", "(1920, 1080) (sin nombre)"),
   ("tableboard", "Una hoja de papel fotografiada sobre una mesa de madera; la variante `fluid` deja fluir el texto por varias láminas.", "headline, subhead, author, brand (en cover)", "variant (\"page\"), orientation (auto), distance (250mm), angle (0.55deg), paper-size (\"a5\")", "portrait (1080 × 1350)"),
 )
@@ -483,7 +484,10 @@ para construir una lámina. Son módulos independientes de los presets.
 == Citas en bloque
 
 `blockquotes` define doce estilos de cita de ancho completo. Todos reciben el cuerpo como primer argumento y
-`author`, `work`, `accent`, `size` y `theme` como argumentos con nombre.
+`author`, `work`, `accent`, `size` y `theme` como argumentos con nombre. La pieza contenedora es `panel`
+(antes `frame`, que se llamaba como la puerta de entrada). Nueve de estos bloques son también láminas: las
+variantes `editorial`, `accent-bar`, `tinted-bar`, `card`, `opening`, `pull-quote`, `side-attribution`,
+`handwritten` y `poem` del preset `quotation`.
 
 #ejemplo-escala("#import \"/src/modules/blockquotes/blockquotes.typ\" as bq
 #bq.editorial(author: [Bavinck], work: [Magnalia Dei])[El hombre es un enigma que solo halla su solución en Dios.]")
@@ -530,7 +534,7 @@ politónico por sílabas, y con `grc` no separa nada.
   n("fleurones"), [Orlas, bandas y ornamentos.],
   n("calendar"), [Un mes en cuadrícula.],
   n("clock"), [La esfera, el cielo por hora y el reloj digital.],
-  n("i18n"), [Nombres de meses y días por idioma (actualmente solo `es`).],
+  n("i18n"), [Meses y días por idioma, y la tabla de nombres en español (`names.es`, `translate`). Las funciones en español están en `es` y en `src/modules/i18n/es.typ` (`#import …: *` da `marco`, `suizo`, `etiqueta`…).],
 )
 
 Cada módulo y sus exportaciones están descritos en `src/modules/README.md`. Los siete primeros se ejemplifican
@@ -693,7 +697,7 @@ El scaffold fija la lista `body`, `greek`, `hebrew` y Typst toma, glifo a glifo,
 el griego o el hebreo escrito dentro de un preset sale con la fuente de su rol sin llamar a `gr()` ni a `he()`.
 Estos siguen haciendo falta para `lang` y para `dir: rtl` (el hebreo). Todas las parejas dan griego politónico y
 hebreo con cantilación en el texto (sans con sans, serif con serif); solo `scholarly` y `scholarly-sans` los cubren
-también en el `display`, que cada estilo fija por su cuenta y no usa la lista. `scripts/auditar-fuentes.py --tabla`
+también en el `display`, que cada estilo fija por su cuenta y no usa la lista. `scripts/audit-fonts.py --tabla`
 regenera la tabla de soporte y falla si un token declara una escritura que la fuente no cubre; con `--render` compara
 además el dibujo de textos Unicode equivalentes (griego precompuesto y combinante, hebreo con las marcas en otro orden).
 
@@ -748,7 +752,7 @@ las fuentes ya resueltas. Se usa dentro del preset propio (cap. @cap-preset), pe
 === Cortes y características OpenType
 
 Typst no avisa si pides un peso, una cursiva o una característica que la fuente no tiene: usa el peso más cercano, la
-romana o ignora la característica, sin decir nada. `scripts/medir-fuentes.py` mide lo que Typst ve en `Fonts/` (estilos y
+romana o ignora la característica, sin decir nada. `scripts/measure-fonts.py` mide lo que Typst ve en `Fonts/` (estilos y
 pesos, o el rango del eje `wght`) y las características de compostura que trae cada archivo (`onum`, `smcp`, `tnum`,
 `ss01`…), y lo guarda en `font-faces.typ`. `typography` lo expone:
 
@@ -772,8 +776,22 @@ pesos, o el rango del eje `wght`) y las características de compostura que trae 
 *pasadas* superpuestas (cada una con su color, desplazamiento y trazo). Sus funciones son `line` (una línea),
 `stacked` (varias, apiladas), `paragraph` (párrafo ajustado), `glyph` (un carácter protagonista), `bands` (una
 banda de color por línea) y `at` (anclar un cuerpo en una caja). El azar es determinista: depende de `seed` y de
-la clave de cada pasada. Es una herramienta para composiciones que no usan un preset; los presets `anaglyph` y
-`proof` son ejemplos de uso.
+la clave de cada pasada. Es una herramienta para composiciones que no usan un preset; el preset `display-type` es el ejemplo de uso.
+Desde diciembre de 2026 glitcher solo maqueta: las pasadas las pinta `effects.layers`, y el estado
+`glitcher.effect` (lo fija la opción `effect:` de `display-type`) cambia todas las pasadas por un efecto.
+
+=== Efectos de texto: `effects`
+
+`typography.effects` reúne los efectos de texto en ocho familias: *rellenos* (`hard-split`, `conic-ring`, `halftone`,
+`image-fill`: devuelven un relleno para `text(fill: …)`), *copias* (`rgb-split`, `shadow`, `halo`, `trail`, `emboss`),
+*contornos* (`ghost`, `neon-cross`, `outlines`), *recortes* (`slices`, `vhs`, `cut`, `drip`), *superposiciones*
+(`noise`, `scanlines`), *letras* (`wave`, `ramp`, `tiles`, `redact`, `marker`) y *recetas* (`crt`, `dissolve`).
+El cuerpo va siempre último y el efecto hereda la fuente y el tamaño del contexto. `layers` y `band` son las
+dos primitivas: copias bajo el texto y un efecto aplicado a una sola franja.
+
+#ejemplo("#frame(preset: \"plain\", artboard: \"square\", theme: (paper: black, ink: white))[
+  #align(center + horizon, text(size: 200pt, weight: 800)[#typography.effects.rgb-split[odio]])
+]", w: 1080, h: 1080, ancho: 4cm)
 
 == `superbg:` fondos
 
@@ -793,11 +811,11 @@ El fondo se sitúa con `place` bajo el contenido y toma el `size` de la lámina.
   )), size: (1080, 1080)))
 ]", w: 1080, h: 1080, ancho: 4cm)
 
-Fondos predefinidos (`superbg.preset-list()`):
+Fondos predefinidos (`superbg.catalog-names()`):
 
 #{
   set text(size: 8.6pt)
-  lib.superbg.preset-list().map(n => raw(n)).join[ · ]
+  lib.superbg.catalog-names().map(n => raw(n)).join[ · ]
 }
 
 == `topography:` curvas para fondos

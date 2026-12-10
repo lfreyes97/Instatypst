@@ -58,7 +58,7 @@
     let safe = 36pt
     // malla de fondo en todo el campo
     place(fl.diaper(fl.f1, "AD", w, field-height, 72pt, c.mesh))
-    let k = if kind == "historia" { 1.25 } else if kind == "vertical" { 1.1 } else { 1.0 }
+    let k = if kind == "story" { 1.25 } else if kind == "vertical" { 1.1 } else { 1.0 }
     box(width: w, height: field-height, inset: (x: 44pt, top: safe, bottom: safe), {
       grid(
         columns: 1fr, rows: (1fr, auto), row-gutter: 26pt,

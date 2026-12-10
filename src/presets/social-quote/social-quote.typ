@@ -82,8 +82,8 @@
   aura: _aura.theme, minimal: _minimal.theme, underline: _underline.theme,
 )
 
-#let _check-variant(variant) = assert(variant in _variants, message: "social-quote: variante desconocida "
-  + repr(variant) + " (hay: " + _variants.keys().join(", ") + ")")
+#let _check-variant(variant) = assert(variant in _variants, message: "social-quote: unknown variant "
+  + repr(variant) + " (available: " + _variants.keys().join(", ") + ")")
 
 #let _rules(ctx, variant, o) = {
   let (width, height) = (ctx.width, ctx.height)
@@ -93,10 +93,10 @@
   let author = p.at("author", default: none)
   let position = if author == none { "bottom" } else { author.props.at("position", default: "bottom") }
   if position not in ("bottom", "top", "side") {
-    panic("social-quote: author.position es \"bottom\", \"top\" o \"side\", no " + repr(position))
+    panic("social-quote: author.position is \"bottom\", \"top\" or \"side\", not " + repr(position))
   }
   if o.style not in ("card", "bleed", "open") {
-    panic("social-quote: style es \"card\", \"bleed\" u \"open\", no " + repr(o.style))
+    panic("social-quote: style is \"card\", \"bleed\" or \"open\", not " + repr(o.style))
   }
   // la cita: `main` si se da; si no, el contenido suelto (un `quote` de Typst o texto)
   let quote-body = if part("main") != none { part("main") } else { ctx.loose }

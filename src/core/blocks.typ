@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  core/blocks.typ — bloques de maquetación que comparten los presets de WallTypst
-//  (timepiece, anaglyph, tableau, inscription)
+//  (timepiece, display-type, tableau, quotation)
 //
 //  Reciben `ctx` (tema, fuentes, medidas del scaffold), por eso son de `core` y no
 //  módulos. Los ayudantes puros (`legible`, `aspect`, `pick`, `anchors`) están en
@@ -11,9 +11,15 @@
 //    title-block(ctx, tag, main, sub, k, …)  kicker, título, filete opcional y bajada (`bloque` de WallTypst)
 //    block-at(position, mx, my, k, body)  un bloque colocado por posición y márgenes (`colocar`)
 //    in-cell(c, anchor, body)             el cuerpo anclado dentro de una celda de `grid`
+//    signature(ctx, author, work, k, …)  la firma: autor y obra apilados, legibles sobre el papel (`b-cita`)
+//    glyph-at(ctx, sign, passes, k, …)    un glifo protagonista con sus pasadas, anclado en el lienzo o en una celda
+//    wall-layout(width, height, ku, asp, …)  la retícula de las variantes de una palabra (columnas por aspecto)
+//  (estas tres eran de `anaglyph`; las comparten display-type y las variantes de comilla de quotation)
 // ─────────────────────────────────────────────────────────────
 
 #import "/src/modules/helpers/helpers.typ": legible, aspect, pick, anchors
+#import "/src/modules/typography/typography.typ": glitcher
+#import "/src/modules/grid/grid.typ": layout-grid
 
 // el verso: el mayor tamaño (bajando de 5 en 5 %) con el que cabe en `height`.
 // Todo en k de WallTypst; los valores por defecto son los de WallTypst.
@@ -105,3 +111,41 @@
     block(width: w, stack(dir: ttb, spacing: L(gap), ..pieces.map(x => align(align-to, x))))
   }
 }
+
+// la firma de un texto: el autor y la fuente, apilados. Todo en k de WallTypst; los valores por defecto son los de `b-cita`
+#let signature(ctx, au, wk, k, size: 60, min-size: 18, step: 3.4, ratio: 1.618, tracking: 0.18, weight: 700,
+    font: "annotation", case: "upper", dash: "", source-style: "normal", align-to: left,
+    author-color: auto, source-color: auto) = {
+  let fs = calc.max(min-size * k, size * k / calc.pow(ratio, step))
+  let body-font = (ctx.font)(font)
+  let author-text = if au == none { none } else {
+    let t = [#dash#au.body]
+    if case == "upper" { upper(t) } else if case == "smallcaps" { smallcaps(t) } else { t }
+  }
+  // como todo texto en WallTypst (`pinta`/`legible`): si el color no se lee sobre el papel, el de mayor contraste
+  let readable(c) = legible(if c == auto { ctx.tm.ink } else { c }, ctx.tm.paper, ctx.tm.ink, fs)
+  let pieces = (
+    if au != none { text(font: body-font, size: fs, weight: weight, tracking: tracking * 1em, fill: readable(author-color), author-text) },
+    if wk != none { text(font: body-font, size: fs, style: source-style, fill: readable(source-color), wk.body) },
+  ).filter(x => x != none)
+  stack(dir: ttb, spacing: fs * 0.5, ..pieces.map(x => align(align-to, x)))
+}
+
+// un glifo anclado en el lienzo, o en una celda (`cell`): `x`, `y` en fracciones de la caja; dx/dy en k
+#let glyph-at(ctx, sign, passes, k, font, size, x, y, anchor, seed, key, cell: none, dx: 0, dy: 0, style: "normal", weight: "regular",
+    target-width: none, size-max: 99999, align-to: top + left) = {
+  let g = glitcher.glyph(sign, passes, k, font: font, base: ctx.tm.ink, weight: weight, style: style, size: size,
+    target-width: target-width, size-max: size-max, align-to: align-to, seed: seed, key: key)
+  if cell == none {
+    glitcher.at(ctx.width, ctx.height, x, y, anchor, dx: dx * k, dy: dy * k, g)
+  } else {
+    let (cw, ch) = (cell.w * 1pt, cell.h * 1pt)
+    place(top + left, dx: cell.x * 1pt, dy: cell.y * 1pt, box(width: cw, height: ch, glitcher.at(cw, ch, x, y, anchor, dx: dx * k, dy: dy * k, g)))
+  }
+}
+
+// la retícula de las variantes de una palabra (columnas por aspecto; filas y margen según la plantilla)
+#let wall-layout(width, height, ku, asp, rows: (landscape: 8, vertical: 12), margin: (landscape: 80, vertical: 56)) = layout-grid(
+  width / 1pt, height / 1pt, ku, (columns: pick((landscape: 12, ultrawide: 16, vertical: 6), asp), rows: pick(rows, asp),
+    gutter: 24, margin: pick(margin, asp), safe: "desktop"))
+

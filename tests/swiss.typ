@@ -3,7 +3,7 @@
 #import "../src/lib.typ": *
 
 #let marca = text(font: "Inter", size: 18pt, weight: 700, tracking: 0.12em)[TU MARCA]
-#let comun = (author: [B. B. WARFIELD], dates: [1851 – 1921], brand: [#marca])
+#let comun = (author: [B. B. WARFIELD], years: [1851 – 1921], brand: [#marca])
 
 // 1 — cuadrado, frase larga
 #frame(preset: "swiss", artboard: "instagram", ..comun)[

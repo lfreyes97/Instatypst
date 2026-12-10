@@ -38,12 +38,12 @@
   let bot = width / 1mm * 10 * (1 + k)
   let (x0t, x1t) = (w / 2 - top / 2, w / 2 + top / 2)
   let (x0b, x1b) = (w / 2 - bot / 2, w / 2 + bot / 2)
-  let puntos = _n(x0t) + "," + "0 " + _n(x1t) + ",0 " + _n(x1b) + "," + _n(h) + " " + _n(x0b) + "," + _n(h)
+  let points = _n(x0t) + "," + "0 " + _n(x1t) + ",0 " + _n(x1b) + "," + _n(h) + " " + _n(x0b) + "," + _n(h)
 
   // la luz: eje del degradado, de lado a lado de la hoja
   let (cx, cy) = (w / 2, h / 2)
-  let largo = calc.abs(w * calc.cos(light)) + calc.abs(h * calc.sin(light))
-  let (dx, dy) = (calc.cos(light) * largo / 2, calc.sin(light) * largo / 2)
+  let extent = calc.abs(w * calc.cos(light)) + calc.abs(h * calc.sin(light))
+  let (dx, dy) = (calc.cos(light) * extent / 2, calc.sin(light) * extent / 2)
 
   let g = calc.max(0, calc.min(grain, 1))
   let cv = calc.max(0, calc.min(curvature, 1))
@@ -52,7 +52,7 @@
   let svg = (
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + _n(w) + " " + _n(h) + "'>"
     + "<defs>"
-    + "<clipPath id='p'><polygon points='" + puntos + "'/></clipPath>"
+    + "<clipPath id='p'><polygon points='" + points + "'/></clipPath>"
     // corte irregular
     + "<filter id='corte' x='-3%' y='-3%' width='106%' height='106%'>"
     + "<feTurbulence type='fractalNoise' baseFrequency='0.07' numOctaves='2' seed='" + str(seed) + "' result='r'/>"
@@ -78,7 +78,7 @@
     + "</linearGradient>"
     + "</defs>"
     + "<g filter='url(#corte)'>"
-    + "<polygon points='" + puntos + "' fill='" + _hex(paper) + "' stroke='" + _hex(stroke-color) + "' stroke-width='5'/>"
+    + "<polygon points='" + points + "' fill='" + _hex(paper) + "' stroke='" + _hex(stroke-color) + "' stroke-width='5'/>"
     + "<g clip-path='url(#p)'>"
     + "<rect width='" + _n(w) + "' height='" + _n(h) + "' filter='url(#mancha)' opacity='" + _n(0.32 * g) + "'/>"
     + "<rect width='" + _n(w) + "' height='" + _n(h) + "' filter='url(#grain)' opacity='" + _n(0.7 * g) + "'/>"

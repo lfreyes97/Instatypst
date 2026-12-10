@@ -25,8 +25,8 @@ documento legible; su comprobación automática (`verificar`) está pendiente
 | `list` | lista | Elementos en serie. Es el `list` de Typst (`- a`): el preset lo reconoce y lo estiliza. | — | `std`, alias `itemize` |
 | `date` | fecha | Día y mes de un evento. | — | — |
 | `author` | autor | Quién dijo o escribió el texto. | — | grupo `atribucion` |
-| `dates` | fechas | Los años de vida o de la obra del autor. | — | grupo `atribucion` |
-| `title-role` | cargo o título | Qué es el autor: «pastor», «teólogo»… | — | grupo `atribucion` |
+| `years` | fechas, años | Los años de vida o de la obra del autor. Era `dates` hasta el 9 de diciembre de 2026: se confundía con `date`. | `dates` | grupo `atribucion` |
+| `occupation` | cargo, oficio | Qué es el autor: «pastor», «teólogo»… Era `title-role` hasta el 9 de diciembre de 2026 (no decía qué es; `role` choca con los roles de color y de fuente). | `title-role` | grupo `atribucion` |
 | `work` | obra | De dónde procede el texto. | — | grupo `atribucion` |
 | `call` | llamada | La llamada a la acción: lo que se le pide al lector («Inscríbete»). | — | `event`, `bordered-chapter` |
 | `next` | siguiente | La invitación a pasar a la pieza siguiente de una serie («Desliza →»). | — | `slide` |
@@ -39,11 +39,18 @@ documento legible; su comprobación automática (`verificar`) está pendiente
 | `pivot` | perno | El concepto central alrededor del cual gira un diagrama. | — | `hinge` |
 | `calendar` | calendario | Un mes en retícula de siete columnas, con hoy y las fechas marcadas. No lleva cuerpo: `year`, `month`, `today`, `marks`. Decidido el 27 de noviembre de 2026 al portar WallTypst. | — | `timepiece` |
 | `clock` | reloj | La hora y la fecha de un instante, en cifras o en esfera. No lleva cuerpo: `time`, `date`, `style`, `show-time`. Decidido el 27 de noviembre de 2026 al portar WallTypst. | — | `timepiece` |
-| `glyph` | glifo | Un carácter protagonista, muy grande, que el preset ancla y recorta; lleva el carácter como cuerpo. Decidido el 27 de noviembre de 2026 al portar WallTypst (`cartel-capas`). | — | `anaglyph` |
-| `ruler` | regla | Una escala graduada con una marca destacada (p. ej. el versículo dentro del capítulo). No lleva cuerpo: `total`, `current`. Decidido el 27 de noviembre de 2026 al portar WallTypst (`escala-versiculos`). | — | `inscription` |
+| `glyph` | glifo | Un carácter protagonista, muy grande, que el preset ancla y recorta; lleva el carácter como cuerpo. Decidido el 27 de noviembre de 2026 al portar WallTypst (`cartel-capas`). | — | `display-type` |
+| `ruler` | regla | Una escala graduada con una marca destacada (p. ej. el versículo dentro del capítulo). No lleva cuerpo: `total`, `current`. Decidido el 27 de noviembre de 2026 al portar WallTypst (`escala-versiculos`). | — | `quotation` |
 | `pager` | paginador | El lugar de una lámina en su serie: el «3 / 8» y el `next` (salvo en la última); `style` elige cómo se ve (`fraction` por defecto) y un preset puede fijar el suyo. No lleva cuerpo: `style`, `index`, `total` (la cuenta manual; sin ellos cuenta las láminas con paginador) y `reset` (abre una serie nueva). Normalmente no se escribe: lo pone `frame(pager: true)`. Decidido el 30 de noviembre de 2026 (era `lamina` de v1; `counter` choca con la librería estándar). | `lamina` | `frame` |
 
-`Antes` es el nombre que tenía en `core/v2` antes de migrar; `—` significa que
+La columna Español es la tabla de alias de `src/modules/i18n/i18n.typ` (`names.es.elements`;
+el primero es el principal, y se comparan sin tildes): `#import "/src/modules/i18n/es.typ": *` da
+`#etiqueta[…]`, `#principal[…]`, `#fechas[…]`… Donde dos nombres españoles chocan, la tabla manda:
+`versus` se escribe `versus` (o `contraste` como clave) porque `contraste` es también el preset
+`contrast`; `perno` admite `centro`; `conclusion` admite `remate`.
+
+`Antes` es el nombre que tenía en `core/v2` antes de migrar (o el inglés anterior, para los
+renombrados en dic 2026); `—` significa que
 no era hijo de un preset. Las notas significan:
 
 - `std`: elemento de la librería estándar de Typst. No se define; el preset lo
@@ -61,8 +68,8 @@ reconocen hoy:
 | Preset | Elementos |
 |---|---|
 | `plain`, `variant: "post"` | `main`, `epigraph`, `author`, `brand` |
-| `swiss` | `tag`, `subhead`, `main`, `conclusion` |
-| `inscription` | `epigraph`, `author`, `work`, `brand` |
+| `swiss` | `tag`, `subhead`, `main`, `conclusion`, `author`, `years`, `brand` |
+| `quotation` | `quote` (std), `main`, `verse`, `epigraph` (la cita, por ese orden), `author`, `years`, `occupation`, `work`, `brand`; `ruler` en su variante |
 
 Todo elemento se define en `src/elements.typ`, también los que hoy usa un solo
 preset (la última columna de la tabla dice cuál); así ningún preset exporta

@@ -10,7 +10,7 @@
 //
 //  Portada geométrica en dos colores (amarillo y azul sobre blanco, con negro
 //  para el texto) hecha con una sola pieza, la «hoja» de
-//  resources/motifs/_hojas-piezas.typ: un cuadrado con tres esquinas redondeadas
+//  resources/motifs/_leaf-pieces.typ: un cuadrado con tres esquinas redondeadas
 //  y una aguda, con un anillo del otro color y un hueco del color del papel.
 //  Tres composiciones, que son las variantes (variants/):
 //

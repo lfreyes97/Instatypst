@@ -11,7 +11,7 @@
 //  _kit.typ). Medidas en unidades de la lámina de 380.
 // ─────────────────────────────────────────────────────────────
 
-#import "/src/resources/motifs/_hojas-piezas.typ": flor
+#import "/src/resources/motifs/_leaf-pieces.typ": flower
 
 #let variant(c) = {
   let (L, W, H, M, u, roles, parts) = (c.L, c.W, c.H, c.M, c.u, c.roles, c.parts)
@@ -82,10 +82,10 @@
   guide-box(x0, y0, x1, y1, c: blue)
   let S = if c.side == auto { S } else { c.side }
   if S < 30 {
-    panic("leaves: la flor no cabe (queda un lado de " + str(calc.round(S)) + " unidades); acorta los textos o usa un formato más alto")
+    panic("leaves: the flower does not fit (a side of " + str(calc.round(S)) + " units is left); shorten the texts or use a taller artboard")
   }
   let (cx, cy) = ((x0 + x1) / 2, (y0 + y1) / 2)
-  put(cx - S, cy - S, flor(L(S), roles.deep, roles.accent, roles.paper, r-anillo: c.ring, r-hueco: c.hole))
+  put(cx - S, cy - S, flower(L(S), roles.deep, roles.accent, roles.paper, r-ring: c.ring, r-gap: c.hole))
   if caption != none {
     let r = (c.caption-block)(caption)
     let rh = measure(r).height / u

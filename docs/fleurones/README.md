@@ -24,8 +24,8 @@ El PDF no se versiona (`*.pdf` está en `.gitignore`). La clasificación se rege
 `python3 docs/fleurones/clasificar.py` solo si cambian las fuentes de flores.
 
 `clasificacion.json` no es el `assets/fleurones.json` del módulo: ese guarda las medidas de los glifos
-(las genera `scripts/medir-fleurones.py`) y este guarda la clasificación para la galería.
+(las genera `scripts/measure-fleurones.py`) y este guarda la clasificación para la galería.
 
 El catálogo de ornamentos de toda `Fonts/` que vivía antes en `ornamentos/` se quitó: nada lo leía, su JSON estaba
-desactualizado y su método (cruzar `fc-scan` con `typst fonts`) lo hace ahora `scripts/auditar-fuentes.py`.
+desactualizado y su método (cruzar `fc-scan` con `typst fonts`) lo hace ahora `scripts/audit-fonts.py`.
 Sigue en el historial de git.

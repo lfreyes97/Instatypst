@@ -79,7 +79,7 @@
 //                 05C4-05C5, 05C7); por defecto se conservan
 // Quedan las letras, el maqaf, el paseq y el sof pasuq.
 #let he-strip(s, cantillation: true, points: false) = {
-  assert(type(s) == str, message: "he-strip: se espera texto (str), no " + repr(type(s)))
+  assert(type(s) == str, message: "he-strip: expects text (str), not " + repr(type(s)))
   let out = s
   if cantillation { out = out.replace(regex("[\u{0591}-\u{05AF}]"), "") }
   if points { out = out.replace(regex("[\u{05B0}-\u{05BD}\u{05BF}\u{05C1}\u{05C2}\u{05C4}\u{05C5}\u{05C7}]"), "") }
@@ -87,19 +87,19 @@
 }
 
 // ── griego: normalizar, mayúsculas y transliteración ──
-// Typst no trae normalización Unicode: se lee la tabla de greek-tables.typ (generada por scripts/generar-griego.py)
+// Typst no trae normalización Unicode: se lee la tabla de greek-tables.typ (generada por scripts/generate-greek.py)
 // para las letras precompuestas y se tratan aparte las marcas combinantes (U+0300-036F) de un texto descompuesto.
 #let _combining = regex("^[\u{0300}-\u{036F}]$")
 
 // Sin acentos ni espíritus: ὑποτάσσω → υποτασσω. La iota suscrita se pierde (ᾳ → α).
 #let gr-plain(s) = {
-  assert(type(s) == str, message: "gr-plain: se espera texto (str), no " + repr(type(s)))
+  assert(type(s) == str, message: "gr-plain: expects text (str), not " + repr(type(s)))
   s.codepoints().map(c => if c in _gt { _gt.at(c).plain } else if c.match(_combining) != none { "" } else { c }).join()
 }
 
 // Politónico → monotónico: sin espíritus ni iota suscrita; agudo, grave y circunflejo pasan a tono: ὑποτάσσω → υποτάσσω.
 #let gr-monotonic(s) = {
-  assert(type(s) == str, message: "gr-monotonic: se espera texto (str), no " + repr(type(s)))
+  assert(type(s) == str, message: "gr-monotonic: expects text (str), not " + repr(type(s)))
   s.codepoints().map(c => {
     if c in _gt { _gt.at(c).mono }
     else if c in ("\u{0313}", "\u{0314}", "\u{0345}") { "" }
@@ -111,7 +111,7 @@
 // Mayúsculas del griego como se escriben en capitales: sin acentos ni espíritus y con la iota suscrita como letra
 // (Χριστῷ → ΧΡΙΣΤΩΙ). `upper()` de Typst deja los acentos y espíritus, que en capitales no se usan.
 #let gr-upper(s) = {
-  assert(type(s) == str, message: "gr-upper: se espera texto (str), no " + repr(type(s)))
+  assert(type(s) == str, message: "gr-upper: expects text (str), not " + repr(type(s)))
   upper(s.codepoints().map(c => {
     if c in _gt { _gt.at(c).plain + if _gt.at(c).sub { "ι" } else { "" } }
     else if c == "\u{0345}" { "ι" }
@@ -122,7 +122,7 @@
 
 // La sigma final: σ al final de palabra pasa a ς (λογοσ → λογος).
 #let gr-sigma(s) = {
-  assert(type(s) == str, message: "gr-sigma: se espera texto (str), no " + repr(type(s)))
+  assert(type(s) == str, message: "gr-sigma: expects text (str), not " + repr(type(s)))
   s.replace(regex("σ($|[^\\p{L}\\p{M}])"), m => "ς" + m.captures.at(0))
 }
 
@@ -141,7 +141,7 @@
 // raros (ρρ interno, diéresis) quedan como se describe aquí. Recibe texto (`str`), politónico o monotónico, precompuesto
 // o con marcas combinantes. Lo que no es letra griega pasa igual.
 #let translit-gr(s) = {
-  assert(type(s) == str, message: "translit-gr: se espera texto (str), no " + repr(type(s)))
+  assert(type(s) == str, message: "translit-gr: expects text (str), not " + repr(type(s)))
   // 1. cada letra con sus marcas: (ch, rough, diaer, sub)
   let ents = ()
   for c in s.codepoints() {
@@ -171,14 +171,14 @@
     let r = if l == "γ" and low(i + 1) in ("γ", "κ", "ξ", "χ") { "n" }
       else if l == "υ" and not e.diaer and ((is-letter(i - 1) and low(i - 1) in ("α", "ε", "η", "ο", "ω")) or low(i + 1) == "ι") { "u" }
       else { _lat.at(l, default: e.ch) }
-    let primera = not is-letter(i - 1)
-    if primera and h and l != "ρ" {
+    let first-part = not is-letter(i - 1)
+    if first-part and h and l != "ρ" {
       // la h va delante de la palabra; la mayúscula, en la h
       out += if is-upper { "H" + r } else { "h" + r }
-    } else if is-upper and primera {
+    } else if is-upper and first-part {
       out += upper(r.first()) + r.slice(r.first().len())
     } else { out += r }
-    if primera and h and l == "ρ" { out += "h" }
+    if first-part and h and l == "ρ" { out += "h" }
     if e.sub { out += "i" }
   }
   out
@@ -213,7 +213,7 @@
   gloss-size: 9pt,
   gutter: 14pt,
 ) = {
-  assert(language in ("greek", "hebrew", "latin"), message: "interlinear: `language` es \"greek\", \"hebrew\" o \"latin\", no " + repr(language))
+  assert(language in ("greek", "hebrew", "latin"), message: "interlinear: `language` is \"greek\", \"hebrew\" or \"latin\", not " + repr(language))
   let is-rtl = language == "hebrew"
   let lang = if language == "hebrew" { "he" } else if language == "greek" { "el" } else { "la" }
   let original-font = if language == "hebrew" {

@@ -73,11 +73,11 @@
 // con otro, el centro aclarado y los bordes oscurecidos de ese papel, para que
 // un tema oscuro dé un folio oscuro y no tinta clara sobre pergamino.
 #let _ambient(paper) = if paper == _default-theme.paper {(
-  centro: rgb("#f6ecd4"), medio: rgb("#ecdcb6"), borde: rgb("#d6bd8a"),
-  malla: (rgb("#c9a86a"), rgb("#e9d6ac"), rgb("#c4a167")),
+  center-pt: rgb("#f6ecd4"), middle: rgb("#ecdcb6"), edge: rgb("#d6bd8a"),
+  mesh: (rgb("#c9a86a"), rgb("#e9d6ac"), rgb("#c4a167")),
 )} else {(
-  centro: paper.lighten(30%), medio: paper, borde: paper.darken(14%),
-  malla: (paper.darken(20%), paper.lighten(10%), paper.darken(22%)),
+  center-pt: paper.lighten(30%), middle: paper, edge: paper.darken(14%),
+  mesh: (paper.darken(20%), paper.lighten(10%), paper.darken(22%)),
 )}
 
 // Las líneas de la glosa: el cuerpo partido por un salto de párrafo o de línea.
@@ -95,7 +95,7 @@
   let kids = if body.has("children") { body.children } else { (body,) }
   // el último espacio: un elemento `space`, o un blanco dentro del último texto
   let at = kids.rev().position(c => repr(c.func()) == "space" or (c.func() == text and c.text.contains(" ")))
-  assert(at != none, message: "folio: `work` necesita al menos dos palabras (p. ej. «Salmo 51»), no " + repr(body))
+  assert(at != none, message: "folio: `work` needs at least two words (e.g. «Salmo 51»), not " + repr(body))
   let i = kids.len() - 1 - at
   let c = kids.at(i)
   if c.func() == text {
@@ -129,7 +129,7 @@
   let family-sc = if "smallcaps" in ctx.fonts { ctx.fonts.smallcaps } else { (ctx.font)("im-fell-english-sc") }
 
   let (fx, fy) = (width / 1pt / 1080, height / 1pt / 1080)
-  let formato = (width / 1pt, height / 1pt)
+  let artboard = (width / 1pt, height / 1pt)
   let rule = accent.transparentize(72%)
   let amb = _ambient(paper)
 
@@ -146,18 +146,18 @@
     // ── Pergamino: centro más claro, bordes tostados, grano ──
     // (recursos `parchment` y `texture`: pendientes, se dibujan siempre)
     place(rect(width: 100%, height: 100%, fill: gradient.radial(
-      (amb.centro, 0%), (amb.medio, 58%), (amb.borde, 100%),
+      (amb.center-pt, 0%), (amb.middle, 58%), (amb.edge, 100%),
       center: (46%, 44%), radius: 82%,
     )))
     superbg.bg-mesh(
-      amb.malla,
+      amb.mesh,
       points: ((60 * fx, 1010 * fy), (900 * fx, 120 * fy), (1040 * fx, 900 * fy)),
       radii: (180, 260, 150),
       seed: 3,
-      size: formato,
+      size: artboard,
     )
     place(rect(width: 100%, height: 100%, fill: paper.transparentize(45%)))
-    superbg.bg-pattern(pattern: "noise", opacity: 16%, size: formato)
+    superbg.bg-pattern(pattern: "noise", opacity: 16%, size: artboard)
 
     // ── Pautado del copista ──
     for x in (x0, x1, x1 + 30pt, width - 68pt) {

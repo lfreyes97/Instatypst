@@ -9,7 +9,10 @@
 //  variant   auto = no pasarla. Con un descriptor, se valida contra sus
 //            `variants`; con una función, la valida la función.
 //  artboard  un nombre de `formats`, un (ancho, alto) en px o auto (= el que
-//            declara el preset en su descriptor, `artboard:`; si no, "portrait")
+//            declara la variante en el descriptor, `artboards: (variante: formato)`;
+//            si no, el del preset, `artboard:`; si no, "portrait")
+//  Un descriptor puede traer `renamed: (viejo: "nuevo")`: el error de una variante
+//  renombrada dice el nombre nuevo.
 //  theme, accent, brand   solo se entregan al preset si se dan: un preset que no
 //            tiene acento no ve nunca `accent:` salvo que alguien lo pase
 //  pager     false (por defecto) | true | (style:, index:, total:, reset:, lang:): el paginador de
@@ -44,16 +47,23 @@
   let entry = if type(preset) == function { (make: preset, variants: auto) } else if type(preset) == dictionary and "make" in preset {
     (make: preset.make, variants: preset.at("variants", default: ()))
   } else {
-    panic("frame: `preset` es un descriptor (make:, variants:) o una función, no " + repr(preset))
+    panic("frame: `preset` is a descriptor (make:, variants:) or a function, not " + repr(preset))
   }
   let name = if type(preset) == dictionary { preset.at("name", default: "?") } else { "?" }
   if variant != auto and entry.variants != auto {
-    assert(variant in entry.variants, message: "frame: el preset `" + name + "` " + (
-      if entry.variants.len() == 0 { "no tiene variantes" } else { "no tiene la variante " + repr(variant) + " (hay: " + entry.variants.join(", ") + ")" }
+    let renamed = if type(preset) == dictionary { preset.at("renamed", default: (:)) } else { (:) }
+    assert(variant in entry.variants, message: "frame: the preset `" + name + "` " + (
+      if entry.variants.len() == 0 { "has no variants" }
+      else if variant in renamed { "has no variant " + repr(variant) + " (renamed to " + repr(renamed.at(variant)) + ")" }
+      else { "has no variant " + repr(variant) + " (available: " + entry.variants.join(", ") + ")" }
     ))
   }
-  // `artboard: auto` es el formato que declara el preset (su descriptor), o portrait
-  let artboard = if artboard == auto and type(preset) == dictionary { preset.at("artboard", default: auto) } else { artboard }
+  // `artboard: auto` es el formato que declara la variante (`artboards` del descriptor), o el
+  // del preset (`artboard`), o portrait
+  let artboard = if artboard == auto and type(preset) == dictionary {
+    let own = if variant != auto { preset.at("artboards", default: (:)).at(variant, default: auto) } else { auto }
+    if own != auto { own } else { preset.at("artboard", default: auto) }
+  } else { artboard }
   let common = (artboard: resolve-artboard(artboard))
   if theme != auto { common.insert("theme", theme) }
   if accent != auto { common.insert("accent", accent) }

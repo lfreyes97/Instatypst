@@ -42,7 +42,7 @@
     let out = (:)
     for (i, c) in ramp.enumerate() { out.insert(str(i), c) }
     out
-  } else { panic("ramp-row: se esperaba dict o array, llegó " + str(type(ramp))) }
+  } else { panic("ramp-row: expected a dictionary or an array, got " + str(type(ramp))) }
 }
 
 #let ramp-row(title, ramp, width: 52pt, height: 40pt) = {

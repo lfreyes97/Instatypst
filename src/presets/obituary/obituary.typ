@@ -58,11 +58,11 @@
 
 // Viñeta: auto = el glifo de FLOWERS 2 de la lámina, como texto (`g` de cuerpo,
 // con `bordes` ajustados o no); un nombre de `fleurones.ornaments`; o contenido.
-#let _vignette(v, c, size, color, bordes: false) = {
+#let _vignette(v, c, size, color, edges: false) = {
   if v == none { return none }
   if v == auto {
     let t = text(font: fl.f2, size: size, fill: color, c)
-    return if bordes { text(top-edge: "bounds", bottom-edge: "bounds", t) } else { t }
+    return if edges { text(top-edge: "bounds", bottom-edge: "bounds", t) } else { t }
   }
   if type(v) == str { fl.ornament(v, size * 0.7, color) } else { v }
 }
@@ -77,8 +77,8 @@
   let props-of(kind) = { let e = p.at(kind, default: none); if e == none { (:) } else { e.props } }
   let (width, height, tm) = (ctx.width, ctx.height, ctx.tm)
   let (paper, ink, quiet) = (tm.paper, tm.ink, tm.quiet)
-  let formato = (width / 1pt, height / 1pt)
-  let k = calc.min(formato.at(0) / 1080, formato.at(1) / 1350)
+  let artboard = (width / 1pt, height / 1pt)
+  let k = calc.min(artboard.at(0) / 1080, artboard.at(1) / 1350)
 
   let headline = if "headline" in p { p.headline.body } else { ctx.loose }
   let hp = props-of("headline")
@@ -103,7 +103,7 @@
         (kind: "solid", color: paper),
         (kind: "noise", color: ink, opacity: 6%),
         (kind: "vignette", color: _vignetting(paper), intensity: 18%),
-      )), size: formato)
+      )), size: artboard)
     }
 
     // ── Orla ──
@@ -165,7 +165,7 @@
 
     // ── Pie: filete — florón — filete, autor, obra ──
     place(bottom + center, dy: -210pt * k, block(width: box-w, align(center, {
-      let vp = _vignette(footer-vignette, "x", 44pt * k, ink, bordes: true)
+      let vp = _vignette(footer-vignette, "x", 44pt * k, ink, edges: true)
       box(grid(columns: 3, column-gutter: 18pt * k, align: horizon,
         line(length: 120pt * k, stroke: 1pt * k + ink),
         vp,

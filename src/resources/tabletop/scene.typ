@@ -54,7 +54,7 @@
 #let params(who, named) = {
   for k in named.keys() {
     if k not in defaults {
-      panic(who + ": parámetro desconocido `" + k + "` — válidos: " + defaults.keys().join(", "))
+      panic(who + ": unknown parameter `" + k + "`; valid: " + defaults.keys().join(", "))
     }
   }
   defaults + named

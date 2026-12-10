@@ -46,8 +46,8 @@
     safe: ("left", "top", "right", "bottom").map(k => (k, sf.at(k, default: 0) * u)).to-dict(),
   )
 
-  let contenedor(seguro: true) = {
-    let s = if seguro { lay.safe } else { (left: 0, top: 0, right: 0, bottom: 0) }
+  let container(safe: true) = {
+    let s = if safe { lay.safe } else { (left: 0, top: 0, right: 0, bottom: 0) }
     let (ax, ay) = (s.left, s.top)
     let (aw, ah) = (W - s.left - s.right, H - s.top - s.bottom)
     let w = aw - 2 * lay.mx
@@ -55,8 +55,8 @@
     (x: ax + (aw - w) / 2, y: ay + lay.my, w: w, h: ah - 2 * lay.my)
   }
 
-  let celda(g) = {
-    let k = contenedor(seguro: g.at("safe", default: true))
+  let cell(g) = {
+    let k = container(safe: g.at("safe", default: true))
     let (n, nr) = (lay.columns, lay.rows)
     let cw = (k.w - (n - 1) * lay.gutter) / n
     let rh = (k.h - (nr - 1) * lay.row-gutter) / nr
@@ -71,12 +71,12 @@
     let w = span * cw + (span - 1) * lay.gutter
     let h = rows * rh + (rows - 1) * lay.row-gutter
     let b = g.at("bleed", default: false)
-    let lados = if b == true { ("left", "right", "top", "bottom") } else if b == "x" { ("left", "right") } else if b == "y" { ("top", "bottom") } else if b == false { () } else { (b,) }
-    let (x, w) = if "left" in lados and col == 1 { (0, w + x) } else { (x, w) }
-    let w = if "right" in lados and col + span - 1 == n { W - x } else { w }
-    let (y, h) = if "top" in lados and row == 1 { (0, h + y) } else { (y, h) }
-    let h = if "bottom" in lados and row + rows - 1 == nr { H - y } else { h }
+    let sides = if b == true { ("left", "right", "top", "bottom") } else if b == "x" { ("left", "right") } else if b == "y" { ("top", "bottom") } else if b == false { () } else { (b,) }
+    let (x, w) = if "left" in sides and col == 1 { (0, w + x) } else { (x, w) }
+    let w = if "right" in sides and col + span - 1 == n { W - x } else { w }
+    let (y, h) = if "top" in sides and row == 1 { (0, h + y) } else { (y, h) }
+    let h = if "bottom" in sides and row + rows - 1 == nr { H - y } else { h }
     (x: x, y: y, w: w, h: h)
   }
-  celda
+  cell
 }

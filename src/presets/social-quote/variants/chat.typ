@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 #import "../_common.typ": *
 #import "/src/modules/color/palettes/contrast.typ": readable-on
-#import "/src/modules/superbg/azar.typ": _secuencia
+#import "/src/modules/superbg/prng.typ": _sequence
 
 #let theme = (
     paper: rgb("#e6e3f1"),
@@ -25,11 +25,11 @@
   let g = geo(d)
   let L = g.L
   let F = font-of(d, ("DM Sans", "Inter"))
-  let (desde, hasta) = sizes-of(d, g, 80, 22)
+  let (from, to) = sizes-of(d, g, 80, 22)
   let resp = reply-of(d.reply)
-  let arriba = d.position == "top"
-  let ancho-total = g.aw - 2 * g.margin
-  let contenido(s) = {
+  let above = d.position == "top"
+  let total-width = g.aw - 2 * g.margin
+  let contents(s) = {
     set text(font: F, lang: "es", fill: c.ink)
     set par(leading: 0.5em, spacing: 0.8em)
     set highlight(fill: c.accent.transparentize(80%), extent: 0.06em, radius: 0.12em)
@@ -37,16 +37,16 @@
     context {
     let av = calc.max(L(56), calc.min(1.2 * s, L(96)))
     let gap = L(28)
-    let relleno = calc.max(L(26), 0.62 * s)
+    let fill = calc.max(L(26), 0.62 * s)
     let tn = calc.max(L(22), 0.5 * s)
-    let max-b = ancho-total - av - gap
+    let max-b = total-width - av - gap
     // lo que va dentro de la burbuja
-    let cabecera = {
+    let header = {
       text(size: tn, weight: 700, fill: c.accent, d.name)
       if d.verified { h(0.25 * tn); badge(0.85 * tn, c.accent) }
       if d.handle != none { h(0.45 * tn); text(size: 0.9 * tn, fill: c.quiet, d.handle) }
     }
-    let citada = if resp != none {
+    let quoted = if resp != none {
       block(width: 100%, fill: c.accent.transparentize(90%), radius: L(14), inset: (left: L(26), rest: L(18)),
         stroke: (left: L(6) + c.accent), {
           if resp.name != none or resp.handle != none {
@@ -58,22 +58,22 @@
           text(size: calc.max(L(20), 0.62 * s), fill: c.quiet, resp.text)
         })
     }
-    let cuerpo-t = text(size: s, d.quote)
-    let hora = if d.date != none { text(size: 0.82 * tn, fill: c.quiet, d.date) }
+    let body-t = text(size: s, d.quote)
+    let hour = if d.date != none { text(size: 0.82 * tn, fill: c.quiet, d.date) }
     // ancho natural de la burbuja (ajusta al texto si es corto)
-    let nat = calc.max(measure(cabecera).width, measure(cuerpo-t).width,
-      if hora != none { measure(hora).width } else { 0pt },
-      if citada != none { L(360) } else { 0pt })
-    let bw = calc.min(nat + 2 * relleno, max-b)
+    let nat = calc.max(measure(header).width, measure(body-t).width,
+      if hour != none { measure(hour).width } else { 0pt },
+      if quoted != none { L(360) } else { 0pt })
+    let bw = calc.min(nat + 2 * fill, max-b)
     let r = L(40)
-    let filas = (cabecera,)
-    if citada != none { filas.push(citada) }
-    filas.push(cuerpo-t)
-    if hora != none { filas.push(grid.cell(align: right, hora)) }
-    let interior = block(width: bw, inset: relleno,
-      grid(columns: 1fr, row-gutter: calc.max(L(22), 0.75 * tn), ..filas))
+    let rows = (header,)
+    if quoted != none { rows.push(quoted) }
+    rows.push(body-t)
+    if hour != none { rows.push(grid.cell(align: right, hour)) }
+    let interior = block(width: bw, inset: fill,
+      grid(columns: 1fr, row-gutter: calc.max(L(22), 0.75 * tn), ..rows))
     let bh = measure(interior).height
-    let cola = if arriba {
+    let tail = if above {
       curve(fill: c.card, stroke: none,
         curve.move((-L(22), 0pt)), curve.line((L(30), 0pt)), curve.line((L(30), L(40))),
         curve.cubic((L(14), L(28)), (L(2), L(8)), (-L(22), 0pt)), curve.close())
@@ -82,13 +82,13 @@
         curve.move((-L(22), bh)), curve.line((L(30), bh)), curve.line((L(30), bh - L(40))),
         curve.cubic((L(14), bh - L(28)), (L(2), bh - L(8)), (-L(22), bh)), curve.close())
     }
-    let burbuja = box(width: bw, height: bh, {
-      place(cola)
+    let bubble = box(width: bw, height: bh, {
+      place(tail)
       place(block(width: bw, height: bh, fill: c.card,
-        radius: if arriba { (top-left: L(6), rest: r) } else { (bottom-left: L(6), rest: r) }))
+        radius: if above { (top-left: L(6), rest: r) } else { (bottom-left: L(6), rest: r) }))
       place(interior)
     })
-    let pildora = if d.metrics != none {
+    let pill = if d.metrics != none {
       let ps = metric-pairs(d.metrics, 0.95 * tn, c.quiet)
       if ps.len() > 0 {
         box(fill: c.card, radius: 100%, stroke: L(3) + c.paper, inset: (x: L(22), y: L(12)),
@@ -100,15 +100,15 @@
         box(fill: c.card.transparentize(25%), radius: 100%, inset: (x: L(26), y: L(12)),
           text(size: 0.86 * tn, weight: 500, fill: c.quiet, d.tag))))
     }
-    grid(columns: (av, gap, auto), align: if arriba { top } else { bottom },
-      avatar(d.photo, d.initials, av, c.accent), [], burbuja)
-    if pildora != none {
+    grid(columns: (av, gap, auto), align: if above { top } else { bottom },
+      avatar(d.photo, d.initials, av, c.accent), [], bubble)
+    if pill != none {
       v(-L(22))
-      pad(left: av + gap + L(24), pildora)
+      pad(left: av + gap + L(24), pill)
     }
     }
   }
-  sheet(d + (layout: "card"), c, "chat", contenido, desde, hasta, insets: (0, 0), font: F,
+  sheet(d + (layout: "card"), c, "chat", contents, from, to, insets: (0, 0), font: F,
     below: g => place(top + left, dx: g.ax, dy: g.ay,
       rect(width: g.aw, height: g.ah, stroke: none, fill: dot-tiling(L(40), L(2.6), c.dots))))
 }

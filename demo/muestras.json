@@ -29,7 +29,7 @@
   "muestras": [
    {
     "nombre": "swiss",
-    "codigo": "#swiss(artboard: \"story\", author: [B. B. WARFIELD], dates: [1851 – 1921])[\n  #tag[DEL ENSAYO]\n  #subhead[¿Qué es el calvinismo?]\n  #main[El calvinismo es simplemente la religión en su]\n  #conclusion[PUREZA.]\n]",
+    "codigo": "#swiss(artboard: \"story\", author: [B. B. WARFIELD], years: [1851 – 1921])[\n  #tag[DEL ENSAYO]\n  #subhead[¿Qué es el calvinismo?]\n  #main[El calvinismo es simplemente la religión en su]\n  #conclusion[PUREZA.]\n]",
     "w": 1080,
     "h": 1919
    }
@@ -44,137 +44,179 @@
   "muestras": [
    {
     "nombre": "bauhaus",
-    "codigo": "#bauhaus(artboard: \"story\", author: [B. B. WARFIELD], dates: [1851 – 1921])[\n  #tag[DEL ENSAYO]\n  #subhead[¿Qué es el calvinismo?]\n  #main[El calvinismo es simplemente la religión en su]\n  #conclusion[PUREZA.]\n]",
+    "codigo": "#bauhaus(artboard: \"story\", author: [B. B. WARFIELD], years: [1851 – 1921])[\n  #tag[DEL ENSAYO]\n  #subhead[¿Qué es el calvinismo?]\n  #main[El calvinismo es simplemente la religión en su]\n  #conclusion[PUREZA.]\n]",
     "w": 1080,
     "h": 1919
    }
   ]
  },
  {
-  "id": "inscription",
+  "id": "quotation",
   "seccion": "Presets",
-  "titulo": "inscription",
-  "desc": "Un epígrafe como inscripción: 20 estilos de superficie (pergamino, lápida, vitral, luto…).",
+  "titulo": "quotation",
+  "desc": "Una cita que es la lámina (antes `inscription`): estilos de imprenta, geométricos y atmosféricos de v1, los de WallTypst y nueve bloques de `blockquotes` hechos lámina. La cita: `#quote[…]`, `#main`, `#verse` o `#epigraph`.",
   "modulo": false,
   "muestras": [
    {
-    "nombre": "inscription · vellum",
-    "codigo": "#inscription(variant: \"vellum\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · illuminated",
+    "codigo": "#quotation(variant: \"illuminated\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · title-page",
-    "codigo": "#inscription(variant: \"title-page\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · title-page",
+    "codigo": "#quotation(variant: \"title-page\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · headstone",
-    "codigo": "#inscription(variant: \"headstone\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · stone",
+    "codigo": "#quotation(variant: \"stone\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · epistle",
-    "codigo": "#inscription(variant: \"epistle\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · epistle",
+    "codigo": "#quotation(variant: \"epistle\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · cartouche",
-    "codigo": "#inscription(variant: \"cartouche\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · museum-label",
+    "codigo": "#quotation(variant: \"museum-label\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · leaves",
-    "codigo": "#inscription(variant: \"leaves\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · heavy",
+    "codigo": "#quotation(variant: \"heavy\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · bauhaus",
-    "codigo": "#inscription(variant: \"bauhaus\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · bauhaus",
+    "codigo": "#quotation(variant: \"bauhaus\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · arches",
-    "codigo": "#inscription(variant: \"arches\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · arches",
+    "codigo": "#quotation(variant: \"arches\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · mesh",
-    "codigo": "#inscription(variant: \"mesh\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · swiss-grid",
+    "codigo": "#quotation(variant: \"swiss-grid\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · lines",
-    "codigo": "#inscription(variant: \"lines\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · bleed-rule",
+    "codigo": "#quotation(variant: \"bleed-rule\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · aura",
-    "codigo": "#inscription(variant: \"aura\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · aura",
+    "codigo": "#quotation(variant: \"aura\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · chalkboard",
-    "codigo": "#inscription(variant: \"chalkboard\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · chalkboard",
+    "codigo": "#quotation(variant: \"chalkboard\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · stained-glass",
-    "codigo": "#inscription(variant: \"stained-glass\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · stained-glass",
+    "codigo": "#quotation(variant: \"stained-glass\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · mourning",
-    "codigo": "#inscription(variant: \"mourning\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · mourning",
+    "codigo": "#quotation(variant: \"mourning\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · sunrise",
-    "codigo": "#inscription(variant: \"sunrise\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · sunrise",
+    "codigo": "#quotation(variant: \"sunrise\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · night",
-    "codigo": "#inscription(variant: \"night\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · nocturne",
+    "codigo": "#quotation(variant: \"nocturne\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · dawn",
-    "codigo": "#inscription(variant: \"dawn\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · horizon",
+    "codigo": "#quotation(variant: \"horizon\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · ruler",
-    "codigo": "#inscription(variant: \"ruler\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · ruler",
+    "codigo": "#quotation(variant: \"ruler\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · psalm",
-    "codigo": "#inscription(variant: \"psalm\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · marginalia",
+    "codigo": "#quotation(variant: \"marginalia\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
     "h": 1080
    },
    {
-    "nombre": "inscription · parchment",
-    "codigo": "#inscription(variant: \"parchment\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
+    "nombre": "quotation · parchment",
+    "codigo": "#quotation(variant: \"parchment\", artboard: \"square\")[\n  #epigraph[«Cuando un pueblo ha de perecer en sus pecados, \\ en la Iglesia comienza la lepra del alma.»]\n  #author[Willem Bilderdijk]\n  #work[_Oprakeling_]\n]",
     "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "quotation · editorial",
+    "codigo": "#quotation(variant: \"editorial\", artboard: \"square\")[\n  #quote(attribution: [Willem Bilderdijk])[«Cuando un pueblo ha de perecer en sus pecados, en la Iglesia comienza la lepra del alma.»]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "quotation · card",
+    "codigo": "#quotation(variant: \"card\", artboard: \"square\")[\n  #quote(attribution: [Willem Bilderdijk])[«Cuando un pueblo ha de perecer en sus pecados, en la Iglesia comienza la lepra del alma.»]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "quotation · pull-quote",
+    "codigo": "#quotation(variant: \"pull-quote\", artboard: \"square\")[\n  #quote(attribution: [Willem Bilderdijk])[«Cuando un pueblo ha de perecer en sus pecados, en la Iglesia comienza la lepra del alma.»]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "quotation · poem",
+    "codigo": "#quotation(variant: \"poem\", artboard: \"square\")[\n  #quote(attribution: [Willem Bilderdijk])[«Cuando un pueblo ha de perecer en sus pecados, en la Iglesia comienza la lepra del alma.»]\n  #work[_Oprakeling_]\n]",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "nombre": "quotation · giant-mark",
+    "codigo": "#quotation(variant: \"giant-mark\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "quotation · paired-marks",
+    "codigo": "#quotation(variant: \"paired-marks\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
+    "h": 1080
+   },
+   {
+    "nombre": "quotation · opening-mark",
+    "codigo": "#quotation(variant: \"opening-mark\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "w": 1919,
     "h": 1080
    }
   ]
@@ -600,129 +642,111 @@
   ]
  },
  {
-  "id": "anaglyph",
+  "id": "display-type",
   "seccion": "Presets",
-  "titulo": "anaglyph",
-  "desc": "Texto en capas de tinta: la tipografía es la imagen (el nombre es provisional).",
+  "titulo": "display-type",
+  "desc": "La tipografía es la imagen: una palabra, una frase o un glifo enorme en tintas (antes `anaglyph`). `effect:` acepta un efecto de `typography.effects`.",
   "modulo": false,
   "muestras": [
    {
-    "nombre": "anaglyph · triple",
-    "codigo": "#anaglyph(variant: \"triple\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · three-words",
+    "codigo": "#display-type(variant: \"three-words\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · stacked",
-    "codigo": "#anaglyph(variant: \"stacked\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · stacked",
+    "codigo": "#display-type(variant: \"stacked\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · outline",
-    "codigo": "#anaglyph(variant: \"outline\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · stacked-outline",
+    "codigo": "#display-type(variant: \"stacked-outline\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · stacked-key",
-    "codigo": "#anaglyph(variant: \"stacked-key\", artboard: (1920, 1080))[\n  #main[Es por la misericordia de Jehová que no somos consumidos]\n  #work[Lamentaciones 3:22–23]\n]",
+    "nombre": "display-type · keyword",
+    "codigo": "#display-type(variant: \"keyword\", artboard: (1920, 1080))[\n  #main[Es por la misericordia de Jehová que no somos consumidos]\n  #work[Lamentaciones 3:22–23]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · swiss-bands",
-    "codigo": "#anaglyph(variant: \"swiss-bands\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · color-bands",
+    "codigo": "#display-type(variant: \"color-bands\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · glyph",
-    "codigo": "#anaglyph(variant: \"glyph\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · glyph",
+    "codigo": "#display-type(variant: \"glyph\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · word",
-    "codigo": "#anaglyph(variant: \"word\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · word",
+    "codigo": "#display-type(variant: \"word\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · scale",
-    "codigo": "#anaglyph(variant: \"scale\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · giant-word",
+    "codigo": "#display-type(variant: \"giant-word\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · edge",
-    "codigo": "#anaglyph(variant: \"edge\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · spine",
+    "codigo": "#display-type(variant: \"spine\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · fade",
-    "codigo": "#anaglyph(variant: \"fade\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · fade",
+    "codigo": "#display-type(variant: \"fade\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · initial",
-    "codigo": "#anaglyph(variant: \"initial\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · initial",
+    "codigo": "#display-type(variant: \"initial\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · circle",
-    "codigo": "#anaglyph(variant: \"circle\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · disc",
+    "codigo": "#display-type(variant: \"disc\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · monogram",
-    "codigo": "#anaglyph(variant: \"monogram\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · overprint",
+    "codigo": "#display-type(variant: \"overprint\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · roman",
-    "codigo": "#anaglyph(variant: \"roman\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · roman-numeral",
+    "codigo": "#display-type(variant: \"roman-numeral\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · quote",
-    "codigo": "#anaglyph(variant: \"quote\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · twin-initial",
+    "codigo": "#display-type(variant: \"twin-initial\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · quote-echo",
-    "codigo": "#anaglyph(variant: \"quote-echo\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · twin-initial-sans",
+    "codigo": "#display-type(variant: \"twin-initial-sans\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    },
    {
-    "nombre": "anaglyph · quote-mark",
-    "codigo": "#anaglyph(variant: \"quote-mark\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
-    "w": 1919,
-    "h": 1080
-   },
-   {
-    "nombre": "anaglyph · twin",
-    "codigo": "#anaglyph(variant: \"twin\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
-    "w": 1919,
-    "h": 1080
-   },
-   {
-    "nombre": "anaglyph · grotesque",
-    "codigo": "#anaglyph(variant: \"grotesque\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
-    "w": 1919,
-    "h": 1080
-   },
-   {
-    "nombre": "anaglyph · poster",
-    "codigo": "#anaglyph(variant: \"poster\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
+    "nombre": "display-type · glyph-title",
+    "codigo": "#display-type(variant: \"glyph-title\", artboard: (1920, 1080))[\n  #verse[Es por la misericordia de Jehová que no somos consumidos…]\n  #work[Lamentaciones 3:22–23 · RV1909]\n]",
     "w": 1919,
     "h": 1080
    }

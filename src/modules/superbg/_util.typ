@@ -26,16 +26,16 @@
 // Valida que size sea (w, h) numérico.
 #let _check-size(size) = {
   if type(size) != array or size.len() != 2 {
-    panic("superbg: `size` debe ser (ancho, alto), p. ej. sizes.instagram — recibido: " + repr(size))
+    panic("superbg: `size` is (width, height), e.g. sizes.instagram, got " + repr(size))
   }
   size
 }
 
-// Normaliza spec: string | dict-capa | array-capas | dict-motor -> dict-motor
-// canónico (size:, capas: (...)).
-#let _normalizar(spec, size) = {
+// Normaliza spec: string | dict de capa | array de capas | (layers:, size:) ->
+// (size:, layers: (...)) canónico.
+#let _normalize(spec, size) = {
   if type(spec) == str {
-    (size: size, layers: ((kind: "preset", name: spec),))
+    (size: size, layers: ((kind: "catalog", name: spec),))
   } else if type(spec) == array {
     (size: size, layers: spec)
   } else if type(spec) == dictionary {
@@ -45,9 +45,9 @@
     } else if "kind" in spec {
       (size: size, layers: (spec,))
     } else {
-      panic("superbg: dict no reconocido — usa (tipo: ..., ...) o (capas: (...), size: ...) — recibido: " + repr(spec.keys()))
+      panic("superbg: unrecognized dictionary; use (kind: ..., ...) or (layers: (...), size: ...), got keys " + repr(spec.keys()))
     }
   } else {
-    panic("superbg: spec debe ser string | dict | array — recibido: " + repr(type(spec)))
+    panic("superbg: spec is a string, a dictionary or an array, not " + repr(type(spec)))
   }
 }

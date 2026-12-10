@@ -61,7 +61,7 @@ letras, no puede prometer el alfabeto completo.
 capas a `src/assets/eb-initials/{F1,F2}/` (con `COPYING`, OFL-1.1) y se
 armaron `capitular-ornamentada()` e `inicial-ornamentada()` en
 `src/dropcaps.typ`. G y T se generaron aparte
-(`scripts/generar-G-T.py`): letra de la fuente EB Garamond
+(`scripts/generate-G-T.py`): letra de la fuente EB Garamond
 calibrada contra C/I y engrosada para igualar el trazo dibujado, sobre
 el ornamento de C/I. Las acentuadas (Á, É, Ñ…) caen a `capitular()`
 normal; la puntuación inicial cuelga en el margen.

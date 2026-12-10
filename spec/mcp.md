@@ -167,8 +167,10 @@ Es la herramienta que el agente debería llamar antes de `render`: barata y prec
   (`--out`, por defecto `salida/mcp/`), con un nombre derivado de un hash del
   contenido de la pieza. La misma pieza no se re-renderiza: devuelve la imagen
   existente.
-- Los errores del tipo «no cabe» de algunos presets (`leaves`, `inscription`) llegan
-  como `issues` con `severity: "error"`, no como un fallo del servidor (§7).
+- Los errores del tipo «no cabe» de algunos presets (`leaves`) llegan
+  como `issues` con `severity: "error"`, no como un fallo del servidor (§7). `quotation` ya no
+  falla: deja un `metadata` con la etiqueta `<instatypst-issue>` (`instatypst: "overflow"`, preset,
+  variante y cuerpo mínimo) que el servidor lee con `typst query` y convierte en ese `issue`.
 
 ### `typst_source`
 
@@ -267,7 +269,7 @@ con los argumentos que no reconoce). Todo se devuelve como `Issue`:
 | `unknown_element` | Elemento que el preset no reconoce (**advertencia**: se dibuja como contenido suelto) |
 | `bad_color`, `bad_theme_role` | Color o rol de tema inválido |
 | `bad_markup` | Contenido estructurado fuera de `emph`/`strong`/`br` |
-| `overflow` | El preset no cabe (`leaves`, `inscription` y otros que heredan de v1 errores geométricos): **error**, con el preset y el límite |
+| `overflow` | El preset no cabe (`leaves` falla; `quotation` deja la marca `<instatypst-issue>`): **error**, con el preset y el límite |
 | `contrast_low` | Contraste texto/fondo por debajo de AA (**advertencia**) |
 | `compile_error` | Fallo del compilador que no encaja en lo anterior; incluye mensaje y posición |
 

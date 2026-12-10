@@ -97,7 +97,7 @@
   let (width, height, tm) = (ctx.width, ctx.height, ctx.tm)
   let (light, ink, quiet, accent) = (tm.light, tm.ink, tm.quiet, tm.accent)
   let brand = ctx.brand
-  let formato = (int(calc.round(width / 1pt)), int(calc.round(height / 1pt))) // enteros: la retícula usa `range`
+  let artboard = (int(calc.round(width / 1pt)), int(calc.round(height / 1pt))) // enteros: la retícula usa `range`
   let margin = (ctx.len)(margin)
   let box-width = width - 2 * margin
   let (col-n, col-sign) = (64pt, 48pt)
@@ -144,7 +144,7 @@
     set text(font: body-font, fill: ink, lang: "es", hyphenate: false)
 
     // retícula de cuaderno de cálculo, muy tenue (v1 `cuadricula: true`; recurso `grid` pendiente)
-    place(superbg.bg-pattern(pattern: "grid", color: light, step: 54, thickness: 1, opacity: 5%, size: formato))
+    place(superbg.bg-pattern(pattern: "grid", color: light, step: 54, thickness: 1, opacity: 5%, size: artboard))
 
     // pie
     let foot = block(width: box-width, grid(

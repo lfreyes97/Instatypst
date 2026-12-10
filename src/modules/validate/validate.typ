@@ -20,15 +20,15 @@
   let f = _names.find(p => p.first() == t)
   if f == none { str(t) } else { f.last() }
 }
-#let _type-names(types) = types.map(type-name).join(" o ")
+#let _type-names(types) = types.map(type-name).join(" or ")
 
 /// Falla si `value` no es de uno de los `types` (admite `none` y `auto` como valores).
 #let expect(value, types, name, fn: "swiss") = {
   let types = if type(types) == array { types } else { (types,) }
   assert(
     types.any(t => if t == none or t == auto { value == t } else { type(value) == t }),
-    message: fn + ": `" + name + "` debe ser " + _type-names(types)
-      + ", pero llegó " + type-name(type(value)) + " (" + repr(value) + ")",
+    message: fn + ": `" + name + "` must be " + _type-names(types)
+      + ", but got " + type-name(type(value)) + " (" + repr(value) + ")",
   )
 }
 
@@ -59,15 +59,15 @@
       if k < d { d = k; best = o }
     }
   }
-  if best != none and d > 0 and d < x.clusters().len() and d <= calc.max(2, calc.floor(x.len() / 3)) { " ¿Quisiste decir " + repr(best) + "?" } else { "" }
+  if best != none and d > 0 and d < x.clusters().len() and d <= calc.max(2, calc.floor(x.len() / 3)) { " Did you mean " + repr(best) + "?" } else { "" }
 }
 
 /// Falla si `value` no está en `options`.
 #let expect-one-of(value, options, name, fn: "swiss") = {
   assert(
     value in options,
-    message: fn + ": `" + name + "` debe ser uno de " + options.map(repr).join(", ")
-      + ", pero llegó " + repr(value) + suggest(value, options),
+    message: fn + ": `" + name + "` must be one of " + options.map(repr).join(", ")
+      + ", but got " + repr(value) + suggest(value, options),
   )
 }
 
@@ -77,14 +77,14 @@
   if zero {
     assert(value >= 0, message: fn + ": `" + name + "` no puede ser negativo (" + repr(value) + ")")
   } else {
-    assert(value > 0, message: fn + ": `" + name + "` debe ser mayor que cero (" + repr(value) + ")")
+    assert(value > 0, message: fn + ": `" + name + "` must be greater than zero (" + repr(value) + ")")
   }
 }
 
 /// Falla si el diccionario `d` tiene claves fuera de `allowed`.
 #let check-keys(d, allowed, name, fn: "swiss") = {
   for k in d.keys() {
-    assert(k in allowed, message: fn + ": `" + name + "` no tiene la clave " + repr(k)
-      + " (claves: " + allowed.join(", ") + ")." + suggest(k, allowed))
+    assert(k in allowed, message: fn + ": `" + name + "` has no key " + repr(k)
+      + " (keys: " + allowed.join(", ") + ")." + suggest(k, allowed))
   }
 }

@@ -76,7 +76,7 @@
   let (width, height, tm) = (ctx.width, ctx.height, ctx.tm)
   let (ink, quiet, accent, paper) = (tm.ink, tm.quiet, tm.accent, tm.paper)
   let brand = ctx.brand
-  let formato = (width / 1pt, height / 1pt)
+  let artboard = (width / 1pt, height / 1pt)
   let stations = _stations(ctx.loose)
 
   let size-body = if "size" in props("main") { (ctx.len)(props("main").size) } else { 54pt }
@@ -115,7 +115,7 @@
     set par(leading: 0.42em)
 
     // ── Fondo: grano muy leve de papel
-    place(superbg.bg-pattern(pattern: "dots", color: ink, step: 22, opacity: 5%, size: formato))
+    place(superbg.bg-pattern(pattern: "dots", color: ink, step: 22, opacity: 5%, size: artboard))
 
     // ── La línea: un solo trazo continuo + muescas de generaciones
     place(dx: axis - 2pt, dy: line-start, rect(width: 4pt, height: line-end - line-start, fill: ink))

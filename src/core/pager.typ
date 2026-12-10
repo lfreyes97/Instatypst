@@ -70,7 +70,7 @@
 
 #let pager-layer(width, height, u, paper: white, ink: black, accent: red, props: (:), next: none) = {
   let style = props.at("style", default: "fraction")
-  assert(style in styles, message: "pager: estilo desconocido " + repr(style) + " (hay: " + styles.keys().join(", ") + ")")
+  assert(style in styles, message: "pager: unknown style " + repr(style) + " (available: " + styles.keys().join(", ") + ")")
   // con índice y total a mano la lámina no cuenta en la serie (no deja marca)
   let manual = "index" in props and "total" in props
   if not manual { [#metadata((reset: props.at("reset", default: false))) <instatypst-pager>] }

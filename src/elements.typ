@@ -27,10 +27,11 @@
 #let versus(..props, body) = _parts.part("versus", body, ..props)
 #let date(..props, body) = _parts.part("date", body, ..props)
 
-// grupo atribucion
+// grupo atribucion. `years` era `dates` y `occupation` era `title-role` hasta dic 2026:
+// `dates` se confundía con `date` (la fecha de un evento) y `title-role` no decía qué es.
 #let author(..props, body) = _parts.part("author", body, ..props)
-#let dates(..props, body) = _parts.part("dates", body, ..props)
-#let title-role(..props, body) = _parts.part("title-role", body, ..props)
+#let years(..props, body) = _parts.part("years", body, ..props)
+#let occupation(..props, body) = _parts.part("occupation", body, ..props)
 #let work(..props, body) = _parts.part("work", body, ..props)
 
 // decididos el 26 nov 2026 para traducir los presets de v1 (spec/vocabulario.md)

@@ -20,23 +20,23 @@
   // el texto principal: `main`, o el contenido suelto
   let mp = p.at("main", default: none)
   let props = if mp == none { (:) } else { mp.props }
-  let texto = if mp == none { r.loose } else if r.has-loose { mp.body + parbreak() + r.loose } else { mp.body }
+  let body-text = if mp == none { r.loose } else if r.has-loose { mp.body + parbreak() + r.loose } else { mp.body }
   let size = props.at("size", default: 44)
   let weight = props.at("weight", default: "regular")
   let tracking = props.at("tracking", default: 0em)
   let max-size = props.at("max-size", default: 150)
-  let alineado = props.at("align", default: left)
+  let aligned = props.at("align", default: left)
   let fit = size == auto
 
   let au = p.at("author", default: none)
   let ep = p.at("epigraph", default: none)
-  let marca = ctx.brand
+  let brand = ctx.brand
 
-  let caja = width - 2 * m
-  let pie = if marca != none { 96 * u } else { 0pt }
+  let container = width - 2 * m
+  let foot = if brand != none { 96 * u } else { 0pt }
 
-  let bloque(c) = block(width: caja, align(alineado, {
-    text(size: c, weight: weight, tracking: tracking, texto)
+  let text-block(c) = block(width: container, align(aligned, {
+    text(size: c, weight: weight, tracking: tracking, body-text)
     if au != none {
       let s = au.props.at("size", default: auto)
       let s = if s == auto { calc.max(24 * u, c * 0.26) } else { len(s) }
@@ -48,7 +48,7 @@
   let ep-size = if ep == none { 0pt } else { len(ep.props.at("size", default: 34)) }
   let ep-block = if ep != none {
     let src = ep.props.at("source", default: none)
-    block(width: caja, align(alineado, block(width: caja * 0.82, align(alineado, {
+    block(width: container, align(aligned, block(width: container * 0.82, align(aligned, {
       text(size: ep-size, style: "italic", weight: 400, fill: tm.ink.transparentize(22%), ep.body)
       if src != none {
         v(ep-size * 0.4)
@@ -63,16 +63,16 @@
 
     context {
       let h-ep = if ep-block != none { measure(ep-block).height + ep-size * 1.4 } else { 0pt }
-      let hueco = height - 2 * m - pie - h-ep
+      let gap = height - 2 * m - foot - h-ep
       let c = if fit { len(max-size) } else { len(size) }
-      if fit { c = (ctx.fit-down)(bloque, c, hueco, min: 28 * u, paso: 2 * u) }
-      let b = bloque(c)
-      let y = m + h-ep + (hueco - measure(b).height) * 0.4
+      if fit { c = (ctx.fit-down)(text-block, c, gap, min: 28 * u, step: 2 * u) }
+      let b = text-block(c)
+      let y = m + h-ep + (gap - measure(b).height) * 0.4
       if ep-block != none { place(top + left, dx: m, dy: m, ep-block) }
       place(top + left, dx: m, dy: y, b)
     }
 
-    if marca != none { place(bottom + left, dx: m, dy: -m + 24 * u, marca) }
+    if brand != none { place(bottom + left, dx: m, dy: -m + 24 * u, brand) }
   }
 }
 

@@ -3,7 +3,7 @@
 //
 //  swiss = plain (scaffold) + estas reglas.
 //  Elementos que reconoce (elements.typ): tag, subhead, main, conclusion,
-//  author, dates, brand; cada uno también como argumento (`author: […]`).
+//  author, years, brand; cada uno también como argumento (`author: […]`).
 //  El resto viaja en las propiedades
 //  de los elementos (main.size, tag.font, conclusion.font), en el tema y en
 //  `fonts` (por defecto la pareja `swiss`: body Hanken Grotesk para la frase,
@@ -54,8 +54,8 @@
 #let _rules(ctx) = {
   let author = ctx.parts.at("author", default: none)
   let author = if author == none { none } else { author.body }
-  let dates = ctx.parts.at("dates", default: none)
-  let dates = if dates == none { none } else { dates.body }
+  let years = ctx.parts.at("years", default: none)
+  let years = if years == none { none } else { years.body }
   let (width, height, tm) = (ctx.width, ctx.height, ctx.tm)
   let ink = tm.ink
   let accent = tm.accent
@@ -66,18 +66,18 @@
   let r = ctx
   let p = ctx.parts
   let mp = p.at("main", default: none)
-  let frase = if mp == none { r.loose } else if r.has-loose { mp.body + parbreak() + r.loose } else { mp.body }
+  let phrase = if mp == none { r.loose } else if r.has-loose { mp.body + parbreak() + r.loose } else { mp.body }
   let props = if mp == none { (:) } else { mp.props }
-  let size-frase = if "size" in props { props.size } else { 66pt }
+  let phrase-size = if "size" in props { props.size } else { 66pt }
 
   let tp = p.at("tag", default: none)
   let sp = p.at("subhead", default: none)
   let cp = p.at("conclusion", default: none)
-  let remate = if cp == none { [] } else { cp.body }
+  let closer = if cp == none { [] } else { cp.body }
 
-  let rotulos = if tp != none and "font" in tp.props { (ctx.font)(tp.props.font) } else { ctx.fonts.annotation }
-  let fuente-remate = if cp != none and "font" in cp.props { (ctx.font)(cp.props.font) } else { ctx.fonts.display }
-  let rotulo(cuerpo, ..args) = text(font: rotulos, size: 22pt, ..args, cuerpo)
+  let label-font = if tp != none and "font" in tp.props { (ctx.font)(tp.props.font) } else { ctx.fonts.annotation }
+  let closer-font = if cp != none and "font" in cp.props { (ctx.font)(cp.props.font) } else { ctx.fonts.display }
+  let label-text(body, ..args) = text(font: label-font, size: 22pt, ..args, body)
 
   {
     set text(lang: "es")
@@ -92,18 +92,18 @@
     // cabecera
     place(top + left, dx: g.margin, dy: g.margin, line(length: g.usable, stroke: 2.5pt + ink))
     if author != none {
-      place(top + left, dx: g.x.at(0), dy: g.margin + 18pt, rotulo(weight: 700, tracking: 0.12em, author))
+      place(top + left, dx: g.x.at(0), dy: g.margin + 18pt, label-text(weight: 700, tracking: 0.12em, author))
     }
-    if dates != none {
-      place(top + left, dx: g.x.at(calc.floor(g.count / 2)), dy: g.margin + 18pt, rotulo(weight: 400, fill: tm.quiet, dates))
+    if years != none {
+      place(top + left, dx: g.x.at(calc.floor(g.count / 2)), dy: g.margin + 18pt, label-text(weight: 400, fill: tm.quiet, years))
     }
 
     // tag + subhead: un solo bloque apilado
     let heading = if tp != none or sp != none {
       block(width: text-width, {
-        if tp != none { rotulo(weight: 700, tracking: 0.12em, fill: accent, tp.body) }
+        if tp != none { label-text(weight: 700, tracking: 0.12em, fill: accent, tp.body) }
         v(4pt)
-        if sp != none { text(font: rotulos, size: 44pt, weight: 400, fill: tm.quiet, tracking: -0.01em, sp.body) }
+        if sp != none { text(font: label-font, size: 44pt, weight: 400, fill: tm.quiet, tracking: -0.01em, sp.body) }
       })
     }
     if heading != none { place(top + left, dx: g.x.at(0), dy: 196pt, heading) }
@@ -114,24 +114,24 @@
 
       // remate: ancho útil, con tope del 55 % del hueco. Sin `conclusion` no hay
       // remate: la frase baja hasta la base
-      let remate-box = if cp != none {
-        let word(s) = text(font: fuente-remate, size: s, fill: accent,
-          top-edge: "cap-height", bottom-edge: "baseline", remate)
+      let closer-box = if cp != none {
+        let word(s) = text(font: closer-font, size: s, fill: accent,
+          top-edge: "cap-height", bottom-edge: "baseline", closer)
         let s = calc.min(
           (ctx.fit-width)(word, g.usable),
           100pt * (0.55 * (base - ceiling) / measure(word(100pt)).height),
         )
-        (caja: word(s), s: s)
+        (container: word(s), s: s)
       }
-      let conclusion-y = if remate-box == none { base } else { base - measure(remate-box.caja).height }
-      if remate-box != none {
-        place(top + left, dx: g.margin - 0.035 * remate-box.s, dy: conclusion-y, remate-box.caja)
+      let conclusion-y = if closer-box == none { base } else { base - measure(closer-box.container).height }
+      if closer-box != none {
+        place(top + left, dx: g.margin - 0.035 * closer-box.s, dy: conclusion-y, closer-box.container)
       }
 
       // frase: 4 columnas, se achica antes que el aire
-      let sentence(c) = block(width: text-width, text(size: c, weight: 500, tracking: -0.015em, frase))
+      let sentence(c) = block(width: text-width, text(size: c, weight: 500, tracking: -0.015em, phrase))
       let gap = conclusion-y - ceiling
-      let c = (ctx.fit-down)(sentence, size-frase, gap - 48pt)
+      let c = (ctx.fit-down)(sentence, phrase-size, gap - 48pt)
       let b = sentence(c)
       let bh = measure(b).height
       let air = if cp == none { 0pt } else { calc.min(150pt, gap - bh) }
@@ -173,7 +173,7 @@
   fonts: fonts,
   default-theme: _default-theme,
   default-fonts: "swiss",
-  known: ("tag", "subhead", "main", "conclusion", "author", "dates", "brand"),
+  known: ("tag", "subhead", "main", "conclusion", "author", "years", "brand"),
   elements: elements,
   fn: "swiss",
   rules: _rules,

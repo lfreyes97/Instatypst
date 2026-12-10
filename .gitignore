@@ -17,7 +17,7 @@ examples-v1/trabajos/*/*.png
 _to_delete/
 
 # Catálogo de presets — miniaturas, índice y PDF se regeneran con
-# `python3 scripts/catalogo.py`
+# `python3 scripts/catalog.py`
 docs/catalogo/
 examples/salidas/
 

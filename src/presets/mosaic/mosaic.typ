@@ -20,8 +20,8 @@
 //  Las medidas salen de una lámina de referencia de 802,5 × 1117,5 y se escalan
 //  con el lado menor; en otro formato la composición queda centrada y el papel
 //  llena el resto. El texto no va en cajas fijas: el arte se describe como
-//  obstáculos (resources/motifs/_huecos.typ) y el texto toma la mayor caja libre
-//  según un plan por variante (resources/motifs/_texto.typ). Si el párrafo no
+//  obstáculos (resources/motifs/_obstacles.typ) y el texto toma la mayor caja libre
+//  según un plan por variante (resources/motifs/_text-flow.typ). Si el párrafo no
 //  cabe ni al mínimo, error: nunca pisa el arte ni baja del mínimo legible.
 //
 //  `area` acota la composición a una parte de la página, `anchor` la apoya y
@@ -40,10 +40,10 @@
 
 #import "/src/plain/scaffold.typ": scaffold
 #import "/src/frame.typ": frame
-#import "/src/resources/motifs/_arcos.typ": arcos, contorno-arcos
-#import "/src/resources/motifs/_texto.typ": resolver-bloque
-#import "/src/resources/motifs/_huecos.typ": ob-poligono, ob-circulo, ob-rombo, ob-caja
-#import "/src/resources/motifs/_lamina.typ": area-trabajo, encajar
+#import "/src/resources/motifs/_arcs.typ": arcs, arcs-outline
+#import "/src/resources/motifs/_text-flow.typ": resolve-block
+#import "/src/resources/motifs/_obstacles.typ": ob-polygon, ob-circle, ob-rhombus, ob-box
+#import "/src/resources/motifs/_work-area.typ": work-area, fit-in
 #import "variants/c.typ" as _c
 #import "variants/u.typ" as _u
 #import "variants/u-inverted.typ" as _u-inverted
@@ -82,26 +82,26 @@
   let u = L(1)
   let a = v.arcs
   // ── el arte, como obstáculos (de los mismos números con que se dibuja) ──
-  let lines = contorno-arcos(a.center, a.radius, lineas: 10, paso: a.step, grosor: thickness,
-    desde: a.at("from", default: 0deg), hasta: a.at("to", default: 360deg),
-    eje: a.at("axis", default: none), cola: a.tail)
-  let obs = lines.map(p => ob-poligono(p, aire: _air))
-  obs += v.circles.map(c => ob-circulo(c.center, c.d / 2, aire: _air))
-  obs += v.rhombi.map(r => ob-rombo(r.center, r.diag, aire: _air))
+  let lines = arcs-outline(a.center, a.radius, lines: 10, step: a.step, thickness: thickness,
+    from: a.at("from", default: 0deg), to: a.at("to", default: 360deg),
+    axis: a.at("axis", default: none), tail: a.tail)
+  let obs = lines.map(p => ob-polygon(p, air: _air))
+  obs += v.circles.map(c => ob-circle(c.center, c.d / 2, air: _air))
+  obs += v.rhombi.map(r => ob-rhombus(r.center, r.diag, air: _air))
   // los rótulos, medidos con su tipografía
   let label(t) = measure(text(font: labels, size: L(19), tracking: 0.65em, weight: 400, upper(t)))
   if author != none {
     let m = label(author)
-    obs.push(ob-caja((v.title.x - 9.5, v.title.y, v.title.x + 9.5, v.title.y + m.width / u), aire: _air))
+    obs.push(ob-box((v.title.x - 9.5, v.title.y, v.title.x + 9.5, v.title.y + m.width / u), air: _air))
   }
   let foot-top = 1064 - 19
   if work != none {
     let m = label(work)
-    obs.push(ob-caja((v.foot-x - m.width / u, foot-top, v.foot-x, foot-top + m.height / u + 5), aire: _air))
+    obs.push(ob-box((v.foot-x - m.width / u, foot-top, v.foot-x, foot-top + m.height / u + 5), air: _air))
   }
   if brand != none {
     let m = measure(brand)
-    obs.push(ob-caja((45, _ref.at(1) - 40 - m.height / u, 45 + m.width / u, _ref.at(1) - 40), aire: _air))
+    obs.push(ob-box((45, _ref.at(1) - 40 - m.height / u, 45 + m.width / u, _ref.at(1) - 40), air: _air))
   }
   // el área de trabajo (por defecto, la página entera) en unidades de la
   // lámina, menos el margen
@@ -120,12 +120,12 @@
   let art-left = calc.min(left-edge, rot-x0) - 2 * _air // donde acaba, por la izquierda, el arte
   let art-right = calc.max(foot, rot-x1) + 2 * _air // y por la derecha
   // a la derecha: la columna arranca pasado el arte; la pila, al borde de la página
-  let side-right = (pila: (x: lim.at(2), y: _top), columna: (x: art-right, y: _top, hasta: lim.at(2)))
+  let side-right = (pile: (x: lim.at(2), y: _top), column: (x: art-right, y: _top, to: lim.at(2)))
   // a la izquierda: la columna al borde de la página; la pila, junto al arte
-  let side-left = (pila: (x: art-left, y: _top), columna: (x: lim.at(0), y: _top, hasta: art-left))
+  let side-left = (pile: (x: art-left, y: _top), column: (x: lim.at(0), y: _top, to: art-left))
   let sides = if v.title.x < _ref.at(0) / 2 { (side-right, side-left) } else { (side-left, side-right) }
   for l in sides {
-    if calc.abs(l.columna.hasta - l.columna.x) >= 300 { plans.push(l) }
+    if calc.abs(l.column.to - l.column.x) >= 300 { plans.push(l) }
   }
   // la banda de arriba, a la altura de la lámina; si no cabe, más arriba
   // (en formatos más altos que la lámina hay sitio sobre ella)
@@ -133,23 +133,23 @@
   let y = _top - 10
   while y > lim.at(1) { ys.push(y); y -= 10 }
   if lim.at(1) < _top { ys.push(lim.at(1)) }
-  for y in ys { plans.push((pila: (x: foot, y: y), columna: (x: left-edge, y: y, hasta: foot))) }
+  for y in ys { plans.push((pile: (x: foot, y: y), column: (x: left-edge, y: y, to: foot))) }
   if v.plans == "diagonal" {
     // pila arriba a la derecha y el bloque abajo a la derecha, sobre el pie:
     // los dos al borde del pie, a uno y otro lado del brazo largo
     let low = if work != none { foot-top - _air - 1 } else { 1064 }
-    plans.push((pila: (x: foot, y: _top),
-      columna: (x: foot, y: low, alinear: "derecha", ancla: "abajo", hasta: lim.at(0))))
+    plans.push((pile: (x: foot, y: _top),
+      column: (x: foot, y: low, align: "right", anchor: "bottom", to: lim.at(0))))
   }
 
   let k = _ref.at(0) / 300
-  resolver-bloque(L, X, Y, color, color, plans, obs, lim, k: k, pila-min: stack-min, probar: probe,
-    etiqueta: tag, frase: main, remate: conclusion,
+  resolve-block(L, X, Y, color, color, plans, obs, lim, k: k, pile-min: stack-min, try-fit: probe,
+    tag: tag, phrase: main, closer: conclusion,
     // size y min-size llegan en pt (ya pasados por `ctx.len`); la capa los pide en unidades de la lámina
-    cuerpo: if size == auto { 7.4 * k } else { size / u },
+    body-size: if size == auto { 7.4 * k } else { size / u },
     // a 1080 px de ancho, 22 px; en otro ancho, en proporción
-    minimo: if min-size == auto { 22pt * (width / 1080pt) / u } else { min-size / u },
-    junta: _gap, fuente: text-font, guias: guides, quien: who)
+    min-size: if min-size == auto { 22pt * (width / 1080pt) / u } else { min-size / u },
+    seam: _gap, font: text-font, guides: guides, caller: who)
 }
 
 // escalas que prueba `art-scale: auto`, de mayor a menor
@@ -158,17 +158,17 @@
 #let _rules(ctx, variant, thickness, guides, area, anchor, art-scale) = {
   if variant == auto { variant = "c" }
   if variant not in _variants {
-    panic("mosaic: variante desconocida " + repr(variant) + " (hay: " + _variants.keys().join(", ") + ")")
+    panic("mosaic: unknown variant " + repr(variant) + " (available: " + _variants.keys().join(", ") + ")")
   }
   let v = _variants.at(variant)
   let (width, height, tm) = (ctx.width, ctx.height, ctx.tm)
   let artboard = (width / 1pt, height / 1pt)
   let art-scale = if type(art-scale) == ratio { art-scale / 100% } else { art-scale }
   if art-scale != auto and (type(art-scale) not in (int, float) or art-scale <= 0 or art-scale > 1) {
-    panic("mosaic: `art-scale` es auto o una fracción entre 0 y 1, no " + repr(art-scale))
+    panic("mosaic: `art-scale` is auto or a fraction between 0 and 1, not " + repr(art-scale))
   }
   // el rectángulo de trabajo (por defecto, la página entera)
-  let work-area = area-trabajo(artboard, area: area, ancla: anchor, quien: "mosaic")
+  let work-area = work-area(artboard, area: area, anchor: anchor, caller: "mosaic")
 
   let p = ctx.parts
   let part(k) = p.at(k, default: none)
@@ -189,7 +189,7 @@
   // La lámina de referencia encajada en el área (centrada, o según `anchor`),
   // a una fracción `q` del tamaño con que la llena: su esquina y sus medidas.
   let sheet(q) = {
-    let (ox, oy, s) = encajar(work-area, _ref, ancla: anchor, escala: q)
+    let (ox, oy, s) = fit-in(work-area, _ref, anchor: anchor, scale-factor: q)
     (ox: ox, oy: oy, X: u => ox + u * s * 1pt, Y: u => oy + u * s * 1pt, L: u => u * s * 1pt)
   }
   let layer(g, probe, stack-min: 0.45) = _text(v, g.X, g.Y, g.L, (g.ox, g.oy, width, height), work-area,
@@ -202,16 +202,16 @@
     let (X, Y, L) = (g.X, g.Y, g.L)
     // ── las líneas ──
     let a = v.arcs
-    arcos(
+    arcs(
       (X(a.center.at(0)), Y(a.center.at(1))),
       L(a.radius),
-      lineas: 10,
-      paso: L(a.step),
-      grosor: L(line-weight(L)),
-      desde: a.at("from", default: 0deg),
-      hasta: a.at("to", default: 360deg),
-      eje: a.at("axis", default: none),
-      cola: (L(a.tail.at(0)), L(a.tail.at(1))),
+      lines: 10,
+      step: L(a.step),
+      thickness: L(line-weight(L)),
+      from: a.at("from", default: 0deg),
+      to: a.at("to", default: 360deg),
+      axis: a.at("axis", default: none),
+      tail: (L(a.tail.at(0)), L(a.tail.at(1))),
       color: tm.at(a.color),
     )
 

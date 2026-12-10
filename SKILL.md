@@ -7,7 +7,7 @@ description: Crear láminas para Instagram y pantallas (posts, carruseles, citas
 
 Esta skill es para **usar** el paquete, no para desarrollar `src/`. El contenido es en español; no lo cambies salvo que se pida.
 
-Atención: la rama `feat-v2` rompió la API de v1. No escribas `carteles.liso`, `quote-post`, `announce-post`, `pasaje(...)`, `formato:` ni `lamina()`: usa `frame` o su atajo (`swiss`, `plain`, …) con `artboard:`. Lo que hay en `examples-v1/` es referencia histórica y no compila contra esta rama.
+La v2 rompió la API de v1. No escribas `carteles.liso`, `quote-post`, `announce-post`, `pasaje(...)` ni `lamina()`: usa `frame` o su atajo (`swiss`, `plain`, …) con `artboard:`. Lo que hay en `examples-v1/` es referencia histórica y no compila. El núcleo está en inglés; el español es una capa de alias (§2).
 
 ## 1 · Formato (decidir esto primero)
 
@@ -20,6 +20,7 @@ Atención: la rama `feat-v2` rompió la API de v1. No escribas `carteles.liso`, 
 | Stories / Reels | `story` | 1080×1920 (9:16). No se puede subir al feed |
 | Banner / X | `twitter` | 1600×900 |
 | LinkedIn | `linkedin` | 1200×1200 |
+| Pantalla de escritorio (fondos de WallTypst) | `desktop` | 1920×1080 |
 
 Si el usuario no dice el destino, asume `portrait`.
 
@@ -39,11 +40,25 @@ La unidad `u` es el lado corto dividido entre 1080. En la API, un **número** so
 
 `frame(preset:, variant:, artboard:, theme:, accent:, brand:, pager:, ..opciones)[…]` es la entrada. Cada preset se exporta también como función con el preset ya fijo: `#swiss(...)` equivale a `#frame(preset: "swiss", ...)`. Hay 27 presets. Cada `frame` produce una página: cuatro llamadas dan un PDF de cuatro páginas.
 
-`variant:` elige una opción dentro del preset (`plain` → `post`, `inscription` → `luto`, `social-quote` → `classic`…). Si el preset no la tiene, falla con la lista. Un nombre de elemento mal escrito (`autor:` por `author:`) falla con una sugerencia.
+`variant:` elige una opción dentro del preset (`plain` → `post`, `quotation` → `mourning`, `social-quote` → `classic`…). Si el preset no la tiene, falla con la lista. Un nombre de elemento mal escrito (`autor:` por `author:`) falla con una sugerencia.
+
+**En español.** El núcleo está en inglés; `src/modules/i18n/es.typ` da los mismos presets, elementos y opciones con sus nombres en español (y los de v1), y acepta también los ingleses:
+
+```typst
+#import "/src/modules/i18n/es.typ": *
+
+#suizo(formato: "cuadrado", tema: "noche", autor: [B. B. Warfield])[
+  #etiqueta[DEL ENSAYO]
+  #principal[El calvinismo es simplemente la religión en su]
+  #conclusion[PUREZA.]
+]
+```
+
+`marco` es `frame`; `variante:`, `tema: (fondo:, tinta:)`, `orla:`, `cadena:` y `paginador: (estilo:, indice:, total:)` se traducen. Un nombre español desconocido falla con la lista de alias. Desde el paquete (`@local/instatypst`), lo mismo está en `es` (`es.suizo`, `es.etiqueta`…). La tabla completa: `src/modules/i18n/i18n.typ` (`names.es`).
 
 ## Crear un preset propio (fuera del repo)
 
-`frame(preset:)` acepta un descriptor `(name:, make:, variants:)` o una función `make(body, artboard:, theme:, ..opciones)`. `build` (exportado por el paquete) trae `scaffold`, `canvas`, `read-parts`, `fit-down`, `fit-width`, `resolve-artboard`, `pager-layer`, `pliego`, `blocks`, `dropcap`: lo mismo con lo que están hechos los presets internos. Ejemplo mínimo: `tests/externo.typ`; `presets` (descriptores por nombre) y `build.extend(presets.swiss, name:, variants:)` añaden variantes propias a un preset del paquete sin tocarlo. Guía: `docs/manual.typ`, «Crear tu propio preset».
+`frame(preset:)` acepta un descriptor `(name:, make:, variants:)` o una función `make(body, artboard:, theme:, ..opciones)`. `build` (exportado por el paquete) trae `scaffold`, `canvas`, `read-parts`, `fit-down`, `fit-width`, `resolve-artboard`, `pager-layer`, `sheet`, `embed`, `blocks`, `dropcap`: lo mismo con lo que están hechos los presets internos. Ejemplo mínimo: `tests/external.typ`; `presets` (descriptores por nombre) y `build.extend(presets.swiss, name:, variants:)` añaden variantes propias a un preset del paquete sin tocarlo. Guía: `docs/manual.typ`, «Crear tu propio preset».
 
 ## 3 · Qué quiero hacer → qué preset
 
@@ -51,7 +66,7 @@ La unidad `u` es el lado corto dividido entre 1080. En la API, un **número** so
 |---|---|
 | Lámina base sobre color liso | `plain` (variante `post`) |
 | Frase jerárquica: etiqueta, texto y cierre | `swiss`, `bauhaus`, `tiles`, `mosaic` |
-| Cita o epígrafe | `inscription`, `bordered-quote`, `social-quote` |
+| Cita o epígrafe (la cita es la lámina) | `quotation` (`#quote[…]`, `#main`, `#verse` o `#epigraph`; 32 variantes), `bordered-quote`, `social-quote` |
 | Cita sobre imagen | `bands` |
 | Anuncio con fecha y llamada a la acción | `event`, `tip`, `obituary` |
 | Pasaje bíblico | `passage` (referencia en `headline`, versión en `tag`, `vs` y `ch`; `dir: rtl` para hebreo, con `lang: "he"`) |
@@ -61,7 +76,7 @@ La unidad `u` es el lado corto dividido entre 1080. En la API, un **número** so
 | Pregunta con pista, portada de capítulo | `bordered-question`, `bordered-chapter` |
 | Cuerpo con notas, pivote o peldaños | `hinge`, `stairs`, `leaves` |
 | Calendario o reloj | `timepiece` |
-| Texto en capas / composición protagonista | `anaglyph`, `tableau` |
+| La tipografía es la imagen / composición protagonista | `display-type` (`effect:` admite un efecto de `typography.effects`), `tableau` |
 | Hoja de papel fotografiada sobre una mesa de madera (`page`, `cover`, o `fluid` si el texto fluye por varias láminas) | `tableboard` |
 
 Antes de escribir una lámina a mano, **copia un ejemplo de `demo/muestras.json`**: hay una muestra mínima por preset y variante con su código y su tamaño. La referencia completa (elementos, opciones, formato por defecto y variantes) está en `docs/manual.typ`, capítulo «Presets».
@@ -77,7 +92,7 @@ El contenido se escribe en elementos con nombre; el preset decide cómo se ven. 
 | `main`, `prose` | El texto principal; el desarrollo corrido |
 | `conclusion`, `coda` | Lo que cierra o remata |
 | `quote`, `epigraph`, `verse` | Cita (la de Typst), cita de apertura, verso |
-| `author`, `work`, `dates` | Atribución, procedencia y años |
+| `author`, `work`, `years`, `occupation` | Atribución, procedencia, años y qué es el autor |
 | `numeral`, `date`, `call` | Número destacado, fecha y llamada a la acción |
 | `brand`, `footer` | Quién emite y qué va al pie |
 
@@ -98,7 +113,7 @@ Dentro del repo: `#import "../src/lib.typ": *` y `typst compile --root . --font-
 - **Varias páginas**: usa `"salida/nombre-{p}.png"`. Con una sola ruta, Typst falla con `cannot export multiple images without a page number template`.
 - **Ese mismo error en una pieza de una sola página significa desbordamiento**: el contenido pasó a una 2.ª página. Baja el tamaño o los márgenes. Tras el error, el PNG anterior sigue en disco sin cambios.
 - Las láminas pesadas (SVG por capas) tardan minutos: lánzalas en segundo plano.
-- Para mostrar una pieza **dentro de otro documento**, no la renderices aparte: `#en-caja(k, swiss(...))` (`src/core/pliego.typ`) la escala y la recorta como bloque.
+- Para mostrar una pieza **dentro de otro documento**, no la renderices aparte: `#embed(k, swiss(...))` (`src/core/sheet.typ`) la escala y la recorta como bloque.
 - No commitees renders: `*.pdf`, `out/` y `salida/` están en `.gitignore`; los `.png` sueltos **no**, así que limpia los temporales.
 
 Para ver el resultado, **abre la imagen**; compilar sin errores no garantiza que se vea bien.
@@ -127,9 +142,9 @@ Contraste: `contrast(a, b)`, `is-aa` (≥ 4.5:1), `is-aaa` (≥ 7:1), `readable-
 
 Parejas: `swiss`, `editorial-classic`, `editorial-expressive`, `modern-geometric`, `brutalist`, `warm-script`, `revival-vintage`, `versatile-sans`, `editorial-reading`, `scholarly`. Un nombre que no figure se toma como familia de Typst.
 
-**Cortes y características:** un estilo admite `style`, `numbers` (`oldstyle`), `figures` (`tabular`), `ligatures`, `caps` (`small`) y `features` (etiquetas OpenType). Typst no avisa si la fuente no tiene el peso, la cursiva o la característica: `typography.style-support(estilo, fonts)` y `typography.support(token, …)` lo dicen, con datos de `font-faces.typ` (`scripts/medir-fuentes.py`).
+**Cortes y características:** un estilo admite `style`, `numbers` (`oldstyle`), `figures` (`tabular`), `ligatures`, `caps` (`small`) y `features` (etiquetas OpenType). Typst no avisa si la fuente no tiene el peso, la cursiva o la característica: `typography.style-support(estilo, fonts)` y `typography.support(token, …)` lo dicen, con datos de `font-faces.typ` (`scripts/measure-fonts.py`).
 
-**Griego y hebreo:** las parejas dan los roles `greek` y `hebrew` (si faltan, valen `body`); el scaffold fija la lista `body, greek, hebrew` y Typst usa, glifo a glifo, la primera fuente que lo tiene, así que el texto con griego o hebreo sale con la fuente correcta sin `gr()` ni `he()` (que siguen haciendo falta para `lang` y `dir: rtl`). Todas las parejas cubren griego politónico y hebreo con cantilación en el texto; el `display` solo en `scholarly` y `scholarly-sans`. En `languages`: `he-strip`, `gr-plain`, `gr-monotonic`, `gr-upper`, `gr-sigma`, `translit-gr` y `he-block`; el griego usa `lang: "el"`, que sí separa el politónico por sílabas. `scripts/auditar-fuentes.py --tabla --render` imprime el soporte medido.
+**Griego y hebreo:** las parejas dan los roles `greek` y `hebrew` (si faltan, valen `body`); el scaffold fija la lista `body, greek, hebrew` y Typst usa, glifo a glifo, la primera fuente que lo tiene, así que el texto con griego o hebreo sale con la fuente correcta sin `gr()` ni `he()` (que siguen haciendo falta para `lang` y `dir: rtl`). Todas las parejas cubren griego politónico y hebreo con cantilación en el texto; el `display` solo en `scholarly` y `scholarly-sans`. En `languages`: `he-strip`, `gr-plain`, `gr-monotonic`, `gr-upper`, `gr-sigma`, `translit-gr` y `he-block`; el griego usa `lang: "el"`, que sí separa el politónico por sílabas. `scripts/audit-fonts.py --tabla --render` imprime el soporte medido.
 
 - El paquete no trae fuentes: están en `Fonts/` y las apunta `TYPST_FONT_PATHS`. Comprueba los nombres con `typst fonts`: los visibles difieren de los de archivo (`"EB Garamond 12"`, `"IM FELL English"`).
 - La mono de todas las parejas es AdwaitaMono Nerd Font (en `Fonts/`); una pareja cuyo rol no esté instalado cae a otra fuente sin avisar, así que revisa el render.
@@ -158,25 +173,25 @@ Varias láminas seguidas forman una serie. `pager:` dibuja `3 / 8` y, salvo en l
 
 Módulos independientes, con su propia API:
 
-- `blockquotes` — doce estilos de cita de ancho completo (`editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`, `poetry`, `callout`, `timeline`, `parallel`; `grid` para varias tarjetas).
+- `blockquotes` — doce estilos de cita de ancho completo (`editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`, `poetry`, `callout`, `timeline`, `parallel`; `grid` para varias tarjetas; el contenedor es `panel`). Para que la cita sea la lámina, `quotation` (variantes `editorial`, `card`, `pull-quote`…).
 - `languages` — `lat`, `gr`, `he`, `translit`, `interlinear`.
 - `dropcap` (y `ornate-dropcap`, `ornate-initial`) y `fleurones` (`border`, `band`, `ornament`, `rosette`; conserva `fleurones.credit` al publicar).
 - `superbg` — fondos por nombre, constructores `bg-*` y capas; `topography` — `field`, `window`, `panorama`; `calendar.month`, `clock.dial`, `clock.sky`, `clock.readout`.
-- `color` (temas, paletas, `anchored-ramp`) y `typography` (parejas, `glitcher`, ajuste de texto). `i18n` solo tiene `es`.
+- `color` (temas, paletas, `anchored-ramp`) y `typography` (parejas, `glitcher`, ajuste de texto; `typography.effects`, efectos de texto en ocho familias: rellenos, copias, contornos, recortes, superposiciones, letras, recetas). `i18n`: meses y días, y la tabla de nombres en español (`i18n.translate("es", "presets", "suizo")`).
 
 ## 11 · Si vienes de v1
 
 | Antes | Ahora |
 |---|---|
 | `carteles.liso(...)` | `plain` o `swiss` + `theme:` |
-| `quote-post`, `quote-social` | `social-quote`, `inscription`, `bordered-quote` |
+| `quote-post`, `quote-social` | `social-quote`, `quotation`, `bordered-quote` |
 | `announce-post` | `event` |
 | `pasaje("Salmo 23", version: …)[…]` | `passage` con `headline`, `tag`, `vs`, `ch` |
 | `formato: (1080, 1350)` | `artboard: "portrait"` |
 | `lamina(...)` + su contador | `frame(...)` + `pager:` |
 | `theme.define(...)`, `palette:` | `theme:` con roles `paper`/`ink`/`quiet`/`accent`/`guide` |
 | `capitular(...)` | `dropcap` |
-| `scripts/nueva-plantilla.py` | Sigue generando v1: no lo uses todavía |
+| `scripts/new-template.py` | Sigue generando v1: no lo uses todavía |
 
 ## 12 · Referencias (leer antes de trabajos grandes)
 
@@ -185,4 +200,4 @@ Módulos independientes, con su propia API:
 - `src/lib.typ`: tabla autoritativa de presets y exports públicos.
 - `spec/vocabulario.md`: todos los elementos y su historial.
 - `README.md`: instalación como paquete local y fuentes.
-- `DEUDA.md`: lo que aún no está (`repeat`, recursos `initials`/`rubric`/`quote-mark`/`grain`/`medallion`, alias en español pendientes).
+- `DEUDA.md`: lo que aún no está (`repeat`, recursos `initials`/`rubric`/`quote-mark`/`grain`/`medallion`, …).

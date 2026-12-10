@@ -25,7 +25,7 @@
 /// Los nombres sueltos ("red-200") no son del catálogo: quedan para las rampas del usuario.
 #let catalog-sep = "-"
 /// Prefijos reservados que el catálogo aún no publica.
-#let catalog-reserved = (op: "Open Props (en estudio en WIP-color; aún no se publica)")
+#let catalog-reserved = (op: "Open Props (being studied in WIP-color; not published yet)")
 /// Proveedores del separador `/` anterior → prefijo actual (para el mensaje de error).
 #let catalog-legacy = (tailwind: "tw4", unocss: "tw4", radix: "rx", opencolor: "oc")
 
@@ -61,32 +61,32 @@
   let p = c.split("/")
   if p.len() in (3, 4) and p.first() in catalog-legacy {
     let pre = catalog-legacy.at(p.first())
-    (" Escribe " + repr(pre + catalog-sep + p.slice(1).join(catalog-sep))
-      + (if p.first() in ("tailwind", "unocss") { " (ojo: tw4 es Tailwind v4, en OKLCH; la v3 se retiró)" } else { "" }) + ".")
+    (" Write " + repr(pre + catalog-sep + p.slice(1).join(catalog-sep))
+      + (if p.first() in ("tailwind", "unocss") { " (note: tw4 is Tailwind v4, in OKLCH; v3 was retired)" } else { "" }) + ".")
   } else { "" }
 }
 
 /// Mensaje común para las formas que no son una referencia válida (todas menos "catalog").
 #let catalog-kind-message(c, kind, prefixes, fits: none) = {
-  let form = "prefijo" + catalog-sep + "familia" + catalog-sep + "paso (rx admite además " + catalog-sep + "light o " + catalog-sep + "dark; prefijos: " + prefixes.join(", ") + ")"
+  let form = "prefix" + catalog-sep + "family" + catalog-sep + "step (rx also takes " + catalog-sep + "light or " + catalog-sep + "dark; prefixes: " + prefixes.join(", ") + ")"
   if kind == "legacy" {
-    "usa el separador `/`, que ya no vale: una referencia al catálogo es " + form + "." + catalog-legacy-hint(c)
+    "uses the `/` separator, which is no longer valid: a catalog reference is " + form + "." + catalog-legacy-hint(c)
   } else if kind == "incomplete" {
-    "no es una referencia al catálogo completa: usa " + form + "."
+    "is not a complete catalog reference: use " + form + "."
   } else if kind == "reserved" {
     let pre = c.split(catalog-sep).first()
-    "usa el prefijo reservado " + repr(pre) + ": " + catalog-reserved.at(pre) + "."
+    "uses the reserved prefix " + repr(pre) + ": " + catalog-reserved.at(pre) + "."
   } else if kind == "unknown-prefix" {
     let pre = c.split(catalog-sep).first()
-    let hint = if pre in catalog-legacy { " ¿Quisiste decir " + repr(catalog-legacy.at(pre)) + "?" } else { suggest(pre, prefixes) }
-    "tiene un prefijo desconocido " + repr(pre) + " (prefijos: " + prefixes.join(", ") + ")." + hint
+    let hint = if pre in catalog-legacy { " Did you mean " + repr(catalog-legacy.at(pre)) + "?" } else { suggest(pre, prefixes) }
+    "has an unknown prefix " + repr(pre) + " (prefixes: " + prefixes.join(", ") + ")." + hint
   } else if kind == "loose" {
     // `fits(prefijo, familia, paso)`: el catálogo tiene esa familia y ese paso con ese prefijo
     let (fam, st) = c.split(catalog-sep)
     let ok = if fits == none { () } else { prefixes.filter(x => fits(x, fam, st)) }
-    ("es un nombre suelto: los nombres familia" + catalog-sep + "paso quedan para tus rampas; el catálogo pide prefijo"
-      + if ok.len() > 0 { " (existe " + ok.map(x => repr(x + catalog-sep + c)).join(", ") + ")." }
-        else { " (" + prefixes.join(", ") + "), p. ej. \"tw4-red-200\"." })
+    ("is a loose name: family" + catalog-sep + "step names are kept for your ramps; the catalog needs a prefix"
+      + if ok.len() > 0 { " (there is " + ok.map(x => repr(x + catalog-sep + c)).join(", ") + ")." }
+        else { " (" + prefixes.join(", ") + "), e.g. \"tw4-red-200\"." })
   } else { "" }
 }
 
@@ -121,19 +121,19 @@
   let at = fn + ": `" + name + "` = " + repr(c) + " "
   let kind = catalog-kind(c, providers())
   assert(kind == "catalog", message: at + if kind in (none, "loose") {
-    "no es una referencia al catálogo: usa prefijo" + catalog-sep + "familia" + catalog-sep + "paso (rx admite además "
-      + catalog-sep + "light o " + catalog-sep + "dark; prefijos: " + providers().join(", ") + ")."
+    "is not a catalog reference: use prefix" + catalog-sep + "family" + catalog-sep + "step (rx also takes "
+      + catalog-sep + "light or " + catalog-sep + "dark; prefixes: " + providers().join(", ") + ")."
   } else { catalog-kind-message(c, kind, providers()) })
   let r = split-catalog-ref(c)
   let (provider, family, step) = (r.prefix, r.family, r.step)
-  assert(family in families(provider), message: at + "familia desconocida " + repr(family) + " en " + provider
-    + " (" + str(families(provider).len()) + " familias: " + families(provider).join(", ") + ")." + suggest(family, families(provider)))
-  assert(step in steps(provider), message: at + "paso desconocido " + repr(step) + " en " + provider
-    + " (pasos: " + steps(provider).join(", ") + ").")
+  assert(family in families(provider), message: at + "unknown family " + repr(family) + " in " + provider
+    + " (" + str(families(provider).len()) + " families: " + families(provider).join(", ") + ")." + suggest(family, families(provider)))
+  assert(step in steps(provider), message: at + "unknown step " + repr(step) + " in " + provider
+    + " (steps: " + steps(provider).join(", ") + ").")
   if r.variant != none {
-    assert(provider == "rx", message: at + "solo rx tiene variantes (light, dark)")
-    assert(r.variant in ("light", "dark"), message: at + "variante desconocida " + repr(r.variant)
-      + " (variantes: light, dark)." + suggest(r.variant, ("light", "dark")))
+    assert(provider == "rx", message: at + "only rx has variants (light, dark)")
+    assert(r.variant in ("light", "dark"), message: at + "unknown variant " + repr(r.variant)
+      + " (variants: light, dark)." + suggest(r.variant, ("light", "dark")))
     palette-get(provider, family, step, variant: r.variant)
   } else { palette-get(provider, family, step) }
 }
@@ -152,7 +152,7 @@
   let fits(x, f, st) = f in families(x) and st in steps(x)
   assert(kind == none, message: at + catalog-kind-message(c, kind, providers(), fits: fits)
     + (if kind == "loose" { suggest(c, color-tokens.keys()) } else { "" }))
-  assert(false, message: at + "no es un rol de color (" + color-roles.join(", ") + "), ni una clave del registro de colores, ni una referencia al catálogo (prefijo" + catalog-sep + "familia" + catalog-sep + "paso)."
+  assert(false, message: at + "is not a color role (" + color-roles.join(", ") + "), a key of the color registry or a catalog reference (prefix" + catalog-sep + "family" + catalog-sep + "step)."
     + suggest(c, color-roles + color-tokens.keys()))
 }
 
@@ -165,7 +165,7 @@
 /// referencia al catálogo). No se derivan de nada: el resultado los trae tal cual.
 #let resolve-theme(theme, default, accent: auto, extra: (), fn: "swiss") = {
   let find(n) = {
-    assert(n in themes, message: fn + ": tema desconocido " + repr(n) + " (temas: "
+    assert(n in themes, message: fn + ": unknown theme " + repr(n) + " (themes: "
       + themes.keys().join(", ") + ")." + suggest(n, themes.keys()))
     themes.at(n)
   }
@@ -178,7 +178,7 @@
   if accent != auto { given.insert("accent", resolve-fill(accent, none, fn: fn, name: "accent")) }
   let out = base + given
   for r in ("paper", "ink", "accent") + extra {
-    assert(r in out, message: fn + ": el tema no define `" + r + "`")
+    assert(r in out, message: fn + ": the theme does not define `" + r + "`")
   }
   // `quiet` y `guide` se derivan de paper e ink solo si nadie los da: ni el tema
   // del usuario ni el del preset (como en v1; decidido el 26 nov 2026). Un tema

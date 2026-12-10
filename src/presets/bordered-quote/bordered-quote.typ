@@ -35,7 +35,7 @@
 #let _quote-size(text-body, kind) = {
   let n = borders.text-length(text-body)
   let base = if n > 260 { 42pt } else if n > 170 { 50pt } else if n > 100 { 60pt } else { 76pt }
-  if kind == "historia" { base * 1.12 } else if kind == "vertical" { base * 1.05 } else { base }
+  if kind == "story" { base * 1.12 } else if kind == "vertical" { base * 1.05 } else { base }
 }
 
 #let _rules(ctx, theme-name, size, border, chain) = {
@@ -51,7 +51,7 @@
 
   borders.bordered-canvas(fl, ctx, inner, fell, border, chain, (c, w, field-height, kind) => {
     let s = if size == auto { _quote-size(quote-body, kind) } else { (ctx.len)(size) }
-    let safe = if kind == "historia" { 200pt } else { 46pt }
+    let safe = if kind == "story" { 200pt } else { 46pt }
     box(width: w, height: field-height, inset: (x: 64pt, top: safe, bottom: safe), {
       show quote: it => it.body
       stack(

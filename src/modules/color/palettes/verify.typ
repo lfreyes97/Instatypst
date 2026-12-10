@@ -92,13 +92,13 @@
 
 /// Los verificadores que valen en un medio ("screen", "wallpaper" o "print").
 #let for-medium(medium) = {
-  assert(medium in all-media, message: "verify: medio desconocido " + repr(medium) + " (medios: " + all-media.join(", ") + ")")
+  assert(medium in all-media, message: "verify: unknown medium " + repr(medium) + " (media: " + all-media.join(", ") + ")")
   verifiers.filter(v => medium in v.media)
 }
 
 /// Mide con un verificador. Nivel: "body", "large", "line" (o "all" en los de un solo color).
 #let check(v, ..colors, level: none, min: auto) = {
-  assert(type(v) == dictionary and "measure" in v, message: "verify.check: `v` debe ser un verificador (p. ej. verify.wcag)")
+  assert(type(v) == dictionary and "measure" in v, message: "verify.check: `v` must be a verifier (e.g. verify.wcag)")
   let value = (v.measure)(..colors.pos())
   let m = if min != auto { min } else if level != none { v.levels.at(level, default: none) } else { none }
   let ok = if m == none { none } else if v.better == "higher" { value >= m } else { value <= m }
@@ -137,12 +137,12 @@
 /// Una fila como texto: `ink/paper (body) · wcag 16,19 ratio (mín. 4,5): pasa`.
 #let format(r) = {
   let n(x) = str(calc.round(x, digits: 2))
-  let umbral = if r.min != none { " (mín. " + n(r.min) + "): " + (if r.pass { "pasa" } else { "NO PASA" }) } else { " (sin umbral)" }
-  r.pair + " (" + r.level + ") · " + r.name + " " + n(r.value) + " " + r.unit + umbral
+  let threshold = if r.min != none { " (mín. " + n(r.min) + "): " + (if r.pass { "pasa" } else { "NO PASA" }) } else { " (sin umbral)" }
+  r.pair + " (" + r.level + ") · " + r.name + " " + n(r.value) + " " + r.unit + threshold
 }
 
 /// Falla con la lista de lo que no pasa (para pruebas). Informa, no decide.
 #let assert-ok(rows, what) = {
   let f = failures(rows)
-  assert(f.len() == 0, message: "verify: " + what + " no pasa " + str(f.len()) + " comprobación(es): " + f.map(format).join("; "))
+  assert(f.len() == 0, message: "verify: " + what + " fails " + str(f.len()) + " check(s): " + f.map(format).join("; "))
 }

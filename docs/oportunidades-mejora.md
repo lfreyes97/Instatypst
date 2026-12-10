@@ -224,7 +224,7 @@ desinforma sobre la cobertura real de `social.typ`.
 
 ## Notas menores
 
-- `scripts/nueva-plantilla.py` no está en el `exclude` de `typst.toml` (junto a `Fonts`,
+- `scripts/new-template.py` no está en el `exclude` de `typst.toml` (junto a `Fonts`,
   `examples`, `cristianamente.typ`, `demo.typ`, `demo.pdf`, `docs`) — se publicaría
   innecesariamente en el paquete, y por defecto asume una carpeta `examples/` que no existirá
   en la instalación real.
@@ -349,7 +349,7 @@ aplicarlo de una — necesita decisión explícita antes de tocar ~10 archivos.
 ## 🟣 Pendientes de la refactorización de `carteles` (rama `refactor/arquitectura-capas`)
 
 > **Resuelto (2026-11-04)** — los dos puntos de abajo: los roles extra se derivan cuando el tema
-> cambia los roles de los que dependen (`derivados-lamina` en `src/carteles/_temas.typ`), y la
+> cambia los roles de los que dependen (`derivados-lamina` en `src/carteles/_themes.typ`), y la
 > ambientación de `folio` y el viñeteado de `esquela` salen del `fondo` del tema. Detalle en el
 > CHANGELOG. Queda fija la capitular rubricada de `folio` (colores propios de
 > `capitular-ornamentada`).
@@ -360,7 +360,7 @@ aplicarlo de una — necesita decisión explícita antes de tocar ~10 archivos.
   visible: en `examples/presets/suizo-temas.typ`, la variante 3 (desde `theme.base`, paleta fría)
   conserva el `linea` cálido (`#d9d3c7`) de `suizo` para los filetes de la retícula. Es
   consecuencia de la regla de completar (`resolver-tema(tema, defecto:)` en
-  `src/carteles/_temas.typ`), no un bug. **Decidir más adelante** si los roles extra de un preset
+  `src/carteles/_themes.typ`), no un bug. **Decidir más adelante** si los roles extra de un preset
   (como `linea`) deben derivarse de los cuatro roles base (p. ej. `linea` = `suave` aclarado hacia
   `fondo`) en vez de heredarse del tema por defecto.
   Mismo caso en las orlas: un tema parcial (o el de otro preset) hereda de `"vino"` los roles

@@ -10,7 +10,7 @@
 //  de la lámina de 380.
 // ─────────────────────────────────────────────────────────────
 
-#import "/src/resources/motifs/_hojas-piezas.typ": pareja
+#import "/src/resources/motifs/_leaf-pieces.typ": pair
 
 #let variant(c) = {
   let (L, W, H, M, u, roles, parts) = (c.L, c.W, c.H, c.M, c.u, c.roles, c.parts)
@@ -61,7 +61,7 @@
   let S = S0
   while lim-t - lim-r < 2 * reach * S and S > 0.5 * S0 { S = S * 0.95 }
   if lim-t - lim-r < 2 * reach * S {
-    panic("leaves: la cinta de hojas no cabe entre el texto y el rótulo; acorta el título o la frase, quita el rótulo o usa un formato más alto")
+    panic("leaves: the band of leaves does not fit between the text and the caption; shorten `headline` or `prose`, drop `caption` or use a taller artboard")
   }
   let d = (lim-t + lim-r) / 2
   let step = 0.8 * S
@@ -78,7 +78,7 @@
       let (px, py) = (M + i * step, M + i * step + d)
       if px < 0 or px > W or py < 0 or py > H { continue }
       let (c1, c2) = if calc.rem(calc.abs(i), 2) == 0 { (roles.accent, roles.deep) } else { (roles.deep, roles.accent) }
-      put(px - S, py - S, pareja(L(S), c1, c2, roles.paper, diagonal: "subida", r-anillo: c.ring, r-hueco: c.hole))
+      put(px - S, py - S, pair(L(S), c1, c2, roles.paper, diagonal: "rising", r-ring: c.ring, r-gap: c.hole))
     }
   }))
 }

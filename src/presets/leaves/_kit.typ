@@ -70,7 +70,7 @@
       }
       f = f * 0.94
     }
-    panic("leaves: `" + who + "` no cabe en " + str(lines) + " renglones de " + str(calc.round(max-width)) + " unidades ni achicado a la mitad; acórtalo o pártelo con `\\`")
+    panic("leaves: `" + who + "` does not fit in " + str(lines) + " lines of " + str(calc.round(max-width)) + " units even at half size; shorten it or break it with `\\`")
   }
   // Párrafo de `size` unidades, paso 11/8,3, en un ancho dado.
   let text-block(c, size, w, step: 1.325, fill: roles.quiet) = {

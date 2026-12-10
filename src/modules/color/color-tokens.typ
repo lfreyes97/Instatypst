@@ -152,6 +152,6 @@
 )
 
 #let token(key) = {
-  if not (key in tokens) { panic("token de color desconocido: " + key + " — ver tokens.keys()") }
+  if not (key in tokens) { panic("unknown color token: " + key + " (see tokens.keys())") }
   tokens.at(key)
 }

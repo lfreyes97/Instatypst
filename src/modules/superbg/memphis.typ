@@ -4,9 +4,9 @@
 // ─────────────────────────────────────────────────────────────
 
 #import "_util.typ": sizes, _tcolor, _check-size
-#import "azar.typ": _secuencia
+#import "prng.typ": _sequence
 
-#let _figura(shape, x, y, s, hex, op, ang, thickness) = {
+#let _shape(shape, x, y, s, hex, op, ang, thickness) = {
   let g0 = "<g transform='rotate(" + str(ang) + " " + str(x) + " " + str(y) + ")' opacity='" + op + "'>"
   let g1 = "</g>"
   if shape == "circle" {
@@ -47,12 +47,12 @@
   let w = size.at(0)
   let h = size.at(1)
   let shapes = ("circle", "ring", "triangle", "square", "line", "cross", "dot")
-  let px = _secuencia(density, seed)
-  let py = _secuencia(density, seed + 101)
-  let pc = _secuencia(density, seed + 202)
-  let pf = _secuencia(density, seed + 303)
-  let ps = _secuencia(density, seed + 404)
-  let pa = _secuencia(density, seed + 505)
+  let px = _sequence(density, seed)
+  let py = _sequence(density, seed + 101)
+  let pc = _sequence(density, seed + 202)
+  let pf = _sequence(density, seed + 303)
+  let ps = _sequence(density, seed + 404)
+  let pa = _sequence(density, seed + 505)
   let op = str(opacity / 1% / 100)
   let figs = range(density).map(i => {
     let x = px.at(i) * w
@@ -60,7 +60,7 @@
     let c = colors.at(calc.floor(pc.at(i) * colors.len()))
     let f = shapes.at(calc.floor(pf.at(i) * shapes.len()))
     let s = 14 + ps.at(i) * 26
-    _figura(f, x, y, s, c.to-hex(), op, pa.at(i) * 360, thickness)
+    _shape(f, x, y, s, c.to-hex(), op, pa.at(i) * 360, thickness)
   }).join("")
   let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + str(w) + " " + str(h) + "'>" + figs + "</svg>"
   if background == none {

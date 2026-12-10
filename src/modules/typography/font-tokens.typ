@@ -145,7 +145,7 @@
 )
 
 #let token(key) = {
-  if not (key in tokens) { panic("token de fuente desconocido: " + key + " — ver font-tokens.tokens.keys()") }
+  if not (key in tokens) { panic("unknown font token: " + key + " (see font-tokens.tokens.keys())") }
   tokens.at(key)
 }
 

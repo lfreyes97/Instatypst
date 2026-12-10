@@ -17,7 +17,7 @@
 
 #import "/src/modules/color/palettes/contrast.typ": contrast, readable-on
 
-#let fit-width(hacer, ancho) = 100pt * (ancho / measure(hacer(100pt)).width)
+#let fit-width(render, width) = 100pt * (width / measure(render(100pt)).width)
 
 #let legible(c, on, ink, size) = if contrast(c, on) >= (if size >= 24pt { 3 } else { 4.5 }) { c } else {
   readable-on(on, c, ink, white, black)

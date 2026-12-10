@@ -2,7 +2,7 @@
 //  demo.typ — Instatypst v2, a la vista
 //
 //  Una hoja de contacto: casi todo es imagen. Cada lámina se evalúa en vivo desde su código
-//  (`demo/muestras.json`) y se reduce a su sitio (`en-caja`, core/pliego.typ); el código solo
+//  (`demo/muestras.json`) y se reduce a su sitio (`embed`, core/sheet.typ); el código solo
 //  se ve en la última página, «Cómo se escribe».
 //
 //      typst compile --root . --font-path Fonts demo.typ
@@ -12,7 +12,7 @@
 // ─────────────────────────────────────────────────────────────
 
 #import "src/lib.typ" as lib
-#import "src/core/pliego.typ": en-caja
+#import "src/core/sheet.typ": embed
 #import "src/modules/blockquotes/blockquotes.typ" as bq
 #import "src/modules/languages/languages.typ": lat, gr, he, translit, interlinear
 #import "showcase/definicion.typ": definicion
@@ -28,8 +28,8 @@
 
 // ── qué sale y dónde: las secciones son por uso, no por preset ──
 #let usos = (
-  ("Pantalla y escritorio", ("timepiece", "anaglyph", "tableau")),
-  ("Citas y versículos", ("inscription", "social-quote", "bordered-quote", "bands", "folio", "passage", "blueprint", "hinge")),
+  ("Pantalla y escritorio", ("timepiece", "display-type", "tableau")),
+  ("Citas y versículos", ("quotation", "social-quote", "bordered-quote", "bands", "folio", "passage", "blueprint", "hinge")),
   ("Titulares y frases", ("plain", "swiss", "bauhaus", "stairs", "mosaic", "tiles", "leaves", "tip")),
   ("Anuncios, series y avisos", ("event", "contrast", "proof", "timeline", "bordered-chapter", "bordered-question", "obituary", "definicion")),
 )
@@ -58,7 +58,7 @@
   let ancho = alto * (m.w / m.h)
   let k = alto / (m.h * 1pt)
   box(width: ancho, stack(dir: ttb, spacing: 0.1cm,
-    box(width: ancho, height: alto, radius: 1.5pt, clip: true, stroke: borde, en-caja(k, evaluar(m.codigo))),
+    box(width: ancho, height: alto, radius: 1.5pt, clip: true, stroke: borde, embed(k, evaluar(m.codigo))),
     box(width: ancho, text(size: 5.8pt, fill: suave, m.nombre)),
   ))
 }
@@ -109,7 +109,7 @@
     ]),
   )
   #v(1fr)
-  #hoja((("anaglyph", 0), ("tableau", 1), ("tip", 0), ("inscription", 0), ("swiss", 0), ("bordered-quote", 0), ("social-quote", 7)).map(((id, i)) => buscar(id, i)), alto0: 4.9cm)
+  #hoja((("display-type", 0), ("tableau", 1), ("tip", 0), ("quotation", 0), ("swiss", 0), ("bordered-quote", 0), ("social-quote", 7)).map(((id, i)) => buscar(id, i)), alto0: 4.9cm)
 ]
 
 // ── las secciones ──

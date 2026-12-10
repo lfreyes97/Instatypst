@@ -148,11 +148,11 @@ fuente = '''
 '''
 
 [[caso]]
-id = "azucar-bauhaus-igual-a-explicita"
+id = "shorthand-bauhaus-igual-a-explicita"
 tipo = "igualdad"
 preset = "bauhaus"
 spec = ["1", "2"]
-archivo = "tests/azucar-bauhaus.typ"
+archivo = "tests/shorthand-bauhaus.typ"
 paginas = [1, 2, 3]
 
 # ── paridad con v1: `blueprint` frente a `carteles.plano` ────────────────────
@@ -189,11 +189,11 @@ archivo = "tests/blueprint.typ"
 paginas = [4, 5]
 
 [[caso]]
-id = "azucar-blueprint-igual-a-explicita"
+id = "shorthand-blueprint-igual-a-explicita"
 tipo = "igualdad"
 preset = "blueprint"
 spec = ["1", "2"]
-archivo = "tests/azucar-blueprint.typ"
+archivo = "tests/shorthand-blueprint.typ"
 paginas = [1, 2, 3]
 
 # ── paridad con v1: `bands` frente a `carteles.franjas` ───────────────────────
@@ -230,11 +230,11 @@ a = { archivo = "tests/bands.typ", pagina = 4 }
 b = { archivo = "tests/harness/ref/bands.typ", pagina = 4 }
 
 [[caso]]
-id = "azucar-bands-igual-a-explicita"
+id = "shorthand-bands-igual-a-explicita"
 tipo = "igualdad"
 preset = "bands"
 spec = ["1", "2"]
-archivo = "tests/azucar-bands.typ"
+archivo = "tests/shorthand-bands.typ"
 paginas = [1, 2, 3]
 
 # ── paridad con v1: `proof` frente a `carteles.demostracion` ─────────────────
@@ -271,11 +271,11 @@ a = { archivo = "tests/proof.typ", pagina = 4 }
 b = { archivo = "tests/harness/ref/proof.typ", pagina = 4 }
 
 [[caso]]
-id = "azucar-proof-igual-a-explicita"
+id = "shorthand-proof-igual-a-explicita"
 tipo = "igualdad"
 preset = "proof"
 spec = ["1", "2"]
-archivo = "tests/azucar-proof.typ"
+archivo = "tests/shorthand-proof.typ"
 paginas = [1, 2, 3]
 
 # ── paridad con v1: `inscription` frente a `carteles.epigrafe` (15 variantes) ─
@@ -427,11 +427,11 @@ fuente = '''
 
 # ── casos de la spec dentro de V2 ────────────────────────────────────────────
 [[caso]]
-id = "azucar-igual-a-explicita"
+id = "shorthand-igual-a-explicita"
 tipo = "igualdad"
 preset = "plain"
 spec = ["2"]
-archivo = "tests/azucar.typ"
+archivo = "tests/shorthand.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -443,30 +443,30 @@ archivo = "tests/variant-auto.typ"
 paginas = [1, 2]
 
 [[caso]]
-id = "azucar-swiss-igual-a-explicita"
+id = "shorthand-swiss-igual-a-explicita"
 tipo = "igualdad"
 preset = "swiss"
 spec = ["1", "2"]
-archivo = "tests/azucar-swiss.typ"
+archivo = "tests/shorthand-swiss.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
-id = "azucar-epigrafe-variant-igual-a-explicita"
+id = "shorthand-epigrafe-variant-igual-a-explicita"
 tipo = "igualdad"
 preset = "inscription"
 pesado = true
 spec = ["1", "2"]
-archivo = "tests/azucar-inscription.typ"
+archivo = "tests/shorthand-inscription.typ"
 paginas = [1, 2]
 
 # el mismo azúcar contra el render v1 del estilo `luto` (página 14 del ref)
 [[caso]]
-id = "epigrafe-luto-azucar-vs-v1"
+id = "epigrafe-luto-shorthand-vs-v1"
 tipo = "paridad"
 preset = "inscription"
 pesado = true
 spec = ["2"]
-a = { archivo = "tests/azucar-inscription.typ", pagina = 2 }
+a = { archivo = "tests/shorthand-inscription.typ", pagina = 2 }
 b = { archivo = "tests/harness/ref/epigrafe.typ", pagina = 14 }
 
 [[caso]]
@@ -486,11 +486,11 @@ archivo = "tests/plain-auto.typ"
 paginas = [3, 4]
 
 [[caso]]
-id = "swiss-sin-remate-y-vacio"
+id = "swiss-no-conclusion-y-vacio"
 tipo = "tamanos"
 preset = "swiss"
 spec = ["4"]
-archivo = "tests/swiss-sin-remate.typ"
+archivo = "tests/swiss-no-conclusion.typ"
 tamanos = [[1080, 1350], [1080, 1350]]
 
 [[caso]]
@@ -498,7 +498,7 @@ id = "elemento-como-argumento-swiss"
 tipo = "igualdad"
 preset = "swiss"
 spec = ["2"]
-archivo = "tests/elementos-como-argumentos.typ"
+archivo = "tests/elements-as-arguments.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -506,7 +506,7 @@ id = "elemento-como-argumento-plain"
 tipo = "igualdad"
 preset = "plain"
 spec = ["2"]
-archivo = "tests/elementos-como-argumentos.typ"
+archivo = "tests/elements-as-arguments.typ"
 paginas = [4, 5]
 
 [[caso]]
@@ -543,7 +543,7 @@ id = "vacio-y-auto"
 tipo = "tamanos"
 preset = "plain"
 spec = ["4"]
-archivo = "tests/vacio.typ"
+archivo = "tests/empty.typ"
 tamanos = [[1080, 1350], [1080, 1920], [1080, 1350]]
 
 # ── errores esperados (mensajes de frame, theme y artboard) ──────────────────
@@ -592,7 +592,7 @@ id = "tema-referencia-al-catalogo"
 tipo = "igualdad"
 preset = "plain"
 spec = ["4"]
-archivo = "tests/tema-catalogo.typ"
+archivo = "tests/theme-catalog.typ"
 paginas = [1, 2]
 
 [[caso]]
@@ -620,7 +620,7 @@ fuente = '''
 id = "vocabulario-no-choca-con-std"
 tipo = "compila"
 spec = ["1"]
-archivo = "tests/vocabulario.typ"
+archivo = "tests/vocabulary.typ"
 
 [[caso]]
 id = "modulos-se-importan-solos"
@@ -630,7 +630,7 @@ archivo = "tests/modules/importa.typ"
 [[caso]]
 id = "color-derivadores-y-apca"
 tipo = "compila"
-archivo = "tests/modules/derivadores.typ"
+archivo = "tests/modules/derivers.typ"
 
 [[caso]]
 id = "superbg-contraste-sobre-color"
@@ -640,7 +640,7 @@ archivo = "tests/modules/superbg-color.typ"
 [[caso]]
 id = "color-verificadores"
 tipo = "compila"
-archivo = "tests/modules/verificadores.typ"
+archivo = "tests/modules/verifiers.typ"
 
 # ── arquitectura: el grafo de imports (Spec, Anexo A) ────────────────────────
 # modules/   subsistemas autónomos: no importan nada fuera de su carpeta salvo
@@ -793,11 +793,11 @@ a = { archivo = "tests/mosaic.typ", pagina = 15 }
 b = { archivo = "tests/harness/ref/mosaico.typ", pagina = 15 }
 
 [[caso]]
-id = "azucar-mosaic-igual-a-explicita"
+id = "shorthand-mosaic-igual-a-explicita"
 tipo = "igualdad"
 preset = "mosaic"
 spec = ["1", "2"]
-archivo = "tests/azucar-mosaic.typ"
+archivo = "tests/shorthand-mosaic.typ"
 paginas = [1, 2, 3]
 
 # ── paridad con v1: `tiles` frente a `carteles.teselas` ───────────────────────
@@ -842,11 +842,11 @@ a = { archivo = "tests/tiles.typ", pagina = 5 }
 b = { archivo = "tests/harness/ref/teselas.typ", pagina = 5 }
 
 [[caso]]
-id = "azucar-tiles-igual-a-explicita"
+id = "shorthand-tiles-igual-a-explicita"
 tipo = "igualdad"
 preset = "tiles"
 spec = ["1", "2"]
-archivo = "tests/azucar-tiles.typ"
+archivo = "tests/shorthand-tiles.typ"
 paginas = [1, 2, 3]
 
 # ── paridad con v1: `leaves` frente a `carteles.hojas` ───────────────────────
@@ -959,7 +959,7 @@ id = "leaves-nada-es-obligatorio"
 tipo = "igualdad"
 preset = "leaves"
 spec = ["4"]
-archivo = "tests/leaves-sin-titulo.typ"
+archivo = "tests/leaves-untitled.typ"
 paginas = [1, 2]
 
 [[caso]]
@@ -967,15 +967,15 @@ id = "leaves-cuerpo-vacio-y-elemento-ajeno"
 tipo = "tamanos"
 preset = "leaves"
 spec = ["4"]
-archivo = "tests/leaves-sin-titulo.typ"
+archivo = "tests/leaves-untitled.typ"
 tamanos = [[1080, 1350], [1080, 1350], [1080, 1350], [1080, 1350]]
 
 [[caso]]
-id = "azucar-leaves-igual-a-explicita"
+id = "shorthand-leaves-igual-a-explicita"
 tipo = "igualdad"
 preset = "leaves"
 spec = ["1", "2"]
-archivo = "tests/azucar-leaves.typ"
+archivo = "tests/shorthand-leaves.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1011,11 +1011,11 @@ a = { archivo = "tests/obituary.typ", pagina = 4 }
 b = { archivo = "tests/harness/ref/esquela.typ", pagina = 4 }
 
 [[caso]]
-id = "azucar-obituary-igual-a-explicita"
+id = "shorthand-obituary-igual-a-explicita"
 tipo = "igualdad"
 preset = "obituary"
 spec = ["1", "2"]
-archivo = "tests/azucar-obituary.typ"
+archivo = "tests/shorthand-obituary.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1043,19 +1043,19 @@ a = { archivo = "tests/folio.typ", pagina = 3 }
 b = { archivo = "tests/harness/ref/folio.typ", pagina = 3 }
 
 [[caso]]
-id = "azucar-folio-igual-a-explicita"
+id = "shorthand-folio-igual-a-explicita"
 tipo = "igualdad"
 preset = "folio"
 spec = ["1", "2"]
-archivo = "tests/azucar-folio.typ"
+archivo = "tests/shorthand-folio.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
-id = "azucar-folio-glosa-tres-formas"
+id = "shorthand-folio-gloss-tres-formas"
 tipo = "igualdad"
 preset = "folio"
 spec = ["1", "2"]
-archivo = "tests/azucar-folio-glosa.typ"
+archivo = "tests/shorthand-folio-gloss.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1091,11 +1091,11 @@ a = { archivo = "tests/bordered-quote.typ", pagina = 4 }
 b = { archivo = "tests/harness/ref/bordered-quote.typ", pagina = 4 }
 
 [[caso]]
-id = "azucar-bordered-quote-igual-a-explicita"
+id = "shorthand-bordered-quote-igual-a-explicita"
 tipo = "igualdad"
 preset = "bordered-quote"
 spec = ["1", "2"]
-archivo = "tests/azucar-bordered-quote.typ"
+archivo = "tests/shorthand-bordered-quote.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1115,11 +1115,11 @@ a = { archivo = "tests/bordered-chapter.typ", pagina = 2 }
 b = { archivo = "tests/harness/ref/bordered-chapter.typ", pagina = 2 }
 
 [[caso]]
-id = "azucar-bordered-chapter-igual-a-explicita"
+id = "shorthand-bordered-chapter-igual-a-explicita"
 tipo = "igualdad"
 preset = "bordered-chapter"
 spec = ["1", "2"]
-archivo = "tests/azucar-bordered-chapter.typ"
+archivo = "tests/shorthand-bordered-chapter.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1139,11 +1139,11 @@ a = { archivo = "tests/bordered-question.typ", pagina = 2 }
 b = { archivo = "tests/harness/ref/bordered-question.typ", pagina = 2 }
 
 [[caso]]
-id = "azucar-bordered-question-igual-a-explicita"
+id = "shorthand-bordered-question-igual-a-explicita"
 tipo = "igualdad"
 preset = "bordered-question"
 spec = ["1", "2"]
-archivo = "tests/azucar-bordered-question.typ"
+archivo = "tests/shorthand-bordered-question.typ"
 paginas = [1, 2, 3]
 
 # ── paridad con v1: `event` frente a `carteles.evento` ───────────────────────
@@ -1180,11 +1180,11 @@ a = { archivo = "tests/event.typ", pagina = 4 }
 b = { archivo = "tests/harness/ref/evento.typ", pagina = 4 }
 
 [[caso]]
-id = "azucar-event-igual-a-explicita"
+id = "shorthand-event-igual-a-explicita"
 tipo = "igualdad"
 preset = "event"
 spec = ["1", "2"]
-archivo = "tests/azucar-event.typ"
+archivo = "tests/shorthand-event.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1228,11 +1228,11 @@ a = { archivo = "tests/timeline.typ", pagina = 5 }
 b = { archivo = "tests/harness/ref/linea-tiempo.typ", pagina = 5 }
 
 [[caso]]
-id = "azucar-timeline-igual-a-explicita"
+id = "shorthand-timeline-igual-a-explicita"
 tipo = "igualdad"
 preset = "timeline"
 spec = ["1", "2"]
-archivo = "tests/azucar-timeline.typ"
+archivo = "tests/shorthand-timeline.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1268,11 +1268,11 @@ a = { archivo = "tests/contrast.typ", pagina = 4 }
 b = { archivo = "tests/harness/ref/contraste.typ", pagina = 4 }
 
 [[caso]]
-id = "azucar-contrast-igual-a-explicita"
+id = "shorthand-contrast-igual-a-explicita"
 tipo = "igualdad"
 preset = "contrast"
 spec = ["1", "2"]
-archivo = "tests/azucar-contrast.typ"
+archivo = "tests/shorthand-contrast.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1308,11 +1308,11 @@ a = { archivo = "tests/tip.typ", pagina = 4 }
 b = { archivo = "tests/harness/ref/consejo.typ", pagina = 4 }
 
 [[caso]]
-id = "azucar-tip-igual-a-explicita"
+id = "shorthand-tip-igual-a-explicita"
 tipo = "igualdad"
 preset = "tip"
 spec = ["1", "2"]
-archivo = "tests/azucar-tip.typ"
+archivo = "tests/shorthand-tip.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1356,11 +1356,11 @@ a = { archivo = "tests/hinge.typ", pagina = 5 }
 b = { archivo = "tests/harness/ref/gozne.typ", pagina = 5 }
 
 [[caso]]
-id = "azucar-hinge-igual-a-explicita"
+id = "shorthand-hinge-igual-a-explicita"
 tipo = "igualdad"
 preset = "hinge"
 spec = ["1", "2"]
-archivo = "tests/azucar-hinge.typ"
+archivo = "tests/shorthand-hinge.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1404,11 +1404,11 @@ a = { archivo = "tests/stairs.typ", pagina = 5 }
 b = { archivo = "tests/harness/ref/escalera.typ", pagina = 5 }
 
 [[caso]]
-id = "azucar-stairs-igual-a-explicita"
+id = "shorthand-stairs-igual-a-explicita"
 tipo = "igualdad"
 preset = "stairs"
 spec = ["1", "2"]
-archivo = "tests/azucar-stairs.typ"
+archivo = "tests/shorthand-stairs.typ"
 paginas = [1, 2, 3]
 
 [[caso]]
@@ -1540,9 +1540,9 @@ a = { archivo = "tests/social-quote.typ", pagina = 16 }
 b = { archivo = "tests/harness/ref/social-quote.typ", pagina = 16 }
 
 [[caso]]
-id = "azucar-social-quote-igual-a-explicita"
+id = "shorthand-social-quote-igual-a-explicita"
 tipo = "igualdad"
 preset = "social-quote"
 spec = ["1", "2"]
-archivo = "tests/azucar-social-quote.typ"
+archivo = "tests/shorthand-social-quote.typ"
 paginas = [1, 2, 3]

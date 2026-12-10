@@ -19,6 +19,8 @@ ok
 #assert(type(layout-grid) == function, message: "grid: layout-grid")
 #import "/src/modules/typography/typography.typ": glitcher
 #assert(type(glitcher.line) == function and type(glitcher.random) == function, message: "typography: glitcher")
+#import "/src/modules/typography/typography.typ": effects
+#assert(type(effects.halo) == function and type(effects.layers) == function and type(effects.band) == function and type(effects.hard-split(colors: (red, blue))) == gradient, message: "typography: effects")
 #import "/src/modules/helpers/helpers.typ" as helpers
 #assert(helpers.pick((landscape: 1, vertical: 2), helpers.aspect(10, 20)) == 2, message: "helpers: aspect y pick")
 #assert(helpers.random("k", 1) == glitcher.random("k", 1) and helpers.random-between("k", 1, 5) in range(1, 6), message: "helpers: random")

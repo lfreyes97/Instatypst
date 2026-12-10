@@ -10,7 +10,7 @@
 //  de la lámina de 380.
 // ─────────────────────────────────────────────────────────────
 
-#import "/src/resources/motifs/_hojas-piezas.typ": pareja
+#import "/src/resources/motifs/_leaf-pieces.typ": pair
 
 #let variant(c) = {
   let (L, W, H, M, u, roles, parts) = (c.L, c.W, c.H, c.M, c.u, c.roles, c.parts)
@@ -60,7 +60,7 @@
   let sb = 0.84 * calc.min(x1 - xb, base - M) / 2
   let S = if c.side == auto { calc.max(sa, sb) } else { c.side }
   if S < 30 {
-    panic("leaves: el par no cabe (queda un lado de " + str(calc.round(S)) + " unidades); acorta los textos o usa un formato más alto")
+    panic("leaves: the pair does not fit (a side of " + str(calc.round(S)) + " units is left); shorten the texts or use a taller artboard")
   }
   let (px, py) = if sa >= sb {
     let spare = (y1 - y0) - 2 * S
@@ -69,5 +69,5 @@
     ((xb + x1) / 2 - S, (M + base) / 2 - S)
   }
   if sa >= sb { guide-box(x0, y0, x1, y1, c: blue) } else { guide-box(xb, M, x1, base, c: blue) }
-  put(px, py, pareja(L(S), roles.deep, roles.accent, roles.paper, r-anillo: c.ring, r-hueco: c.hole))
+  put(px, py, pair(L(S), roles.deep, roles.accent, roles.paper, r-ring: c.ring, r-gap: c.hole))
 }

@@ -27,7 +27,7 @@
   let cy = if center == auto { h * 0.44 } else { center.at(1) }
   let op = str(opacity / 1% / 100)
   let steps = 96
-  let curvas = range(rings).map(k => {
+  let curves = range(rings).map(k => {
     let r = (k + 1) * gap
     let pts = range(steps + 1).map(i => {
       let a = 2 * calc.pi * i / steps
@@ -36,7 +36,7 @@
     })
     "<path d='M " + pts.join(" L ") + " Z' fill='none' stroke='" + color.to-hex() + "' stroke-opacity='" + op + "' stroke-width='" + str(thickness) + "'/>"
   }).join("")
-  let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + str(w) + " " + str(h) + "'>" + curvas + "</svg>"
+  let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + str(w) + " " + str(h) + "'>" + curves + "</svg>"
   if background == none {
     place(image(bytes(svg.replace("−", "-")), format: "svg", width: 100%, height: 100%))
   } else {

@@ -12,10 +12,10 @@ podría publicarse como paquete aparte. Las dependencias entre módulos las comp
 | `typography/` | `validate`, `color` (`resolve-fill`), `helpers` | `preset-swiss/lib/typography.typ`, `fonts.typ`, `font-tokens.typ`, `font-pairings.typ` |
 | `superbg/` | `color` | v1, `Instatypst-rework` commit `09e5fff` (aquí `3b3e03c`) (`src/superbg/`) |
 | `fleurones/` | `typography` | v1, commit `3b3e03c` (`src/fleurones.typ`) |
-| `theme-v1/` | `color` | v1, commit `3b3e03c`: la API de temas de v1 (`theme`, `tokens`, `contrast`). Legado: solo la usa `resources/dropcaps` |
-| `helpers/` | `color` | ayudantes puros: `fit-width`, `legible`, `azar`/`rango`/`choose`, `aspect`/`pick`, `anchors`, `days-in-month` |
-| `typography/glitcher.typ` | `color` | pasadas de tinta y ajuste de texto (`azar`, `line`, `stacked`, `paragraph`, `glyph`, `bands`…), de `.labs/Walltypst-Framed/src/engines/`; `typography` lo expone como `glitcher` |
-| `i18n/` | — | nombres de meses y días por idioma (hoy `es`); salieron de `timepiece`. `helpers` suma `days-in-month` |
+| `helpers/` | `color` | ayudantes puros: `fit-width`, `legible`, `random`/`random-between`/`choose`, `aspect`/`pick`, `anchors`, `days-in-month` |
+| `typography/glitcher.typ` | `color` | pasadas de tinta y ajuste de texto (`random`, `line`, `stacked`, `paragraph`, `glyph`, `bands`…), de `.labs/Walltypst-Framed/src/engines/`; `typography` lo expone como `glitcher` |
+| `typography/effects.typ` | `helpers` | efectos de texto en ocho familias (`.labs/typography/TAXONOMY.md`): rellenos (`hard-split`, `halftone`, `image-fill`, `paint`), copias (primitiva `layers`: `rgb-split`, `shadow`, `halo`, `emboss`, `trail`…), contornos (`ghost`, `outlines`…), recortes (primitiva `band`: `slices` con `axis`, `vhs`, `cut`, `drip`…), superposiciones (`noise`, `scanlines`…), letras (`wave`, `ramp`, `tiles`, `redact`, `marker`…; conservan los estilos del cuerpo) y recetas (`crt`, `dissolve`). Parámetros comunes: `color`/`colors`, `n`, `from`/`to`, longitudes para `amp`/`d`/`dx`. `typography` lo expone como `effects`. El cuerpo va último: `effects.halo(color: red)[odio]` |
+| `i18n/` | — | el español como capa sobre el núcleo inglés: meses y días por idioma (hoy `es`; salieron de `timepiece`, `helpers` suma `days-in-month`) y la tabla de nombres (`names.es`: presets, variantes, elementos, formatos, temas, parejas, opciones, valores, roles, fondos de superbg) con `translate`, `lookup`, `translate-args`, `surface` y `check`. `es.typ` (las funciones en español) importa `lib`: es la única pieza del paquete que lo hace, porque va encima |
 | `languages/` | `typography` | texto en latín, griego y hebreo, transliteración e interlineal (`lat`, `gr`, `he`, `translit`, `interlinear`); salió de `idiomas.typ` de v1. No es `i18n` |
 | `blockquotes/` | `color`, `typography`, `languages` | citas como bloques para meter en cualquier página (`editorial`, `bar`, `card`, `hero`, `pull`, `lateral`, `avatar`, `hand`, `poetry`, `callout`, `timeline`, `parallel`, `grid` y las piezas `mark`, `rule`, `attribution`, `frame`); salió de `blockquotes.typ` de v1 |
 | `clock/` | `helpers`, `i18n` | la esfera (`dial`), el cielo por hora (`sky`), `parse-date` y el reloj `readout`; salió de `timepiece` y recibe colores y fuentes como argumentos |
@@ -55,8 +55,8 @@ aacaca4f7828d4c985a2848e34581c459358ddfd33360cf36057bf5cc0f64af1  palettes/vendo
 9d22310dbe74eecb94707bc8f78a1101f8124e121165b697c071a2ced172e1e3  palettes/verify.typ
 ```
 
-Sus pruebas vienen con ellos: `tests/modules/derivadores.typ` y
-`tests/modules/verificadores.typ` (y `tests/modules/importa.typ`, nueva).
+Sus pruebas vienen con ellos: `tests/modules/derivers.typ` y
+`tests/modules/verifiers.typ` (y `tests/modules/importa.typ`, nueva).
 
 ## Lc: el contraste de luminosidad (antes `apca`)
 
@@ -76,7 +76,7 @@ dictamen legal.
 
 Si en algún momento se prefiere retirarlo del todo: el bloque de `color-math.typ`, el
 import de `lc` en `derive.typ`, `verify.typ` y `lib.typ`, `LICENSE-apca`, las pruebas de
-`tests/modules/derivadores.typ` y `verificadores.typ`; y `contrast-ramp` vuelve a ser solo WCAG.
+`tests/modules/derivers.typ` y `verifiers.typ`; y `contrast-ramp` vuelve a ser solo WCAG.
 
 ## Hecho el 26 nov 2026
 
@@ -86,13 +86,13 @@ import de `lc` en `derive.typ`, `verify.typ` y `lib.typ`, `LICENSE-apca`, las pr
 - `fleurones` toma IM Fell Flowers 1 y 2 del registro de `typography`
   (`font-tokens.typ`, categoría `ornament`): la dependencia es una arista.
 - El contraste WCAG tiene una sola implementación, `color/palettes/contrast.typ`.
-  `theme-v1/contrast.typ` (idéntico) se borró; `superbg/color.typ` es un
+  la copia de `theme-v1` (idéntica) se borró; `superbg/color.typ` es un
   adaptador con sus nombres (`contraste`, `es-aa`, `texto-sobre`) y deja el
   umbral 0,03928 de la errata de WCAG 2.0 por el 0,04045 de sRGB.
-- `superbg/presets.typ` se llama `catalogo.typ` (sus funciones no cambian).
+- `superbg/presets.typ` se llama `catalogo.typ` (desde dic 2026, `catalog.typ`, con `bg-catalog`, `catalog-layers` y `catalog-names`).
 
 ## Pendiente
 
 - La tabla `sizes` de `superbg/_util.typ` se queda: está duplicada a propósito
   (independencia del módulo), y un módulo no puede importar `core/artboard`.
-- `theme-v1` se retira cuando `resources/dropcaps` use `color`.
+- `theme-v1` se retiró el 9 dic 2026: `dropcaps` lee los roles de V2 (`accent`, `ink`).

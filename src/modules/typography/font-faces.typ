@@ -1,4 +1,4 @@
-// GENERADO por scripts/medir-fuentes.py desde `typst fonts --variants` y fontTools: no editar a mano.
+// GENERADO por scripts/measure-fonts.py desde `typst fonts --variants` y fontTools: no editar a mano.
 // token -> (styles: estilo -> (weights: pesos de los archivos estáticos, range: (min, max) del eje wght o none),
 //           features: las características OpenType de compostura que traen los archivos; none = no medidas,
 //           la fuente va dentro de Typst y no hay archivo que leer).

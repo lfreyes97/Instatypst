@@ -11,7 +11,7 @@
 //  se llama `ornamentos` para no confundirlo con otros nombres del repo.
 //
 //  Las medidas de cada glifo (avance, ymin, ymax en 1/1000 em) salen de
-//  assets/fleurones.json, que genera scripts/medir-fleurones.py desde
+//  assets/fleurones.json, que genera scripts/measure-fleurones.py desde
 //  Fonts/IM_Fell_Flowers/. Sin color fijo: todo recibe el suyo.
 //
 //  Licencia de las fuentes (Fonts/IM_Fell_Flowers/LICENCIA.txt): toda
@@ -34,7 +34,7 @@
 #let _met(f, c) = metrics.at(f).at(c)
 
 // Avance total y alto de tinta (ymin, ymax) de una secuencia de glifos.
-#let _medir(f, cs) = {
+#let _gauge(f, cs) = {
   let ms = cs.clusters().map(c => _met(f, c))
   (
     ms.map(m => m.at(0)).sum(),
@@ -48,7 +48,7 @@
 
 // Glifo (o secuencia) forzado a una caja exacta w × h.
 #let glyph-box(f, cs, w, h, color) = {
-  let (adv, lo, hi) = _medir(f, cs)
+  let (adv, lo, hi) = _gauge(f, cs)
   let s = h / ((hi - lo) / 1000)
   let wnat = s * adv / 1000
   box(width: w, height: h, clip: false, place(top + left, scale(
@@ -60,7 +60,7 @@
 // Banda continua: repite `cs` hasta cubrir exactamente `largo`. Con
 // `hueco`, deja ese aire entre motivo y motivo (y el largo sigue exacto).
 #let glyph-band(f, cs, length, height, color, gap: 0pt) = {
-  let (adv, lo, hi) = _medir(f, cs)
+  let (adv, lo, hi) = _gauge(f, cs)
   let u = height * adv / (hi - lo)
   let n = calc.max(1, int(calc.round((length + gap) / (u + gap))))
   let w = (length - (n - 1) * gap) / n
@@ -68,8 +68,8 @@
 }
 
 // Malla a toda superficie (rejilla de módulos).
-#let diaper(f, cs, width, height, modulo, color) = {
-  let rows = calc.max(1, int(calc.round(height / modulo)))
+#let diaper(f, cs, width, height, module-size, color) = {
+  let rows = calc.max(1, int(calc.round(height / module-size)))
   let h = height / rows
   box(width: width, height: height, clip: true, stack(dir: ttb, ..range(rows).map(_ => glyph-band(f, cs, width, h, color))))
 }
@@ -98,7 +98,7 @@
 
 // Ancho natural de `cs` a un alto de tinta `h` (sin estirar la caja).
 #let natural-width(f, cs, h) = {
-  let (adv, lo, hi) = _medir(f, cs)
+  let (adv, lo, hi) = _gauge(f, cs)
   h * adv / (hi - lo)
 }
 
@@ -269,8 +269,8 @@
       glyph-box(f2, "L", side / 2, side / 2, color), glyph-box(f2, "M", side / 2, side / 2, color),
     ))
   }
-  let (modo, f, c) = _rosettes.at(kind)
-  if modo == "mirror" { mirror4(f, c, side, color) } else { rotate4(f, c, side, color) }
+  let (mode, f, c) = _rosettes.at(kind)
+  if mode == "mirror" { mirror4(f, c, side, color) } else { rotate4(f, c, side, color) }
 }
 
 // Medallón: F1 «Q» espejado en cuatro cuadrantes.
@@ -366,23 +366,23 @@
 // Cualquier otro contenido (una letra, un glifo ya elegido) pasa por
 // Orments tal cual: #orn(fill: color)[e]
 #let orn(body, size: 1em, fill: none) = {
-  let clave = if type(body) == str {
+  let key = if type(body) == str {
     body
   } else if type(body) == content and body.func() == text {
     body.text
   } else {
     none
   }
-  let (fuente, glifo) = (
+  let (font, glyph-char) = (
     close: (_family("libertinus-serif"), "❧"),
     open: (_family("libertinus-serif"), "☙"),
     flower: (_family("cormorant"), "❦"),
     pilcrow: (_family("bodoni-moda"), "❡"),
-  ).at(clave, default: (_family("orments"), body))
+  ).at(key, default: (_family("orments"), body))
   if fill == none {
-    text(font: fuente, size: size, glifo)
+    text(font: font, size: size, glyph-char)
   } else {
-    text(font: fuente, size: size, fill: fill, glifo)
+    text(font: font, size: size, fill: fill, glyph-char)
   }
 }
 

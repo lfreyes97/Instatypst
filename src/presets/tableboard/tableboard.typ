@@ -123,14 +123,14 @@
   ..options,
 ) = {
   let variant = if variant == auto { "page" } else { variant }
-  assert(variant in variants, message: "tableboard: variante desconocida " + repr(variant) + " (hay: " + variants.join(", ") + ")")
+  assert(variant in variants, message: "tableboard: unknown variant " + repr(variant) + " (available: " + variants.join(", ") + ")")
   // lo que es de la cámara y del papel va a `a`; lo demás, a los elementos
   let own = options.named().pairs().filter(p => p.first() in tabletop.defaults.keys()).to-dict()
   let elements = options.named().pairs().filter(p => p.first() not in tabletop.defaults.keys()).to-dict()
   let a = tabletop.params("tableboard", own)
   let (w, h) = dimensions(artboard)
   let orientation = if orientation == auto { tabletop.orientation-of(w, h) } else { orientation }
-  assert(orientation in ("vertical", "landscape", "square"), message: "tableboard: orientation es auto, vertical, landscape o square, no " + repr(orientation))
+  assert(orientation in ("vertical", "landscape", "square"), message: "tableboard: orientation is auto, vertical, landscape or square, not " + repr(orientation))
   let common = (
     artboard: artboard, theme: theme, accent: accent, brand: brand, fonts: fonts,
     default-theme: _theme, extra-roles: _extra, fn: "tableboard",

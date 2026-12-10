@@ -103,7 +103,7 @@
       show strong: set text(font: numbers)
       if drop == none { verse } else { dropcap(verse, font: display, fill: tm.accent, height: drop) }
     })
-    let s = if size == auto { (ctx.fit-down)(make, 44pt, room, min: 20pt, paso: 2pt) } else { (ctx.len)(size) }
+    let s = if size == auto { (ctx.fit-down)(make, 44pt, room, min: 20pt, step: 2pt) } else { (ctx.len)(size) }
     place(dx: margin, dy: margin, block(
       width: useful,
       fill: tm.paper,

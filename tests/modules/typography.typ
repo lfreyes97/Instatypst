@@ -1,5 +1,5 @@
 // typography: la integridad del registro de fuentes (tokens), las parejas, la resolución de fuentes y la escala.
-// No compila fuentes: comprueba datos. La cobertura real de griego y hebreo la mide scripts/auditar-fuentes.py.
+// No compila fuentes: comprueba datos. La cobertura real de griego y hebreo la mide scripts/audit-fonts.py.
 #import "/src/modules/typography/font-tokens.typ": tokens, token, family, by-category, by-script
 #import "/src/modules/typography/font-pairings.typ": library as pairings
 #import "/src/modules/typography/fonts.typ": resolve-fonts, resolve-font, font-roles
@@ -86,7 +86,7 @@
 #assert(_pub.family("inter") == family("inter"), message: "typography.family: el módulo público lo exporta")
 #assert(_pub.resolve-font("inter", (:)) == resolve-font("inter", (:)), message: "typography.resolve-font: el módulo público lo exporta")
 
-// ── cortes y características (font-faces.typ, medido por scripts/medir-fuentes.py) ──
+// ── cortes y características (font-faces.typ, medido por scripts/measure-fonts.py) ──
 #import "/src/modules/typography/font-support.typ": faces, token-of, has-style, has-weight, has-feature, nearest-weight, support, weight-value
 #import "/src/modules/typography/typography.typ": style-support, check-style
 

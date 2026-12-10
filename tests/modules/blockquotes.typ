@@ -17,6 +17,6 @@
 #bq.parallel(language: "greek", reference: [Juan 1:1], [Ἐν ἀρχῇ ἦν ὁ λόγος], [En el principio era el Verbo])
 #bq.parallel(language: "hebrew", reference: [Gn 1:1], [בְּרֵאשִׁית בָּרָא], [En el principio creó])
 #bq.editorial(theme: "night", accent: rgb("#ff5a1f"), size: 40pt, author: [Otro tema], q)
-#bq.frame(kind: "hard", q)
-#bq.frame(kind: "glass", q)
+#bq.panel(kind: "hard", q)
+#bq.panel(kind: "glass", q)
 #bq.attribution(author: [A], work: [B], mode: "mono")

@@ -78,13 +78,13 @@
 
 #let family(fam, variant: "light") = {
   let table = if variant == "dark" { dark } else { light }
-  if not (fam in table) { panic("rx: familia desconocida: " + fam + " -- disponibles: " + families().join(", ")) }
+  if not (fam in table) { panic("rx: unknown family: " + fam + "; available: " + families().join(", ")) }
   table.at(fam)
 }
 
 #let get(fam, step, variant: "light") = {
   let ramp = family(fam, variant: variant)
   let key = str(int(str(step)))
-  if not (key in ramp) { panic("rx: paso fuera de rango: " + str(step) + " -- usar 1..12") }
+  if not (key in ramp) { panic("rx: step out of range: " + str(step) + "; use 1..12") }
   ramp.at(key)
 }

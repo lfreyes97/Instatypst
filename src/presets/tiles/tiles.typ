@@ -16,12 +16,12 @@
 //
 //  Las medidas salen de una lámina de referencia de 300 × 425 y se escalan con
 //  el lado menor; en otro formato la lámina queda centrada y el papel llena el
-//  resto. La capa de texto es la de resources/motifs/_texto.typ (la misma que
+//  resto. La capa de texto es la de resources/motifs/_text-flow.typ (la misma que
 //  mosaic).
 //
 //  `tile`: una lista de teselas `(col, fila, span, fondo, motivo, color)`, con
 //  `span` 1 o 2 (celdas por lado), `fondo` y `color` ROLES del tema (paper,
-//  ink, quiet, accent, deep, light) y `motivo` "disco", "diana" o none. En v1 los
+//  ink, quiet, accent, deep, light) y `motivo` "disc", "bullseye" o none. En v1 los
 //  roles eran en español (acento, hondo, claro); ahora son los del tema V2.
 //
 //  Escala: la de la lámina (k = lado menor), no `u`; main.size es u vía
@@ -34,7 +34,7 @@
 
 #import "/src/plain/scaffold.typ": scaffold
 #import "/src/frame.typ": frame
-#import "/src/resources/motifs/_texto.typ": capa-texto
+#import "/src/resources/motifs/_text-flow.typ": text-layer
 
 // el mismo tema que teselas en v1: papel blanco, tinta casi negra, y carmesí,
 // azul marino y crema que rotan de fondo y de figura en el bloque
@@ -55,16 +55,16 @@
 
 // El bloque de la referencia: (col, fila, span, fondo, motivo, color).
 #let reference-tile = (
-  (0, 0, 2, "accent", "disco", "deep"),
-  (2, 0, 1, "accent", "diana", "light"),
-  (3, 0, 1, "light", "diana", "deep"),
-  (2, 1, 1, "deep", "disco", "accent"),
-  (3, 1, 1, "accent", "disco", "light"),
-  (2, 2, 2, "light", "disco", "accent"),
-  (0, 2, 1, "accent", "diana", "light"),
-  (1, 2, 1, "deep", "diana", "light"),
-  (0, 3, 1, "deep", "diana", "accent"),
-  (1, 3, 1, "light", "disco", "deep"),
+  (0, 0, 2, "accent", "disc", "deep"),
+  (2, 0, 1, "accent", "bullseye", "light"),
+  (3, 0, 1, "light", "bullseye", "deep"),
+  (2, 1, 1, "deep", "disc", "accent"),
+  (3, 1, 1, "accent", "disc", "light"),
+  (2, 2, 2, "light", "disc", "accent"),
+  (0, 2, 1, "accent", "bullseye", "light"),
+  (1, 2, 1, "deep", "bullseye", "light"),
+  (0, 3, 1, "deep", "bullseye", "accent"),
+  (1, 3, 1, "light", "disc", "deep"),
 )
 
 #let _rules(ctx, tile) = {
@@ -100,9 +100,9 @@
     place(top + left, dx: X(x), dy: Y(y), box(width: L(side), height: L(side), fill: tm.at(bg), {
       let d = L(side * 0.84)
       let c = (L(side) - d) / 2
-      if motif == "disco" {
+      if motif == "disc" {
         place(top + left, dx: c, dy: c, circle(radius: d / 2, fill: tm.at(fg)))
-      } else if motif == "diana" {
+      } else if motif == "bullseye" {
         place(top + left, dx: c, dy: c, circle(radius: d / 2, fill: tm.at(fg)))
         let h = L(side * 0.496) // el hueco del aro
         place(top + left, dx: (L(side) - h) / 2, dy: (L(side) - h) / 2, circle(radius: h / 2, fill: tm.at(bg)))
@@ -113,14 +113,14 @@
   }
 
   set text(font: family, lang: "es", hyphenate: false)
-  capa-texto(L, X, Y, tm.ink, tm.quiet,
+  text-layer(L, X, Y, tm.ink, tm.quiet,
     (
-      titulo: (x: bx, y: 35.5, ancho: 190),
-      parrafo: (x: bx, y: 62.0, ancho: 190.1, alto: 82, alto-autor: 66),
-      pila: (derecha: bx + _block, y: 29.1, alto: 112),
-      autor: (x: bx, y: 131),
+      title-text: (x: bx, y: 35.5, width: 190),
+      paragraph: (x: bx, y: 62.0, width: 190.1, height: 82, author-height: 66),
+      pile: (right-x: bx + _block, y: 29.1, height: 112),
+      author: (x: bx, y: 131),
     ),
-    etiqueta: tag, frase: main, remate: conclusion, autor: author, cuerpo: size,
+    tag: tag, phrase: main, closer: conclusion, author: author, body-size: size,
     fit-down: ctx.fit-down)
   if brand != none {
     // v1 no le daba la tinta del tema a la marca: heredaba el negro de Typst

@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  font-support.typ — qué cortes y qué características OpenType tiene cada fuente del registro
 //
-//  Lee font-faces.typ (generado por scripts/medir-fuentes.py desde lo que Typst ve en Fonts/ y desde fontTools):
+//  Lee font-faces.typ (generado por scripts/measure-fonts.py desde lo que Typst ve en Fonts/ y desde fontTools):
 //
 //    faces(key)                       los datos de un token: (styles: …, features: …)
 //    token-of(familia)                la clave del token de una familia (o none)
@@ -13,7 +13,7 @@
 //    support(key, weight:, style:, features:)   los problemas de un pedido, como lista de textos (vacía = todo existe)
 //
 //  Typst no avisa cuando pides un peso o un estilo que la fuente no tiene: usa el más cercano o la romana, sin decir
-//  nada. Esto lo hace visible; lo usan `typography.style-support`, los tests y scripts/auditar-fuentes.py.
+//  nada. Esto lo hace visible; lo usan `typography.style-support`, los tests y scripts/audit-fonts.py.
 // ─────────────────────────────────────────────────────────────
 
 #import "font-tokens.typ": tokens
@@ -24,12 +24,12 @@
 )
 
 #let weight-value(w) = if type(w) == int { w } else {
-  assert(w in _names, message: "weight-value: peso desconocido " + repr(w) + " (usa un entero o: " + _names.keys().join(", ") + ")")
+  assert(w in _names, message: "weight-value: unknown weight " + repr(w) + " (use an integer or: " + _names.keys().join(", ") + ")")
   _names.at(w)
 }
 
 #let faces(key) = {
-  assert(key in _faces, message: "faces: `" + key + "` no es un token medido (¿falta correr scripts/medir-fuentes.py?)")
+  assert(key in _faces, message: "faces: `" + key + "` is not a measured token (run scripts/measure-fonts.py?)")
   _faces.at(key)
 }
 
@@ -60,7 +60,7 @@
 
 #let nearest-weight(key, w, style: "normal") = {
   let e = _weights-of(key, style)
-  assert(e != none, message: "nearest-weight: `" + key + "` no tiene el estilo " + repr(style))
+  assert(e != none, message: "nearest-weight: `" + key + "` has no style " + repr(style))
   let w = weight-value(w)
   if has-weight(key, w, style: style) { return w }
   let all = e.weights

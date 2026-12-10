@@ -1,13 +1,13 @@
 // ─────────────────────────────────────────────────────────────
 //  superbg / gradient.typ — NIVEL 2: gradientes
-//  tipo: "linear" | "radial" | "conic"
+//  kind: "linear" | "radial" | "conic"
 // ─────────────────────────────────────────────────────────────
 
 #import "_util.typ": _tcolor
 
 #let bg-gradient(from: none, to: none, angle: 135deg, kind: "linear", stops: none, theme: none) = {
   if kind not in ("linear", "radial", "conic") {
-    panic("bg-gradiente: tipo desconocido \"" + kind + "\" — usa \"linear\" | \"radial\" | \"conic\"")
+    panic("bg-gradient: unknown kind \"" + kind + "\"; use \"linear\" | \"radial\" | \"conic\"")
   }
   let from = if from == none { _tcolor(theme, "primary", rgb("#4f46e5")) } else { from }
   let to = if to == none { _tcolor(theme, "secondary", rgb("#db2777")) } else { to }

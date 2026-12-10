@@ -4,14 +4,16 @@
 //
 //  No son láminas: no dibujan un lienzo. Cada una es un `block` de ancho completo
 //  para meter dentro de un `frame`, de un preset o de un documento normal. Para una
-//  cita que ES la lámina, ver los presets `inscription`, `bordered-quote`, `social-quote`.
+//  cita que ES la lámina, ver los presets `quotation` (que convierte nueve de estos
+//  bloques en láminas: variants/blocks.typ), `bordered-quote` y `social-quote`.
 //
 //    #import "/src/modules/blockquotes/blockquotes.typ" as bq
 //    #bq.editorial(author: [Calvino], work: [Institución])[…]
 //
 //  Estilos:  editorial · bar · card · hero · pull · lateral · avatar · hand · poetry
 //            callout · timeline · parallel   (más `grid` para varias tarjetas)
-//  Piezas:   mark · rule · attribution · frame   (con las que se arman los estilos)
+//  Piezas:   mark · rule · attribution · panel   (con las que se arman los estilos; `panel`
+//            era `frame`, que se llama como la puerta de entrada de Instatypst)
 //
 //  Convención (la misma en todos):
 //    body       primero y posicional
@@ -79,7 +81,7 @@
 /// La atribución. mode: "pro" (— autor · obra) · "caps" (versalitas) · "mono" (caja de acento).
 #let attribution(author: none, work: none, mode: "pro", accent: auto, size: auto, theme: auto, fonts: auto) = {
   let c = _ctx(theme, fonts, "blockquotes.attribution")
-  assert(mode in ("pro", "caps", "mono"), message: "blockquotes.attribution: `mode` es pro, caps o mono, no " + repr(mode))
+  assert(mode in ("pro", "caps", "mono"), message: "blockquotes.attribution: `mode` is pro, caps or mono, not " + repr(mode))
   if mode == "mono" {
     let s = if size == auto { 16pt } else { size }
     if author != none or work != none {
@@ -99,9 +101,9 @@
 }
 
 /// Un contenedor: "soft" (por defecto), "hard" (brutalista) o "glass".
-#let frame(body, kind: "soft", accent: auto, radius: auto, inset: auto, theme: auto, fonts: auto) = {
-  let c = _ctx(theme, fonts, "blockquotes.frame")
-  assert(kind in ("soft", "hard", "glass"), message: "blockquotes.frame: `kind` es soft, hard o glass, no " + repr(kind))
+#let panel(body, kind: "soft", accent: auto, radius: auto, inset: auto, theme: auto, fonts: auto) = {
+  let c = _ctx(theme, fonts, "blockquotes.panel")
+  assert(kind in ("soft", "hard", "glass"), message: "blockquotes.panel: `kind` is soft, hard or glass, not " + repr(kind))
   let t = c.t
   let accent = if accent == auto { t.accent } else { accent }
   if kind == "hard" {
@@ -152,7 +154,7 @@
 
 /// Barra de acento a la izquierda. variant: "default" | "large" | "tinted".
 #let bar(body, author: none, work: none, accent: auto, variant: "default", size: auto, theme: auto, fonts: auto) = {
-  assert(variant in ("default", "large", "tinted"), message: "blockquotes.bar: `variant` es default, large o tinted, no " + repr(variant))
+  assert(variant in ("default", "large", "tinted"), message: "blockquotes.bar: `variant` is default, large or tinted, not " + repr(variant))
   let c = _ctx(theme, fonts, "blockquotes.bar")
   let (t, f) = (c.t, c.f)
   let accent = if accent == auto { t.accent } else { accent }
@@ -317,7 +319,7 @@
 
 /// Aviso: icono y barra lateral. variant: "tip" | "info" | "warn" | "hand".
 #let callout(body, title: none, icon: "✦", variant: "tip", accent: auto, size: auto, theme: auto, fonts: auto) = {
-  assert(variant in ("tip", "info", "warn", "hand"), message: "blockquotes.callout: `variant` es tip, info, warn o hand, no " + repr(variant))
+  assert(variant in ("tip", "info", "warn", "hand"), message: "blockquotes.callout: `variant` is tip, info, warn or hand, not " + repr(variant))
   let c = _ctx(theme, fonts, "blockquotes.callout")
   let (t, f) = (c.t, c.f)
   // `warn` es amarillo de advertencia, igual en cualquier tema; el resto sale del tema
@@ -350,7 +352,7 @@
 /// Texto bíblico en paralelo: el original junto a su traducción, en dos columnas.
 /// `language`: "greek" | "hebrew". Para hebreo el original va en RTL.
 #let parallel(original, translation, language: "greek", authentic: true, reference: none, accent: auto, size: auto, theme: auto, fonts: auto) = {
-  assert(language in ("greek", "hebrew"), message: "blockquotes.parallel: `language` es greek o hebrew, no " + repr(language))
+  assert(language in ("greek", "hebrew"), message: "blockquotes.parallel: `language` is greek or hebrew, not " + repr(language))
   let c = _ctx(theme, fonts, "blockquotes.parallel")
   let (t, f) = (c.t, c.f)
   let accent = if accent == auto { t.accent } else { accent }

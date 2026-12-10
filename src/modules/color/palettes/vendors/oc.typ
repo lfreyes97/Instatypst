@@ -26,13 +26,13 @@
 #let steps() = ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9")
 
 #let family(fam) = {
-  if not (fam in data) { panic("oc: familia desconocida: " + fam + " -- disponibles: " + families().join(", ")) }
+  if not (fam in data) { panic("oc: unknown family: " + fam + "; available: " + families().join(", ")) }
   data.at(fam)
 }
 
 #let get(fam, idx) = {
   let ramp = family(fam)
   let key = str(int(str(idx)))
-  if not (key in ramp) { panic("oc: índice fuera de rango: " + str(idx) + " -- usar 0..9") }
+  if not (key in ramp) { panic("oc: index out of range: " + str(idx) + "; use 0..9") }
   ramp.at(key)
 }

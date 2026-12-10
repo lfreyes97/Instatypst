@@ -10,6 +10,7 @@ Paletas, plantillas y fuentes se leen en vivo; compilar usa el `typst` del siste
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -46,6 +47,19 @@ def _slug(nombre: str) -> str:
     return s or "pieza"
 
 
+def _desbordes(typ: Path) -> list[dict]:
+    """Las marcas `overflow` que dejan los presets que no fallan al no caber (`quotation`): un `metadata`
+    con la etiqueta <instatypst-issue> (spec/mcp.md §7)."""
+    r = _typst("eval", "--root", str(REPO), "--in", str(typ),
+               "query(<instatypst-issue>).map(m => m.value).filter(v => v.at(\"instatypst\", default: none) == \"overflow\")")
+    if r.returncode != 0:
+        return []
+    try:
+        return json.loads(r.stdout) or []
+    except Exception:
+        return []
+
+
 def _compilar(typ: Path, salida: Path, ppi: float) -> str:
     """Compila y devuelve un informe de texto. Detecta el desborde de página."""
     salida.parent.mkdir(parents=True, exist_ok=True)
@@ -72,6 +86,14 @@ def _compilar(typ: Path, salida: Path, ppi: float) -> str:
     except Exception:
         dim = "?"
     aviso = f"\nAvisos:\n{err}" if err.strip() else ""
+    desbordes = _desbordes(typ)
+    if desbordes:
+        return (
+            "ERROR (overflow): la cita no cabe ni a su cuerpo mínimo; se dibujó achicada hasta el suelo y "
+            "recortada. Acórtala o usa un formato más alto.\n"
+            + "\n".join(f"  {d.get('preset')} · {d.get('variant')} (mínimo {d.get('min-size')})" for d in desbordes)
+            + f"\nPNG (para revisar): {salida}"
+        )
     return f"OK: {salida} ({dim}, {salida.stat().st_size // 1024} KB){aviso}"
 
 
@@ -354,7 +376,7 @@ def _fuentes_src() -> list[Path]:
     out = []
     for p in sorted(base.rglob("*.typ")):
         rel = p.relative_to(base)
-        if rel.parts[0] in ("src", "carteles") or "vendors" in rel.parts or "theme-v1" in rel.parts:
+        if rel.parts[0] == "src" or "vendors" in rel.parts:
             continue
         out.append(p)
     return out

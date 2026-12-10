@@ -21,7 +21,7 @@
 //    pager-layer, pager-styles       el paginador
 //    resolve-theme, resolve-fonts,
 //    resolve-font                    tema y fuentes
-//    pliego, en-caja                 `page` que cabe dentro de un documento
+//    sheet, embed                    `page` que cabe dentro de un documento (v1 `pliego`, `en-caja`)
 //    blocks                          verse-block, in-cell, block-at, title-block
 //    dropcap                         la capitular
 //    extend                          añade variantes a un preset (propio o del paquete: `presets.swiss`)
@@ -33,7 +33,7 @@
 #import "/src/core/parts.typ": part, read-parts, show-parts, _flatten, _is-part
 #import "/src/core/artboard.typ": formats, resolve-artboard, dimensions, unit, len
 #import "/src/core/pager.typ": pager-layer, styles as pager-styles
-#import "/src/core/pliego.typ": pliego, en-caja
+#import "/src/core/sheet.typ": sheet, embed
 #import "/src/core/blocks.typ" as blocks
 #import "/src/modules/color/color.typ": resolve-theme
 #import "/src/modules/typography/fonts.typ": resolve-fonts, resolve-font
@@ -62,11 +62,11 @@
 //  `base.variants + tus variantes`.
 // ─────────────────────────────────────────────────────────────
 #let extend(base, name: none, variants: (:)) = {
-  assert(type(base) == dictionary and "make" in base, message: "build.extend: `base` es un descriptor (make:, variants:), no " + repr(base))
+  assert(type(base) == dictionary and "make" in base, message: "build.extend: `base` is a descriptor (make:, variants:), not " + repr(base))
   let base-variants = base.at("variants", default: ())
   for k in variants.keys() {
-    assert(k not in base-variants, message: "build.extend: la variante `" + k + "` ya existe en `" + base.at("name", default: "?") + "`")
-    assert("rules" in variants.at(k), message: "build.extend: la variante `" + k + "` necesita `rules:`")
+    assert(k not in base-variants, message: "build.extend: the variant `" + k + "` already exists in `" + base.at("name", default: "?") + "`")
+    assert("rules" in variants.at(k), message: "build.extend: the variant `" + k + "` needs `rules:`")
   }
   let fn = if name == none { base.at("name", default: "preset") } else { name }
   let make(body, variant: auto, ..options) = {

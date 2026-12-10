@@ -142,14 +142,35 @@ typst compile --root . --font-path Fonts carpeta/pieza.typ
 
 - `frame(preset:, variant:, artboard:, theme:, accent:, brand:, ..options)[…]` — el
   lienzo. `preset` es un nombre o una función, y `auto` es `plain`.
-- un frame por preset, con su nombre: `plain`, `swiss`, `inscription`, `bauhaus`,
+- un frame por preset, con su nombre: `plain`, `swiss`, `quotation`, `bauhaus`,
   `blueprint`, `bands`, `proof`, `mosaic`, `tiles`, `leaves`, `obituary`, `folio`,
   `bordered-quote`, `bordered-chapter`, `bordered-question`, `timeline`, `event`,
-  `contrast`, `tip`, `hinge`, `stairs`, `social-quote` — es `frame` con el preset ya
-  puesto
+  `contrast`, `tip`, `hinge`, `stairs`, `social-quote`, `timepiece`, `display-type`,
+  `tableau`, `passage`, `tableboard` — es `frame` con el preset ya puesto
 - los elementos de `elements.typ` (`spec/vocabulario.md`) y `formats`, los nombres
   de artboard
+- `i18n` (meses, días y la tabla de nombres en español) y `es`, las mismas funciones
+  con nombres en español (`es.marco`, `es.suizo`, `es.etiqueta`…)
 - `version`
+
+### En español
+
+El núcleo está en inglés; el español es una capa de alias encima, con los nombres de
+v1 incluidos. Dentro del repo:
+
+```typst
+#import "/src/modules/i18n/es.typ": *
+
+#suizo(formato: "cuadrado", tema: "noche")[
+  #etiqueta[DEL ENSAYO]
+  #principal[El calvinismo es simplemente la religión en su]
+  #conclusion[PUREZA.]
+]
+```
+
+Cada función traduce sus argumentos (claves y valores) y llama a la inglesa; un nombre
+inglés también vale, y uno desconocido falla con la lista de alias. La tabla está en
+`src/modules/i18n/i18n.typ` (`names.es`).
 
 Los recursos no salen de `lib.typ`: `dropcap`, `fleurones`, `superbg` y las
 paletas se importan desde su módulo, por ejemplo

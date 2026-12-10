@@ -76,7 +76,7 @@
 
 #import "/src/plain/scaffold.typ": scaffold
 #import "/src/frame.typ": frame
-#import "/src/resources/motifs/_curvas-de-nivel.typ": curvas-de-nivel
+#import "/src/resources/motifs/_contours.typ": contour-lines
 
 #let _default-theme = (
   paper: rgb("#10302a"),
@@ -257,7 +257,7 @@
         }))
         int(calc.ceil(far / (sep / 1pt))) + 2
       }
-      curvas-de-nivel(peak, quiet, n: rings, sep: sep)
+      contour-lines(peak, quiet, n: rings, sep: sep)
 
       // ── cabecera ──
       if author != none {

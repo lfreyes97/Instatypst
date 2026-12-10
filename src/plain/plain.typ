@@ -61,7 +61,7 @@
   ..elements,
 ) = {
   if variant != auto and variant not in _variants {
-    panic("plain: variante desconocida " + repr(variant) + " (hay: " + variants.join(", ") + ")")
+    panic("plain: unknown variant " + repr(variant) + " (available: " + variants.join(", ") + ")")
   }
   let common = (artboard: artboard, theme: theme, brand: brand, fonts: fonts, elements: elements, fn: "plain")
   if variant == auto {

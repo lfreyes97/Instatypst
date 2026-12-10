@@ -14,7 +14,7 @@
           packages = [
             pkgs.typst
             pkgs.poppler_utils
-            pkgs.python3 # scripts/nueva-plantilla.py
+            pkgs.python3 # scripts/new-template.py
           ];
           shellHook = ''
             export TYPST_ROOT="$PWD"

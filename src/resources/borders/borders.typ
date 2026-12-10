@@ -10,17 +10,17 @@
 //  `border`, sin implementar): las tres lo llaman con sus argumentos de v1.
 //
 //  El motor de ornamentos (modules/fleurones) NO se importa aquí: una capa de
-//  `resources/` solo puede importar otros recursos y `theme-v1`. El preset lo
-//  importa y pasa el módulo como `fl`.
+//  `resources/` solo puede importar otros recursos. El preset lo importa y pasa
+//  el módulo como `fl`.
 //
 //  Temas. Cada uno trae los cinco roles de siempre (paper, ink, quiet, accent;
 //  `guide` lo deriva modules/color si nadie lo da) y `deep` (v1 `hondo`, el
 //  color del marco y de los filetes gruesos): el rol propio que los presets
-//  declaran en `extra-roles`. Los otros cuatro colores de la orla (v1 `malla`,
-//  `franja`, `orn`, `fil`) no tienen nombre en inglés en la tabla ni en las
-//  decisiones: no se inventan; quedan aquí, internos, con su nombre de v1 y su
-//  valor de v1 (decisión pendiente). Como en v1, si el tema del usuario cambia
-//  paper, ink o accent, se derivan del tema nuevo con las mismas mezclas.
+//  declaran en `extra-roles`. Los otros cuatro colores de la orla son internos
+//  (`_inner-themes`): `mesh`, `stripe`, `ornament` y `rule` (v1 `malla`,
+//  `franja`, `orn`, `fil`), con su valor de v1; no se cambian con `theme:`
+//  (DEUDA.md). Como en v1, si el tema del usuario cambia paper, ink o accent, se
+//  derivan del tema nuevo con las mismas mezclas.
 // ─────────────────────────────────────────────────────────────
 
 // Los roles de cada tema, con el nombre que entiende `theme:` del frame.
@@ -35,7 +35,7 @@
   ),
 )
 
-// Los colores internos de la orla (nombres de v1; pendiente nombrarlos).
+// Los colores internos de la orla (v1 `malla`, `franja`, `orn`, `fil`).
 #let _inner-themes = (
   wine: (mesh: rgb("#661a28"), stripe: rgb("#732232"), ornament: rgb("#86303d"), rule: rgb("#a24c57")),
   paper: (mesh: rgb("#eee2d1"), stripe: rgb("#e6d3bd"), ornament: rgb("#8e3b3b"), rule: rgb("#8e3b3b")),
@@ -80,8 +80,8 @@
   out
 }
 
-// «cuadrado», «vertical» o «historia» (alto ≥ 1,6 × ancho).
-#let format-kind(w, h) = if h >= 1.6 * w { "historia" } else if h > w { "vertical" } else { "cuadrado" }
+// "square", "vertical" o "story" (alto ≥ 1,6 × ancho).
+#let format-kind(w, h) = if h >= 1.6 * w { "story" } else if h > w { "vertical" } else { "square" }
 
 // Largo aproximado (en caracteres) de un contenido, para ajustar el cuerpo.
 #let text-length(x) = {
@@ -107,19 +107,18 @@
 //   ctx       el contexto del scaffold (width, height, tm)
 //   inner     los colores internos (inner-colors)
 //   font      la familia del texto
-//   border    qué lados llevan orla: "completa", "arriba", "abajo",
-//             "arriba-abajo", "izquierda", "derecha", "lateral", "columna",
-//             "ninguna"
+//   border    qué lados llevan orla: "full", "top", "bottom", "top-bottom",
+//             "left", "right", "sides", "column", "none"
 //   chain     un marco de `fleurones.chains`
 #let bordered-canvas(fl, ctx, inner, font, border, chain, body-fn) = {
   let (W, H) = (ctx.width, ctx.height)
-  let tipo = format-kind(W / 1pt, H / 1pt)
+  let kind = format-kind(W / 1pt, H / 1pt)
   let c = ctx.tm + inner
   let M = 34pt
   let T = fl.chains.at(chain).thickness
   let G = fl.strip-thickness(chain)
-  let libre = 70pt // margen de los lados sin orla
-  let tira(largo) = fl.strip(largo, chain, c.ornament, c.deep, c.rule)
+  let free = 70pt // margen de los lados sin orla
+  let strip(extent) = fl.strip(extent, chain, c.ornament, c.deep, c.rule)
   set text(font: font, fill: c.ink, lang: "es", hyphenate: false)
   set par(justify: false, first-line-indent: 0pt, spacing: 0pt)
   if border == "full" {
@@ -131,47 +130,47 @@
     place(top + left, dx: M + T + 13pt, dy: M + T + 13pt,
       rect(width: W - 2 * (M + T + 13pt), height: H - 2 * (M + T + 13pt), stroke: 0.9pt + c.rule))
     let X = M + T + 13pt
-    if tipo == "historia" {
+    if kind == "story" {
       // franjas de malla arriba y abajo: la zona que tapa la interfaz
-      let zona = 150pt
+      let zone = 150pt
       let wc = W - 2 * X
-      for (dy, al) in ((X, top), (H - X - zona, bottom)) {
-        place(top + left, dx: X, dy: dy, fl.diaper(fl.f1, "AD", wc, zona, 75pt, c.stripe))
-        let yl = if al == top { dy + zona } else { dy }
+      for (dy, al) in ((X, top), (H - X - zone, bottom)) {
+        place(top + left, dx: X, dy: dy, fl.diaper(fl.f1, "AD", wc, zone, 75pt, c.stripe))
+        let yl = if al == top { dy + zone } else { dy }
         place(top + left, dx: X, dy: yl - 5pt, line(length: wc, stroke: 2pt + c.deep))
         place(top + left, dx: X, dy: yl + 1pt, line(length: wc, stroke: 0.9pt + c.rule))
       }
     }
-    place(top + left, dx: X, dy: X, box(width: W - 2 * X, height: H - 2 * X, body-fn(c, W - 2 * X, H - 2 * X, tipo)))
+    place(top + left, dx: X, dy: X, box(width: W - 2 * X, height: H - 2 * X, body-fn(c, W - 2 * X, H - 2 * X, kind)))
   } else {
-    let lados = (
+    let sides = (
       top: ("t",), bottom: ("b",), "top-bottom": ("t", "b"),
       left: ("l",), right: ("r",), sides: ("l", "r"),
       column: ("col",), "none": (),
     ).at(border)
-    let col = if tipo == "cuadrado" { 210pt } else { 240pt }
+    let col = if kind == "square" { 210pt } else { 240pt }
     // márgenes del campo
-    let mt = if "t" in lados { M + G + 30pt } else { libre }
-    let mb = if "b" in lados { M + G + 30pt } else { libre }
-    let ml = if "l" in lados { M + G + 30pt } else if "col" in lados { col + G + 40pt } else { libre }
-    let mr = if "r" in lados { M + G + 30pt } else { libre }
-    if "t" in lados { place(top + left, dx: M, dy: M, tira(W - 2 * M)) }
-    if "b" in lados { place(top + left, dx: M, dy: H - M - G, rotate(180deg, tira(W - 2 * M))) }
-    if "l" in lados {
+    let mt = if "t" in sides { M + G + 30pt } else { free }
+    let mb = if "b" in sides { M + G + 30pt } else { free }
+    let ml = if "l" in sides { M + G + 30pt } else if "col" in sides { col + G + 40pt } else { free }
+    let mr = if "r" in sides { M + G + 30pt } else { free }
+    if "t" in sides { place(top + left, dx: M, dy: M, strip(W - 2 * M)) }
+    if "b" in sides { place(top + left, dx: M, dy: H - M - G, rotate(180deg, strip(W - 2 * M))) }
+    if "l" in sides {
       place(top + left, dx: M, dy: M, box(width: G, height: H - 2 * M,
-        place(center + horizon, rotate(-90deg, reflow: true, tira(H - 2 * M)))))
+        place(center + horizon, rotate(-90deg, reflow: true, strip(H - 2 * M)))))
     }
-    if "r" in lados {
+    if "r" in sides {
       place(top + left, dx: W - M - G, dy: M, box(width: G, height: H - 2 * M,
-        place(center + horizon, rotate(90deg, reflow: true, tira(H - 2 * M)))))
+        place(center + horizon, rotate(90deg, reflow: true, strip(H - 2 * M)))))
     }
-    if "col" in lados {
+    if "col" in sides {
       // columna de malla a sangre, cerrada por la tira a su derecha
       place(top + left, fl.diaper(fl.f1, "AD", col, H, 80pt, c.stripe))
       place(top + left, dx: col, dy: 0pt, box(width: G, height: H,
-        place(center + horizon, rotate(90deg, reflow: true, tira(H)))))
+        place(center + horizon, rotate(90deg, reflow: true, strip(H)))))
     }
     place(top + left, dx: ml, dy: mt,
-      box(width: W - ml - mr, height: H - mt - mb, body-fn(c, W - ml - mr, H - mt - mb, tipo)))
+      box(width: W - ml - mr, height: H - mt - mb, body-fn(c, W - ml - mr, H - mt - mb, kind)))
   }
 }

@@ -15,16 +15,18 @@
   story: (1080, 1920),
   twitter: (1600, 900),
   linkedin: (1200, 1200),
+  // la pantalla de escritorio (16:9), el destino de WallTypst (fondos de pantalla)
+  desktop: (1920, 1080),
 )
 
 #let resolve-artboard(artboard) = {
   if artboard == auto { formats.portrait } else if type(artboard) == str {
     if not artboard in formats {
-      panic("frame: artboard desconocido " + repr(artboard) + " (hay: " + formats.keys().join(", ") + "; o pasa (ancho, alto))")
+      panic("frame: unknown artboard " + repr(artboard) + " (available: " + formats.keys().join(", ") + "; or pass (width, height))")
     }
     formats.at(artboard)
   } else if type(artboard) == array and artboard.len() == 2 { artboard } else {
-    panic("frame: `artboard` es un nombre, un (ancho, alto) o auto, no " + repr(artboard))
+    panic("frame: `artboard` is a name, a (width, height) or auto, not " + repr(artboard))
   }
 }
 

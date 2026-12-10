@@ -33,28 +33,28 @@
   if provider == "tw4" { _tw.families() }
   else if provider == "oc" { _oc.families() }
   else if provider == "rx" { _rx.families() }
-  else { panic("proveedor desconocido: " + provider + " -- disponibles: " + providers().join(", ")) }
+  else { panic("unknown provider: " + provider + "; available: " + providers().join(", ")) }
 }
 
 #let steps(provider) = {
   if provider == "tw4" { _tw.steps() }
   else if provider == "oc" { _oc.steps() }
   else if provider == "rx" { _rx.steps() }
-  else { panic("proveedor desconocido: " + provider + " -- disponibles: " + providers().join(", ")) }
+  else { panic("unknown provider: " + provider + "; available: " + providers().join(", ")) }
 }
 
 #let palette-family(provider, fam, variant: "light") = {
   if provider == "tw4" { _tw.family(fam) }
   else if provider == "oc" { _oc.family(fam) }
   else if provider == "rx" { _rx.family(fam, variant: variant) }
-  else { panic("proveedor desconocido: " + provider + " -- disponibles: " + providers().join(", ")) }
+  else { panic("unknown provider: " + provider + "; available: " + providers().join(", ")) }
 }
 
 #let palette-get(provider, fam, step, variant: "light") = {
   if provider == "tw4" { _tw.get(fam, step) }
   else if provider == "oc" { _oc.get(fam, step) }
   else if provider == "rx" { _rx.get(fam, step, variant: variant) }
-  else { panic("proveedor desconocido: " + provider + " -- disponibles: " + providers().join(", ")) }
+  else { panic("unknown provider: " + provider + "; available: " + providers().join(", ")) }
 }
 
 // Lista explícita de colores (hex con/sin "#" o colores construidos).

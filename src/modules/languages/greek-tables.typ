@@ -1,4 +1,4 @@
-// GENERADO por scripts/generar-griego.py desde unicodedata: no editar a mano.
+// GENERADO por scripts/generate-greek.py desde unicodedata: no editar a mano.
 // Letra griega precompuesta -> (plain, mono, rough, diaer, sub). Ver el script.
 
 #let table = (

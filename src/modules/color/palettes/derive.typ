@@ -1,5 +1,5 @@
 // lib/palettes/derive.typ — derivadores EXPLÍCITOS de rampas de n pasos (migrado de
-// WIP-color/derivadores.typ; se importan como `palettes.op-ramp`, `palettes.shape-ramp`…).
+// WIP-color/derivers.typ; se importan como `palettes.op-ramp`, `palettes.shape-ramp`…).
 //
 // Cada derivador es una función con nombre: el diseñador elige
 // el derivador, la semilla y los parámetros, y nombra la rampa que sale (`marca-600`).
@@ -35,10 +35,10 @@
 
 #let _hue(h, fn) = {
   if type(h) == str {
-    assert(h in op-hues, message: fn + ": matiz con nombre desconocido " + repr(h) + " (" + op-hues.keys().join(", ") + ")")
+    assert(h in op-hues, message: fn + ": unknown named hue " + repr(h) + " (" + op-hues.keys().join(", ") + ")")
     op-hues.at(h)
   } else {
-    assert(type(h) in (int, float), message: fn + ": `hue` es obligatorio (grados o un nombre de op-hues)")
+    assert(type(h) in (int, float), message: fn + ": `hue` is required (degrees or an op-hues name)")
     h
   }
 }
@@ -118,7 +118,7 @@
     let d = base.map(l => calc.abs(l - Ls))
     d.position(x => x == calc.min(..d))
   } else if type(anchor) == str { keys.position(k => k == anchor) } else { anchor }
-  assert(a != none and a >= 0 and a < n, message: "anchored-ramp: ancla desconocida " + repr(anchor) + " (pasos: " + keys.join(", ") + ")")
+  assert(a != none and a >= 0 and a < n, message: "anchored-ramp: unknown anchor " + repr(anchor) + " (steps: " + keys.join(", ") + ")")
   let rel = _rel(Ls, Cs, Hs)
   let out = (:)
   for i in range(n) {
@@ -132,7 +132,7 @@
 
 /// Regla: L en línea recta de `light` a `dark`; C = `fraction` × Cmax(L, H); H fijo.
 #let gamut-ramp(hue: none, fraction: 0.9, n: 11, names: none, light: 0.975, dark: 0.16) = {
-  assert(type(hue) in (int, float), message: "gamut-ramp: `hue` es obligatorio (grados OKLCH)")
+  assert(type(hue) in (int, float), message: "gamut-ramp: `hue` is required (OKLCH degrees)")
   let keys = _names(names, n)
   let n = keys.len()
   let out = (:)
@@ -148,8 +148,8 @@
 /// de la semilla. Los objetivos los da el diseñador (no hay valores por defecto).
 /// Si un objetivo no se alcanza dentro de sRGB, el paso queda en el extremo y se avisa en `misses`.
 #let contrast-ramp(seed, targets: none, names: none, against: white, metric: "wcag", tolerance: 0.005) = {
-  assert(type(targets) == array, message: "contrast-ramp: `targets` es obligatorio (un contraste por paso)")
-  assert(type(metric) in (function, dictionary) or metric in ("wcag", "lc"), message: "contrast-ramp: `metric` debe ser \"wcag\", \"lc\", una función (a, b) => número o un verificador (palettes.verify.*), no " + repr(metric))
+  assert(type(targets) == array, message: "contrast-ramp: `targets` is required (one contrast per step)")
+  assert(type(metric) in (function, dictionary) or metric in ("wcag", "lc"), message: "contrast-ramp: `metric` must be \"wcag\", \"lc\", a function (a, b) => number or a verifier (palettes.verify.*), not " + repr(metric))
   let s = _as-color(seed)
   let keys = _names(names, targets.len())
   let (Ls, Cs, Hs) = lch(s)
@@ -179,7 +179,7 @@
 /// relativo por paso (C / Cmax) y su giro de matiz respecto al paso ancla; los aplica a la semilla,
 /// que queda tal cual en el paso `anchor` (por defecto, el de L más cercana). Mismos pasos que `shape`.
 #let shape-ramp(seed, shape: none, anchor: auto) = {
-  assert(type(shape) == dictionary, message: "shape-ramp: `shape` es obligatorio (una rampa: paso → color)")
+  assert(type(shape) == dictionary, message: "shape-ramp: `shape` is required (a ramp: step → color)")
   let s = _as-color(seed)
   let keys = shape.keys()
   let v = keys.map(k => lch(shape.at(k)))
@@ -188,7 +188,7 @@
     let d = v.map(x => calc.abs(x.at(0) - Ls))
     d.position(x => x == calc.min(..d))
   } else { keys.position(k => k == str(anchor)) }
-  assert(a != none, message: "shape-ramp: ancla desconocida " + repr(anchor))
+  assert(a != none, message: "shape-ramp: unknown anchor " + repr(anchor))
   let (La, Ca, Ha) = v.at(a)
   let rel-a = _rel(La, Ca, Ha)
   let rel-s = _rel(Ls, Cs, Hs)

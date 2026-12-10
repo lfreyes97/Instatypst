@@ -12,7 +12,7 @@
 
 #import "/src/core/parts.typ": show-parts
 #import "/src/core/artboard.typ": dimensions
-#import "/src/core/pliego.typ": pliego
+#import "/src/core/sheet.typ": sheet
 
 // El lienzo: la página del artboard con el papel del tema. Es la base de todo
 // preset; los elementos que nadie consumió se dibujan como su cuerpo.
@@ -24,7 +24,7 @@
     set page(width: width, height: height, margin: margin, fill: tm.paper, foreground: foreground, background: background)
     show metadata: it => if type(it.value) == dictionary and it.value.at("kind", default: none) in hide { none } else { show-parts(it) }
     content
-  } else { pliego(width: width, height: height, margin: margin, fill: tm.paper, foreground: foreground, {
+  } else { sheet(width: width, height: height, margin: margin, fill: tm.paper, foreground: foreground, {
     show metadata: it => if type(it.value) == dictionary and it.value.at("kind", default: none) in hide { none } else { show-parts(it) }
     content
   }) }

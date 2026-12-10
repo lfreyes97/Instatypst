@@ -7,7 +7,7 @@
 
 #import "_util.typ": sizes, _tcolor, _check-size
 #import "spots.typ": _svg-aura
-#import "azar.typ": _secuencia
+#import "prng.typ": _sequence
 
 #let bg-mesh(
   colors,
@@ -26,9 +26,9 @@
   let w = size.at(0)
   let h = size.at(1)
   let n = colors.len()
-  if n == 0 { panic("bg-malla: `colores` vacío") }
-  let centros = if points == auto {
-    let js = _secuencia(2 * n, seed)
+  if n == 0 { panic("bg-mesh: `colors` is empty") }
+  let centers = if points == auto {
+    let js = _sequence(2 * n, seed)
     range(n).map(i => {
       let t = if n == 1 { 0.5 } else { i / (n - 1) }
       (
@@ -39,18 +39,18 @@
   } else { points }
   let base = calc.min(w, h) * 0.34
   let rs = if radii == auto {
-    let js = _secuencia(n, seed + 1)
+    let js = _sequence(n, seed + 1)
     range(n).map(i => base * (0.75 + 0.7 * js.at(i)))
   } else if type(radii) == array {
-    if radii.len() != n { panic("bg-malla: `radios` debe tener tantos valores como `colores`") }
+    if radii.len() != n { panic("bg-mesh: `radii` needs as many values as `colors`") }
     radii
   } else {
     range(n).map(_ => radii)
   }
   let blur = if blur == auto { base * 0.55 } else { blur }
-  let circulos = range(n).map(i => (centros.at(i).at(0), centros.at(i).at(1), rs.at(i), colors.at(i).to-hex()))
+  let circles = range(n).map(i => (centers.at(i).at(0), centers.at(i).at(1), rs.at(i), colors.at(i).to-hex()))
   let aura = place(image(
-    bytes(_svg-aura(w, h, blur, circulos)),
+    bytes(_svg-aura(w, h, blur, circles)),
     format: "svg", width: 100%, height: 100%,
   ))
   if background == none { aura } else {

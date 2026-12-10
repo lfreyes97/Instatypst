@@ -109,7 +109,7 @@
       let h-prose = if prose-block != none { measure(prose-block).height + air } else { 0pt }
       let top = calc.min(height * 0.5, height - y - margin - h-brand - 0.04 * height - h-prose)
       let make(s) = block(width: useful, text(size: s, weight: 800, tracking: -0.02em, headline))
-      let s = (ctx.fit-down)(make, max-headline * tall, top, min: 48pt, paso: 2pt)
+      let s = (ctx.fit-down)(make, max-headline * tall, top, min: 48pt, step: 2pt)
       let stack = {
         make(s)
         if prose-block != none {

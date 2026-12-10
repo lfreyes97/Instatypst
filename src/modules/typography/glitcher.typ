@@ -1,8 +1,9 @@
 // ─────────────────────────────────────────────────────────────
 //  typography/glitcher.typ — el motor de pasadas y de ajuste de texto
 //
-//  Un cuerpo, N pasadas de tinta, ajustado a una caja. Es la pieza común de la familia
-//  `anaglyph` (la capa `texto` y las pasadas de WallTypst). Hereda el vocabulario del
+//  Un cuerpo, N pasadas de tinta, ajustado a una caja. Es la pieza común de `display-type`
+//  (antes `anaglyph`; la capa `texto` y las pasadas de WallTypst). Glitcher maqueta; las pasadas las
+//  pinta `effects.layers` (desde dic 2026: antes las pintaba glitcher, arriba a la izquierda). Hereda el vocabulario del
 //  prototipo del laboratorio (`.labs/glitcher.typ`, ya retirado del repositorio) (hash, azar, rango) y la semántica de WallTypst
 //  (`pasada`, `apilar`, la capa `texto` forma «linea», `en`, `fuente-texto`).
 //  Parte del módulo `typography` (lo consume y lo exporta como `glitcher`); no importa nada de Instatypst.
@@ -28,10 +29,12 @@
 //    choose(list, key, seed)                    uno de la lista, por clave y semilla
 //  Una pasada puede llevar `dx`/`dy` como `(range: (a, b))`: se resuelve con `seed` y `key` (azar determinista).
 //    at(cw, ch, x, y, anchor, body, …)          el cuerpo anclado en una caja cw × ch
+//    effect                                     estado: auto (las pasadas) | none (plano) | un efecto de `effects`
 // ─────────────────────────────────────────────────────────────
 
 
 #import "/src/modules/helpers/helpers.typ": fit-width, legible, hash, random, random-between, choose
+#import "effects.typ" as effects
 
 // el texto plano de un contenido (cuerpo de un elemento)
 #let plain(c) = {
@@ -91,6 +94,48 @@
   out
 })
 
+// Las pasadas se pintan con `effects.layers` (typography/effects.typ): glitcher maqueta (ajusta el texto a su
+// caja, elige palabras, ancla) y `effects` pinta. Una pasada de glitcher (números en k) pasa a una de `layers`
+// (longitudes); sin `color`, la de `base`.
+#let _layer-pass(p, k, base) = {
+  let q = (color: p.at("color", default: base), dx: p.at("dx", default: 0) * k, dy: p.at("dy", default: 0) * k)
+  for key in ("opacity", "stroke", "fill", "font") { if key in p { q.insert(key, p.at(key)) } }
+  if "stroke" in p { q.insert("thickness", p.at("width", default: 2) * k) }
+  q
+}
+
+// el cuerpo bajo sus pasadas; la última que lleve `mark` (con `highlight`) es la de encima, con esa palabra
+// en su color (`effects.recolor`)
+// `effect`: lo que fija quien usa el motor (display-type, opción `effect:`) para todas las pasadas de dentro.
+//   auto: las pasadas de cada llamada · none: plano, en el color de la última pasada · una función de
+//   `typography.effects` (contenido → contenido): el cuerpo en el color de la última pasada, con ese efecto.
+//   Se lee dentro de `context` (todas las formas de glitcher lo son).
+#let effect = state("instatypst-glitcher-effect", auto)
+
+#let _inked(ps, k, base, body, highlight: none) = {
+  let last = ps.last()
+  let fx = effect.get()
+  if fx != auto {
+    let c = last.at("color", default: base).transparentize(100% - last.at("opacity", default: 100%))
+    return if fx == none { text(fill: c, body) } else { text(fill: c, fx(body)) }
+  }
+  let (under, head) = if highlight != none and "mark" in last {
+    let op = last.at("opacity", default: 100%)
+    let c = last.at("color", default: base).transparentize(100% - op)
+    let m = last.mark.transparentize(100% - op)
+    (ps.slice(0, -1), b => text(fill: c, effects.recolor(words: (highlight,), color: m, b)))
+  } else { (ps, none) }
+  text(fill: base, effects.layers(under.map(p => _layer-pass(p, k, base)), head: head, body))
+}
+
+// el texto sin relleno ni trazo (los pone cada pasada); `face: false` deja la familia al contexto, para que
+// una pasada pueda traer otra (`font`)
+#let _shape(st, size, txt, face: true) = {
+  let args = (size: size, weight: st.weight, style: st.style, tracking: st.tracking, top-edge: st.top-edge,
+    bottom-edge: st.at("bottom-edge", default: "baseline"))
+  if face { text(font: st.font, ..args, txt) } else { text(..args, txt) }
+}
+
 #let line(txt, w, h, passes, k, font: "", base: black, weight: "regular", style: "normal", tracking: 0em,
     size-max: 99999, top-edge: "cap-height", align-to: left, is-long: false, turn: 0, scale: 1,
     seed: 1, key: "passes") = context {
@@ -103,11 +148,9 @@
   let f = calc.min(1, h / sz)
   let ps = _resolve(passes, key, seed)
   let ps = if is-long { ps.filter(p => p.at("long", default: true)) } else { ps }
-  let piece(p) = block(above: 0pt, below: 0pt, inset: (top: 0pt),
-    align(align-to, box(width: w * f, align(align-to, _paint(p, base, k, st, sz * f, txt)))))
-  let layers = ps.map(p => place(top + left, dx: p.at("dx", default: 0) * k, dy: p.at("dy", default: 0) * k, piece(p)))
-  let box-size = measure(piece(ps.last()))
-  rotate(turn * 1deg, reflow: true, box(width: box-size.width, height: box-size.height, layers.join()))
+  let piece = block(above: 0pt, below: 0pt, inset: (top: 0pt),
+    align(align-to, box(width: w * f, align(align-to, _shape(st, sz * f, txt)))))
+  rotate(turn * 1deg, reflow: true, _inked(ps, k, base, piece))
 }
 
 // la frase en `n` líneas de longitud parecida (WallTypst `partir-lineas`)
@@ -144,20 +187,18 @@
   let area(o) = { let f = calc.min(1, h / o.at(2)); o.at(2) / 1pt * f * f }
   let (lines, sizes, total) = range(1, lines-max + 1).map(plan).sorted(key: area).last()
   let f = calc.min(1, h / total)
-  let piece(p) = stack(dir: ttb, spacing: 0pt, ..lines.zip(sizes).enumerate().map(((j, (l, sz))) => {
+  let piece = stack(dir: ttb, spacing: 0pt, ..lines.zip(sizes).enumerate().map(((j, (l, sz))) => {
     let sz = sz * f
     block(above: 0pt, below: 0pt, inset: (top: if j == 0 { 0pt } else { sz * lead }),
-      align(align-to, box(width: w * f, align(align-to, _paint(p, base, k, st, sz, l)))))
+      align(align-to, box(width: w * f, align(align-to, _shape(st, sz, l)))))
   }))
-  let layers = ps.map(p => place(top + left, dx: p.at("dx", default: 0) * k, dy: p.at("dy", default: 0) * k, piece(p)))
-  let box-size = measure(piece(ps.last()))
-  box(width: box-size.width, height: box-size.height, layers.join())
+  _inked(ps, k, base, piece)
 }
 
 // una palabra del texto: "primera", "larga" o "ultima" (WallTypst `desde`)
 #let pick-word(t, which) = {
   let ws = _words(t).map(_clean).filter(w => w != "")
-  if which == "primera" { ws.first() } else if which == "ultima" { ws.last() } else { ws.sorted(key: w => -w.clusters().len()).first() }
+  if which == "first" { ws.first() } else if which == "last" { ws.last() } else { ws.sorted(key: w => -w.clusters().len()).first() }
 }
 
 // la palabra más larga del texto (la primera si hay empate): WallTypst `desde = larga`
@@ -173,18 +214,13 @@
   let st = (font: font, weight: weight, style: style, tracking: tracking, top-edge: top-edge)
   let ps = _resolve(passes, key, seed)
   let ps = if is-long { ps.filter(p => p.at("long", default: true)) } else { ps }
-  let piece(p, sz) = block(width: w, {
+  let piece(sz) = block(width: w, {
     set par(leading: lead * sz, justify: false)
-    align(align-to, _paint(p, base, k, st, sz, txt, highlight: highlight))
+    align(align-to, _shape(st, sz, txt))
   })
-  let fitted(p) = {
-    let sz = size * k
-    while sz > 10pt and measure(piece(p, sz)).height > h { sz = sz * 0.95 }
-    piece(p, sz)
-  }
-  let layers = ps.map(p => place(top + left, dx: p.at("dx", default: 0) * k, dy: p.at("dy", default: 0) * k, fitted(p)))
-  let box-size = measure(fitted(ps.last()))
-  box(width: box-size.width, height: box-size.height, layers.join())
+  let sz = size * k
+  while sz > 10pt and measure(piece(sz)).height > h { sz = sz * 0.95 }
+  _inked(ps, k, base, piece(sz), highlight: highlight)
 }
 
 // uno de la lista, por clave y semilla: WallTypst `{ elegir = [...] }`
@@ -199,10 +235,12 @@
   let sz = if target-width == none { sz } else {
     calc.min(sz * (target-width / measure(_paint((:), black, k, st, sz, txt)).width), size-max * k)
   }
-  let piece(p) = _paint(p, base, k, st, sz, txt)
-  let layers = ps.map(p => place(align-to, dx: p.at("dx", default: 0) * k, dy: p.at("dy", default: 0) * k, piece(p)))
-  let box-size = measure(piece(ps.last()))
-  box(width: box-size.width, height: box-size.height, layers.join())
+  // la caja mide el cuerpo en su familia (como antes la última pasada) y las pasadas se apoyan arriba a la izquierda
+  let m = measure(_shape(st, sz, txt))
+  box(width: m.width, height: m.height, place(top + left, {
+    set text(font: st.font)
+    _inked(ps, k, base, _shape(st, sz, txt, face: false))
+  }))
 }
 
 // la primera letra del texto, en mayúscula (WallTypst `desde = initial`)

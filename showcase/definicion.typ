@@ -14,7 +14,7 @@
 
 #let _next(c) = if c == none { none } else { import "../src/elements.typ": next; next(c) }
 
-#let _tema = (
+#let _theme = (
   paper: rgb("#f4efe6"),
   ink: rgb("#1f1b16"),
   quiet: rgb("#6b6256"),
@@ -27,7 +27,7 @@
   origen: none,
   pager: true,
   next: [Desliza →],
-  theme: _tema,
+  theme: _theme,
   body,
 ) = {
   let t = theme

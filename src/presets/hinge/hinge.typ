@@ -136,9 +136,9 @@
   let (W, H, tm) = (ctx.width, ctx.height, ctx.tm)
   let (paper, ink, quiet, accent, light) = (tm.paper, tm.ink, tm.quiet, tm.accent, tm.light)
   let brand = ctx.brand
-  let formato = (W / 1pt, H / 1pt)
+  let artboard = (W / 1pt, H / 1pt)
   // unidad tipográfica: 1 en 1600×900, crece con el área
-  let k = calc.sqrt(formato.at(0) * formato.at(1)) / calc.sqrt(1600 * 900)
+  let k = calc.sqrt(artboard.at(0) * artboard.at(1)) / calc.sqrt(1600 * 900)
   let landscape = W > H * 1.2
 
   let family = if "body" in ctx.fonts { ctx.fonts.body } else { (ctx.font)("instrument-sans") }
@@ -161,9 +161,9 @@
   let leaf(a) = {
     let nn = a + 90deg
     let (r0, r1) = (96, 292)
-    let esq = (polar(r0, a), polar(r1, a))
+    let corner = (polar(r0, a), polar(r1, a))
     let off(p, s) = (p.at(0) + s * mw * calc.cos(nn), p.at(1) + s * mw * calc.sin(nn))
-    let d = "M " + pt(off(esq.at(0), 1)) + " L " + pt(off(esq.at(1), 1)) + " L " + pt(off(esq.at(1), -1)) + " L " + pt(off(esq.at(0), -1)) + " Z"
+    let d = "M " + pt(off(corner.at(0), 1)) + " L " + pt(off(corner.at(1), 1)) + " L " + pt(off(corner.at(1), -1)) + " L " + pt(off(corner.at(0), -1)) + " Z"
     let holes = (165, 240).map(r => {
       let p = polar(r, a)
       "<circle cx='" + str(p.at(0)) + "' cy='" + str(p.at(1)) + "' r='" + str(esc(11)) + "' fill='" + paper.to-hex() + "'/>"
@@ -243,7 +243,7 @@
       (kind: "solid", color: paper),
       (kind: "pattern", pattern: "grid", color: ink, step: 40, thickness: 1, opacity: 6%),
       (kind: "noise", color: ink, opacity: 4%),
-    )), size: formato)
+    )), size: artboard)
 
     let make-quote(s) = text(font: quote-family, size: s, par(leading: 0.66em, quote-body))
     let footer = text(size: 30pt * k)[

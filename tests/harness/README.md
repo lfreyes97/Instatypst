@@ -5,7 +5,7 @@ just full                 # todos los casos (15 s en frío, ~2 s con la caché c
 just preset swiss         # solo los casos de un preset: el ciclo al traducir uno
 just rapido               # sin los casos marcados `pesado = true`
 just failures             # todos, pero solo imprime lo que falla
-python3 tests/harness/run.py --solo liso-defecto azucar-igual-a-explicita
+python3 tests/harness/run.py --solo liso-defecto shorthand-igual-a-explicita
 python3 tests/harness/run.py --lista        # casos y cobertura de la spec, sin ejecutar
 ```
 

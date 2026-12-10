@@ -4,7 +4,7 @@
 #import "../src/lib.typ": *
 
 #let marca = text(font: "Jost", size: 18pt, weight: 700, tracking: 0.12em)[TU MARCA]
-#let comun = (author: [B. B. WARFIELD], dates: [1851 – 1921], brand: [#marca])
+#let comun = (author: [B. B. WARFIELD], years: [1851 – 1921], brand: [#marca])
 
 // 1 — cuadrado, frase larga
 #frame(preset: "bauhaus", artboard: "instagram", ..comun)[
@@ -32,7 +32,7 @@
 
 // 4 — caso límite: cabecera larga, frase larga y sin planteo
 #frame(preset: "bauhaus", artboard: "portrait",
-  author: [CHARLES HADDON SPURGEON], dates: [1834 – 1892], brand: [#marca])[
+  author: [CHARLES HADDON SPURGEON], years: [1834 – 1892], brand: [#marca])[
   #tag[SALMO 3:8]
   #main[Si alguna vez ha habido un hombre que entendiera que toda su vida dependía de la gracia soberana de Dios, ese hombre aprendió a decir con el salmista que la salvación es]
   #conclusion[DEL SEÑOR.]
@@ -41,7 +41,7 @@
 // 5 — story, paleta alternativa por tema: los roles propios `yellow` y `blue`
 // pasan por modules/color como los cinco
 #frame(preset: "bauhaus", artboard: "story",
-  author: [B. B. WARFIELD], dates: [1851 – 1921], brand: [#marca],
+  author: [B. B. WARFIELD], years: [1851 – 1921], brand: [#marca],
   theme: (paper: rgb("#14213d"), ink: rgb("#f4efe3"), quiet: rgb("#b8c0d4"),
           accent: rgb("#e63946"), yellow: rgb("#fca311"), blue: rgb("#4a6fa5")))[
   #tag[UNA PALABRA]

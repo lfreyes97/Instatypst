@@ -45,14 +45,15 @@
 #import "/src/core/parts.typ": read-parts
 #import "/src/core/artboard.typ": dimensions, unit, len as _len
 #import "/src/modules/color/color.typ": resolve-theme
-#import "/src/modules/typography/fonts.typ": resolve-fonts, resolve-font, pairings
+#import "/src/modules/typography/fonts.typ": resolve-fonts, resolve-font, pairings, font-roles
+#import "/src/modules/validate/validate.typ": check-keys
 #import "/src/core/pager.typ": pager-layer
 #import "canvas.typ": canvas, resolve-brand
 
-// El autoajuste común (antes estaba en plain "post", en swiss y en _legado/_base).
-#let fit-down(hacer, desde, alto, min: 24pt, paso: 2pt) = {
-  let s = desde
-  while s > min and measure(hacer(s)).height > alto { s -= paso }
+// El autoajuste común (antes estaba en plain "post", en swiss y en _legacy/_base).
+#let fit-down(render, from, height, min: 24pt, step: 2pt) = {
+  let s = from
+  while s > min and measure(render(s)).height > height { s -= step }
   s
 }
 
@@ -63,7 +64,30 @@
 //   "swiss"         una pareja
 //   "Inter"         una familia suelta (o una clave del registro): el rol body
 //   (body: …, …)    roles sueltos sobre la pareja del preset
+//
+// `default-fonts` también puede ser un diccionario rol → familia o clave del registro (las
+// variantes de quotation y display-type). Sus claves que no son roles de typography son
+// roles extra de la variante (como los roles extra de color): una pareja no los toca y el
+// usuario los cambia por nombre (`fonts: (credit: …)`).
+#let _fonts-dict(fonts, default-fonts, fn) = {
+  let base = default-fonts.pairs().map(((r, v)) => (r, resolve-font(v, (:), fn: fn))).to-dict()
+  let extra = default-fonts.keys().filter(r => r not in font-roles)
+  let out = if fonts == auto { base } else if type(fonts) == str and fonts in pairings {
+    resolve-fonts(fonts, fonts, fn: fn) + base.pairs().filter(((r, _)) => r in extra).to-dict()
+  } else if type(fonts) == str {
+    base + (body: resolve-font(fonts, base, fn: fn))
+  } else if type(fonts) == dictionary {
+    check-keys(fonts, font-roles + extra, "fonts", fn: fn)
+    base + fonts.pairs().map(((r, v)) => (if r == "main" { "body" } else { r }, resolve-font(v, base, fn: fn))).to-dict()
+  } else {
+    panic(fn + ": `fonts` is auto, a pairing, a family or a dictionary of roles, not " + repr(type(fonts)))
+  }
+  if "body" in out { out.insert("main", out.body) }
+  out
+}
+
 #let _fonts(fonts, default-fonts, fn) = {
+  if type(default-fonts) == dictionary { return _fonts-dict(fonts, default-fonts, fn) }
   if fonts == auto {
     if default-fonts == none { (:) } else { resolve-fonts(auto, default-fonts, fn: fn) }
   } else if type(fonts) == str and fonts in pairings {
@@ -79,18 +103,18 @@
       out
     } else { resolve-fonts(fonts, default-fonts, fn: fn) }
   } else {
-    panic(fn + ": `fonts` es auto, una pareja, una familia o un diccionario de roles, no " + repr(type(fonts)))
+    panic(fn + ": `fonts` is auto, a pairing, a family or a dictionary of roles, not " + repr(type(fonts)))
   }
 }
 
 // La fuente del texto: `body` y, tras ella, las de griego y hebreo si la pareja las distingue; Typst toma de
 // la lista, glifo a glifo, la primera que lo tiene. Con una sola familia, el texto es la familia (no una lista).
 #let _text-font(fs) = {
-  let lista = (fs.body,)
+  let items = (fs.body,)
   for r in ("greek", "hebrew") {
-    if r in fs and fs.at(r) not in lista { lista.push(fs.at(r)) }
+    if r in fs and fs.at(r) not in items { items.push(fs.at(r)) }
   }
-  if lista.len() == 1 { lista.first() } else { lista }
+  if items.len() == 1 { items.first() } else { items }
 }
 
 #let scaffold(
@@ -126,16 +150,16 @@
   let _ = parts.remove("pager", default: none)
   // `elements` es el `..elements` del preset (o un diccionario)
   if type(elements) == arguments {
-    assert(elements.pos().len() == 0, message: fn + ": sobran argumentos posicionales "
-      + repr(elements.pos()) + " (el contenido va en el cuerpo)")
+    assert(elements.pos().len() == 0, message: fn + ": unexpected positional arguments "
+      + repr(elements.pos()) + " (the content goes in the body)")
     elements = elements.named()
   }
   for (k, v) in elements {
-    assert(k in known, message: fn + ": `" + k + "` no es un elemento ni una opción de este preset"
-      + (if known.len() > 0 { " (elementos: " + known.join(", ") + ")" } else { " (no reconoce elementos)" }))
+    assert(k in known, message: fn + ": `" + k + "` is neither an element nor an option of this preset"
+      + (if known.len() > 0 { " (elements: " + known.join(", ") + ")" } else { " (it takes no elements)" }))
     if k not in parts { parts.insert(k, (body: v, props: (:))) }
   }
-  let marca = if "brand" in parts { parts.brand.body } else { brand }
+  let brand = if "brand" in parts { parts.brand.body } else { brand }
   let ctx = (
     body: body,
     parts: parts,
@@ -147,8 +171,8 @@
     len: v => _len(v, u),
     tm: tm,
     fonts: fs,
-    font: f => resolve-font(f, fs, fn: fn),
-    brand: resolve-brand(marca, tm, artboard),
+    font: f => if type(f) == str and f in fs { fs.at(f) } else { resolve-font(f, fs, fn: fn) },
+    brand: resolve-brand(brand, tm, artboard),
     fit-down: fit-down,
     fit-width: fit-width,
   )

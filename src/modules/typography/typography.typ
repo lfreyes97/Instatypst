@@ -21,6 +21,7 @@
 #import "/src/modules/color/color.typ": resolve-fill
 #import "fonts.typ": resolve-font
 #import "glitcher.typ" as glitcher
+#import "effects.typ" as effects
 
 #let scale-base = 16
 #let scale-ratio = 1.25
@@ -177,6 +178,7 @@
 
 // El motor de pasadas de tinta y ajuste de texto, expuesto con el módulo.
 #let glitcher = glitcher
+#let effects = effects
 
 // Las parejas tipográficas con la forma de v1 (`pairings.names()`, `.get(n)`, `.resolve(n)`).
 // `resolve` da rol → familia, listo para `fonts:`.
